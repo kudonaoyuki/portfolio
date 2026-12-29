@@ -11,7 +11,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231C2233'/%3E%3Cpath d='M7 6h18v20H7zM16 6v20M7 12.700h18M7 19.300h18' fill='none' stroke='%23FFE0A0' stroke-width='2'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@400;500;700&family=Zen+Kaku+Gothic+Antique:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #F5F7F4;      /* 障子紙 */
@@ -23,15 +23,16 @@
       --leaf: #4C6B22;       /* 若葉 */
       --lamp: #FFDF9C;       /* 灯り */
       --line: #CFD4CE;
-      --serif: "Kaisei Tokumin", serif;
+      --serif: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+      --sans: "Noto Sans JP", "Hiragino Sans", sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body { margin: 0; overflow-x: clip; font-family: "Zen Kaku Gothic Antique", sans-serif; font-size: 16px; line-height: 2; color: var(--ink); background: var(--paper); }
+    body { margin: 0; overflow-x: clip; font-family: var(--sans); font-size: 16px; line-height: 2; text-wrap: pretty; line-break: strict; color: var(--ink); background: var(--paper); }
     h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
     ul, ol { list-style: none; }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.6; word-break: auto-phrase; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.6; letter-spacing: .04em; }
     h2 { font-size: clamp(28px, 3.3vw, 46px); }
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
     a { color: inherit; }
@@ -55,7 +56,7 @@
     .notice div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 5px 32px; }
     .notice a { text-underline-offset: 3px; }
     .head { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; min-height: 72px; padding: 0 32px; background: var(--paper); border-bottom: 1px solid var(--line); }
-    .name { font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: .08em; text-decoration: none; }
+    .name { font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: .1em; text-decoration: none; }
     .nav { display: flex; align-items: center; gap: 30px; font-size: 15px; }
     .nav a { text-decoration: none; }
     .nav a:hover { color: var(--leaf); text-decoration: underline; text-underline-offset: 8px; }
@@ -82,7 +83,7 @@
     .door-btn { position: absolute; left: 50%; bottom: 24px; z-index: 4; transform: translateX(-50%); min-height: 44px; padding: 6px 20px; border: 0; border-radius: 2px; background: rgba(28, 34, 51, .86); color: #FFFFFF; font-size: 14px; }
     .door-btn:hover { background: var(--ink); }
     .say { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 20px; padding: 44px 28px 40px; }
-    h1 { font-size: min(3.7vw, 6.4svh, 56px); line-height: 1.75; }
+    h1 { font-size: clamp(24px, min(3.4vw, (100svh - 334px) / 13.2), 48px); line-height: 2; }
     .say-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
     /* 葉の影 */
@@ -113,7 +114,7 @@
     .shoji { --bar: 84px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; background: var(--wood); box-shadow: 0 0 calc(var(--lit, 0) * 30px) calc(var(--lit, 0) * 4px) rgba(255, 210, 130, .4); transition: box-shadow .8s; }
     .pane {
       position: relative; display: flex; align-items: flex-end; min-height: 190px; padding: 20px 22px; border: 0; border-radius: 0;
-      background: #3A435B; color: #FFFFFF; font-family: var(--serif); font-size: 20px; line-height: 1.6; text-align: left; text-wrap: balance; word-break: auto-phrase; transition: color .5s;
+      background: #3A435B; color: #FFFFFF; font-family: var(--serif); font-size: 20px; line-height: 1.6; text-align: left; transition: color .5s;
     }
     .pane::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, #FFF6DD, var(--lamp) 70%, #F3C672); opacity: 0; transition: opacity .7s; }
     .pane::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--wood), var(--wood)) 50% 0 / 2px var(--bar) no-repeat, linear-gradient(var(--wood), var(--wood)) 0 var(--bar) / 100% 2px no-repeat; }
@@ -149,7 +150,7 @@
     .mat:nth-child(3) { grid-area: 3 / 2 / 4 / 4; }
     .mat:nth-child(4) { grid-area: 2 / 1 / 4 / 2; }
     .half { grid-area: 2 / 2 / 3 / 3; display: grid; place-content: center; text-align: center; background: var(--ink); color: var(--lamp); font-family: var(--serif); line-height: 1.5; }
-    .half b { font-size: 58px; font-weight: 500; line-height: 1.2; color: #FFFFFF; }
+    .half b { font-size: 58px; font-weight: 400; line-height: 1.2; color: #FFFFFF; }
     .mat .n { font-family: var(--serif); font-size: 34px; line-height: 1.3; }
     .mat h3 { font-size: 23px; margin-bottom: 6px; }
     .mat p { max-width: 30em; font-size: 15px; line-height: 1.9; }
@@ -167,7 +168,7 @@
     .plan .meta { font-size: 15px; font-weight: 700; color: var(--leaf); }
     .plan h3 { font-size: 26px; margin: 4px 0 8px; }
     .plan .yen { margin: 22px 0 28px; font-family: var(--serif); font-size: clamp(50px, 6vw, 82px); line-height: 1.1; }
-    .plan .yen small { display: block; margin-top: 10px; font-family: "Zen Kaku Gothic Antique", sans-serif; font-size: 15px; line-height: 1.6; color: var(--soft); }
+    .plan .yen small { display: block; margin-top: 10px; font-family: var(--sans); font-size: 15px; line-height: 1.6; color: var(--soft); }
     .plan .btn { align-self: flex-start; margin-top: auto; }
 
     /* 質問 */
@@ -229,20 +230,21 @@
       .notice div { padding: 5px 20px; }
       .head { min-height: 64px; padding: 0 20px; }
       .hero { display: block; height: auto; max-height: none; min-height: 0; }
-      .room { height: 50svh; min-height: 330px; }
+      .room { height: 44svh; min-height: 300px; }
       .room > img { object-position: 62% 50%; }
       .door { border-width: 8px; }
       .say { padding: 34px 20px 44px; gap: 30px; }
-      h1 { font-size: min(9vw, 36px); line-height: 1.75; }
+      h1 { font-size: min(7.6vw, 32px); line-height: 2; }
       .say-act { width: 100%; }
       .say-act .btn { flex: 1 1 100%; }
       .shade svg { width: 460px; height: 340px; }
+      .shade svg:nth-child(1) { right: calc(100% + 50px); top: 43svh; scale: -1 1; opacity: .24; }
       .breath { padding: 72px 0; }
       .breath .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; }
       .sun { width: min(320px, 100%); }
       .check, .price, .faq { padding: 76px 0; }
-      .shoji { --bar: 58px; grid-template-columns: 1fr 1fr; gap: 7px; padding: 9px; }
-      .pane { min-height: 184px; padding: 12px; font-size: 16px; }
+      .shoji { --bar: 38px; grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 9px; }
+      .pane { min-height: 98px; padding: 14px; font-size: 16px; }
       .advice .btn { width: 100%; }
       .why { padding: 80px 0 10px; }
       .why h2 { margin-bottom: 32px; }
@@ -265,6 +267,9 @@
       .dlg { padding: 24px 20px; }
       .two { grid-template-columns: minmax(0, 1fr); }
     }
+    @media (max-width: 350px) {
+      .pane { min-height: 122px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -273,7 +278,7 @@
 </head>
 <body>
   <div class="notice dark"><div>
-    <span>※ Web制作ポートフォリオ用の架空サンプルLPです（予約送信はデモ動作）</span>
+    <span><span class="nb">※ Web制作ポートフォリオ用の</span><span class="nb">架空サンプルLPです</span><span class="nb">（予約送信はデモ動作）</span></span>
     <a href="./index.html">← ポートフォリオに戻る</a>
   </div></div>
 
@@ -299,7 +304,7 @@
         <button type="button" class="door-btn" id="doorBtn" hidden>障子を閉める</button>
       </div>
       <div class="say">
-        <h1 class="tate"><span class="nb">「なんとなくの</span><br /><span class="nb">不調」に、</span><br /><span class="nb">静かに整う</span><br /><span class="nb">ひとときを。</span></h1>
+        <h1 class="tate"><span class="nb">「なんとなくの不調」に、</span><br /><span class="nb">静かに整うひとときを。</span></h1>
         <div class="say-act">
           <button type="button" class="btn" data-book="初回お試し整体（60分）">初回体験を予約する</button>
           <a class="btn btn-line" href="#flow">施術の流れを見る</a>
@@ -335,12 +340,12 @@
           <p>当てはまるところに触れて、灯りをともしてください。おすすめの目安コースをご案内します。</p>
         </div>
         <div class="shoji" id="shoji" role="group" aria-label="お悩みを選ぶ（複数選べます）">
-          <button type="button" class="pane" aria-pressed="false"><span>慢性的な肩こり・首の重だるさ</span></button>
-          <button type="button" class="pane" aria-pressed="false"><span>デスクワークによる腰の違和感</span></button>
-          <button type="button" class="pane" aria-pressed="false"><span>しっかり寝ても疲れが抜けにくい</span></button>
-          <button type="button" class="pane" aria-pressed="false"><span>猫背や立ち姿勢のバランスが気になる</span></button>
-          <button type="button" class="pane" aria-pressed="false"><span>目の疲れや頭の重さを感じやすい</span></button>
-          <button type="button" class="pane" aria-pressed="false"><span>呼吸が浅く、リラックスしにくい</span></button>
+          <button type="button" class="pane" aria-pressed="false"><span><span class="nb">慢性的な肩こり・</span><span class="nb">首の重だるさ</span></span></button>
+          <button type="button" class="pane" aria-pressed="false"><span><span class="nb">デスクワークによる</span><span class="nb">腰の違和感</span></span></button>
+          <button type="button" class="pane" aria-pressed="false"><span><span class="nb">しっかり寝ても</span><span class="nb">疲れが抜けにくい</span></span></button>
+          <button type="button" class="pane" aria-pressed="false"><span><span class="nb">猫背や立ち姿勢の</span><span class="nb">バランスが気になる</span></span></button>
+          <button type="button" class="pane" aria-pressed="false"><span><span class="nb">目の疲れや</span><span class="nb">頭の重さを</span><span class="nb">感じやすい</span></span></button>
+          <button type="button" class="pane" aria-pressed="false"><span><span class="nb">呼吸が浅く、</span><span class="nb">リラックスしにくい</span></span></button>
         </div>
         <div class="advice">
           <div role="status">
@@ -353,11 +358,11 @@
     </section>
 
     <section class="why" id="features">
-      <div class="wrap"><h2>こもれび整体院が<span class="nb">選ばれる理由</span></h2></div>
+      <div class="wrap"><h2><span class="nb">こもれび整体院が</span><span class="nb">選ばれる理由</span></h2></div>
       <div class="reason">
         <figure><img src="./images/komorebi-hands.jpg" width="1800" height="1200" alt="白い服の施術者が、座った人の肩にそっと手を添えている様子" loading="lazy" /></figure>
         <div>
-          <h3>強い力をかけない、お体に優しい調整</h3>
+          <h3><span class="nb">強い力をかけない、</span><span class="nb">お体に優しい調整</span></h3>
           <p>ぐいぐい強く揉みほぐすと、かえって体が防御反応を起こして緊張しやすくなります。当院では呼吸と動きに合わせた穏やかなアプローチで、無理なく全身のバランスを整えていきます。</p>
           <p>強い刺激が苦手な方や、整体が初めての方にも安心して受けていただけます。</p>
         </div>
@@ -365,7 +370,7 @@
       <div class="reason flip">
         <figure><img src="./images/komorebi-talk.jpg" width="1152" height="864" alt="丸い卓に急須と湯のみが置かれた、庭の見える和室" loading="lazy" /></figure>
         <div>
-          <h3>丁寧なヒアリングと、落ち着く完全個室</h3>
+          <h3><span class="nb">丁寧なヒアリングと、</span><span class="nb">落ち着く完全個室</span></h3>
           <p>つらい場所だけでなく、普段の姿勢や仕事中の過ごし方、睡眠環境まで一緒に確認します。周囲を気にせず過ごせる完全個室のため、小さな違和感もお気軽にご相談ください。</p>
           <p>施術後には、ご自宅で1〜2分でできる簡単なセルフケアもお伝えします。</p>
         </div>
@@ -374,7 +379,7 @@
 
     <section class="flow" id="flow">
       <div class="wrap">
-        <div class="flow-top"><h2>ご来店から施術までの流れ</h2></div>
+        <div class="flow-top"><h2><span class="nb">ご来店から</span><span class="nb">施術までの流れ</span></h2></div>
         <ol class="mats">
           <li class="mat mat-h"><span class="n">一</span><h3>ヒアリング・確認</h3><p>現在気になる不調や生活習慣をお伺いし、立ち姿勢や関節の動きやすさを一緒に確認します。</p></li>
           <li class="mat mat-v"><span class="n">二</span><h3>オーダーメイド施術</h3><p>その日の体調に合わせて力加減を細かく調整しながら、全身の緊張を穏やかにゆるめます。</p></li>
@@ -397,14 +402,14 @@
         <div class="plans" id="plansFirst" role="tabpanel" aria-labelledby="tabFirst">
           <div class="plan">
             <p class="meta">基本のコース　約60分</p>
-            <h3>初回お試し整体（60分）</h3>
+            <h3><span class="nb">初回お試し整体</span><span class="nb">（60分）</span></h3>
             <p>丁寧なヒアリングと全身の調整で、初めての方におすすめの基本コースです。</p>
             <p class="yen">¥4,980<small>通常 <s>¥7,700</s></small></p>
             <button type="button" class="btn" data-book="初回お試し整体（60分）">このコースを予約する</button>
           </div>
           <div class="plan">
             <p class="meta">じっくり整える　約90分</p>
-            <h3>初回じっくり整体（90分）</h3>
+            <h3><span class="nb">初回じっくり整体</span><span class="nb">（90分）</span></h3>
             <p>慢性的な不調が複数ある方向け。全身調整に加え、頭・首まわりのケアも含みます。</p>
             <p class="yen">¥6,980<small>通常 <s>¥11,000</s></small></p>
             <button type="button" class="btn btn-line" data-book="初回じっくり整体（90分）">このコースを予約する</button>
@@ -433,10 +438,10 @@
       <div class="wrap">
         <h2>よくあるご質問</h2>
         <div>
-          <details><summary>どのような服装で行けばよいですか？</summary><p>動きやすい服装でお越しください。お仕事帰りなどでスーツやスカートのままご来店される場合は、無料のお着替えをご用意していますのでお気軽にお申し付けください。</p></details>
+          <details><summary><span><span class="nb">どのような服装で</span><span class="nb">行けばよいですか？</span></span></summary><p>動きやすい服装でお越しください。お仕事帰りなどでスーツやスカートのままご来店される場合は、無料のお着替えをご用意していますのでお気軽にお申し付けください。</p></details>
           <details><summary>施術は痛くないですか？</summary><p>関節を強く鳴らしたり、我慢が必要なほど押したりすることはありません。その都度お伺いしながら心地よい強さで調整します。</p></details>
           <details><summary>支払い方法は何が使えますか？</summary><p>現金のほか、各種クレジットカード・電子マネー・QRコード決済に対応しております。</p></details>
-          <details><summary>予約の変更やキャンセルはいつまで可能ですか？</summary><p>ご予約日の前日18時までにご連絡いただければ無料で変更・キャンセルを承っております。体調不良などやむを得ない場合もお早めにご相談ください。</p></details>
+          <details><summary><span><span class="nb">予約の変更やキャンセルは</span><span class="nb">いつまで可能ですか？</span></span></summary><p>ご予約日の前日18時までにご連絡いただければ無料で変更・キャンセルを承っております。体調不良などやむを得ない場合もお早めにご相談ください。</p></details>
         </div>
       </div>
     </section>
@@ -449,7 +454,7 @@
           <button type="button" class="btn btn-lamp" data-book="初回お試し整体（60分）">Web予約フォームを開く</button>
         </div>
         <dl>
-          <div><dt>住所</dt><dd>〒000-0000 ○○県○○市緑が丘1-2-3 木漏れ日ビル 2F（架空の住所です）</dd></div>
+          <div><dt>住所</dt><dd>〒000-0000 ○○県○○市緑が丘1-2-3 <span class="nb">木漏れ日ビル 2F</span><span class="nb">（架空の住所です）</span></dd></div>
           <div><dt>営業時間</dt><dd>10:00〜20:00（最終受付 19:00）</dd></div>
           <div><dt>定休日</dt><dd>水曜日・第3日曜日</dd></div>
           <div><dt>駐車場</dt><dd>店舗裏に専用駐車場 2台分あり</dd></div>
@@ -458,11 +463,11 @@
     </section>
   </main>
 
-  <footer class="foot">こもれび整体院｜ポートフォリオ用架空サンプルサイト<br />施術の写真はイメージです（撮影：<a href="https://www.pexels.com/photo/5793694/" target="_blank" rel="noopener noreferrer">Yan Krukau / Pexels</a>）</footer>
+  <footer class="foot"><span class="nb">こもれび整体院｜</span><span class="nb">ポートフォリオ用架空サンプルサイト</span><br /><span class="nb">施術の写真はイメージです</span><span class="nb">（撮影：<a href="https://www.pexels.com/photo/5793694/" target="_blank" rel="noopener noreferrer">Yan Krukau / Pexels</a>）</span></footer>
 
   <dialog id="bookingModal" aria-labelledby="bookTitle">
     <form class="dlg" id="bookingForm" novalidate>
-      <h2 id="bookTitle">ご予約・無料相談フォーム</h2>
+      <h2 id="bookTitle"><span class="nb">ご予約・</span><span class="nb">無料相談フォーム</span></h2>
       <p class="sub">※ サンプルページのため、入力内容はどこにも送信されません。</p>
       <div class="field">
         <label for="courseSelect">ご希望のコース</label>
@@ -610,11 +615,15 @@
       $('shoji').style.setProperty('--lit', count);
       $('worryCount').textContent = `選択中：${count}件`;
       $('worryCta').dataset.book = count > 2 ? '初回じっくり整体（90分）' : '初回お試し整体（60分）';
-      $('worryAdvice').textContent = count === 0
-        ? '気になる項目を1つ以上選ぶと、コースの目安をご提案します。'
+      // コース名の途中で改行されないよう、名前だけをひとまとまりにする
+      const course = document.createElement('span');
+      course.className = 'nb';
+      course.textContent = `「${$('worryCta').dataset.book}」`;
+      $('worryAdvice').replaceChildren(...(count === 0
+        ? ['気になる項目を1つ以上選ぶと、コースの目安をご提案します。']
         : count <= 2
-          ? 'まずは「初回お試し整体（60分）」でお体全体のバランス確認から始めるのがおすすめです。'
-          : '気になる箇所が複数あるため、頭・首まわりまでケアできる「初回じっくり整体（90分）」がおすすめです。';
+          ? ['まずは', course, 'でお体全体のバランス確認から始めるのがおすすめです。']
+          : ['気になる箇所が複数あるため、頭・首まわりまでケアできる', course, 'がおすすめです。']));
     });
 
     /* ---------- 料金の切り替え ---------- */
