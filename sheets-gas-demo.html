@@ -64,7 +64,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
         <div>
           <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Before（手作業）</p>
-          <p class="text-lg font-bold text-slate-700 mt-0.5">目視確認＋集計 約30分</p>
+          <p class="text-lg font-bold text-slate-700 mt-0.5">目で見て確認し、手で集計</p>
           <p class="text-xs text-slate-500 mt-0.5">入力漏れ・重複の見落としリスクあり</p>
         </div>
         <span class="text-xs font-mono-code px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">MANUAL</span>
@@ -72,7 +72,7 @@
       <div class="bg-teal-50/80 rounded-2xl border border-teal-200 p-4 flex items-center justify-between">
         <div>
           <p class="text-[11px] font-semibold text-teal-700 uppercase tracking-wider">After（GAS自動化）</p>
-          <p class="text-lg font-bold text-teal-900 mt-0.5">ボタン実行 約10秒</p>
+          <p class="text-lg font-bold text-teal-900 mt-0.5">ボタンで確認から集計まで</p>
           <p class="text-xs text-teal-700 mt-0.5">異常行を自動ハイライト＆月次転記</p>
         </div>
         <span class="text-xs font-mono-code px-2.5 py-1 rounded-full bg-teal-600 text-white">AUTO</span>
@@ -80,7 +80,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4">
         <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">試せること</p>
         <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-          初期データに<strong>「重複ID・金額未入力・カテゴリ未選択」</strong>を収録済み。下のボタンで動作を試せます。
+          架空の小売店のデータです。<strong>「重複ID・金額未入力・カテゴリ未選択」</strong>をわざと入れてあります。下のボタンで動作を試せます。
         </p>
       </div>
     </section>
@@ -166,10 +166,10 @@
           <div>
             <label class="block text-[11px] text-slate-500 mb-1" for="newCat">カテゴリ</label>
             <select id="newCat" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
-              <option value="LP制作">LP制作</option>
-              <option value="サイト修正">サイト修正</option>
-              <option value="自動化/GAS">自動化/GAS</option>
-              <option value="ツール費">ツール費</option>
+              <option value="店頭販売">店頭販売</option>
+              <option value="ネット販売">ネット販売</option>
+              <option value="卸売">卸売</option>
+              <option value="仕入れ">仕入れ</option>
               <option value="消耗品">消耗品</option>
               <option value="">（未選択）</option>
             </select>
@@ -323,17 +323,17 @@ function buildMonthlySummary() {
 
   <script>
     const INITIAL_ROWS = [
-      { id: 'INV-001', date: '2026-10-05', type: '売上', cat: 'LP制作', memo: '整体院LP 制作費', amount: 45000 },
-      { id: 'INV-002', date: '2026-10-18', type: '経費', cat: 'ツール費', memo: 'クラウド・AI利用料', amount: 2900 },
-      { id: 'INV-003', date: '2026-10-27', type: '売上', cat: 'サイト修正', memo: 'スマホ表示崩れ修正', amount: 15000 },
-      { id: 'INV-004', date: '2026-11-04', type: '売上', cat: '自動化/GAS', memo: '月次集計シート構築', amount: 30000 },
-      { id: 'INV-005', date: '2026-11-12', type: '経費', cat: '', memo: 'ドメイン更新（未分類）', amount: 1800 },
-      { id: 'INV-006', date: '2026-11-20', type: '売上', cat: 'LP制作', memo: 'サービス紹介1枚LP', amount: 50000 },
-      { id: 'INV-006', date: '2026-11-20', type: '売上', cat: 'LP制作', memo: '二重登録テスト行', amount: 50000 },
-      { id: 'INV-007', date: '2026-12-03', type: '経費', cat: '消耗品', memo: '周辺機器ケーブル', amount: '' },
-      { id: 'INV-008', date: '2026-12-10', type: '売上', cat: 'サイト修正', memo: 'FAQ開閉UI追加', amount: 12000 },
-      { id: 'INV-009', date: '2026-12-19', type: '売上', cat: '自動化/GAS', memo: '入力チェック自動化', amount: 28000 },
-      { id: 'INV-010', date: '2026-12-22', type: '経費', cat: 'ツール費', memo: 'クラウド・AI利用料', amount: 2900 },
+      { id: 'INV-001', date: '2026-10-05', type: '売上', cat: '店頭販売', memo: '店頭売上（10月1週）', amount: 182400 },
+      { id: 'INV-002', date: '2026-10-18', type: '経費', cat: '仕入れ', memo: '雑貨の仕入れ', amount: 96000 },
+      { id: 'INV-003', date: '2026-10-27', type: '売上', cat: 'ネット販売', memo: 'ネット注文 12件', amount: 58600 },
+      { id: 'INV-004', date: '2026-11-04', type: '売上', cat: '卸売', memo: 'カフェ向け食器', amount: 74000 },
+      { id: 'INV-005', date: '2026-11-12', type: '経費', cat: '', memo: '配送料（未分類）', amount: 8200 },
+      { id: 'INV-006', date: '2026-11-20', type: '売上', cat: '店頭販売', memo: '店頭売上（11月3週）', amount: 203500 },
+      { id: 'INV-006', date: '2026-11-20', type: '売上', cat: '店頭販売', memo: '店頭売上（11月3週）', amount: 203500 },
+      { id: 'INV-007', date: '2026-12-03', type: '経費', cat: '消耗品', memo: '包装紙・レジ袋', amount: '' },
+      { id: 'INV-008', date: '2026-12-10', type: '売上', cat: 'ネット販売', memo: 'ネット注文 19件', amount: 91300 },
+      { id: 'INV-009', date: '2026-12-19', type: '売上', cat: '卸売', memo: 'ギフト用セット', amount: 66000 },
+      { id: 'INV-010', date: '2026-12-22', type: '経費', cat: '仕入れ', memo: '年末商品の仕入れ', amount: 118000 },
     ];
 
     let rows = [];
