@@ -96,6 +96,7 @@ h1 { font-size: clamp(31px, 3.7vw, 50px); }
 .promise { padding: 100px 0 110px; background: var(--leaf); }
 .promise dl { margin: 44px 0 0; } .promise dl > div { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; padding: 24px 0; border-top: 2px solid #CFDFD0; } .promise dl > div:last-child { border-bottom: 2px solid #CFDFD0; }
 .promise dt { font-family: var(--round); font-weight: 700; font-size: 20px; line-height: 1.6; } .promise dd { margin: 0; max-width: 44em; }
+.say .doc { display: flex; align-items: center; width: fit-content; min-height: 44px; font-weight: 700; text-underline-offset: 6px; } .say :focus-visible { outline-color: #fff; }
 footer { padding: 40px 0 30px; background: var(--plum); color: #fff; font-size: 14px; } footer p { max-width: 62em; } footer p + p { margin-top: 12px; }
 
 dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 28px; background: #fff; color: var(--plum); overflow: hidden auto; overscroll-behavior: contain; } dialog::backdrop { background: rgba(40, 20, 32, .65); }
@@ -157,7 +158,7 @@ dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
     <li><h3>1. 相談する</h3><div class="pair"><p class="say guest">打ち合わせの時間が取れません。</p><p class="say maker">通話はなく、すべて文章で進みます。お手すきのときにお返事ください。</p></div></li>
     <li><h3>2. 見積もり</h3><div class="pair"><p class="say guest">いくらかかるのか、分からないのが不安です。</p><p class="say maker">作り始める前に、対応する範囲と金額・納期を整理してお伝えします。</p></div></li>
     <li><h3>3. 試作を触る</h3><div class="pair"><p class="say guest">思っていたものと違ったら、どうしよう。</p><p class="say maker">完成前に、動く状態でお見せします。<span class="nb">触ってみて、気になる所を教えてください。</span></p></div></li>
-    <li><h3>4. 受け取る</h3><div class="pair"><p class="say guest">受け取っても、使いこなせるでしょうか。</p><p class="say maker">動作確認を終えてから、簡単な手順書を添えてお渡しします。</p></div></li>
+    <li><h3>4. 受け取る</h3><div class="pair"><p class="say guest">受け取っても、使いこなせるでしょうか。</p><p class="say maker">動作確認を終えてから、簡単な手順書を添えてお渡しします。<a class="doc" href="./equipment-manual.pdf" target="_blank" rel="noopener noreferrer">手順書の見本を見る（PDF）</a></p></div></li>
   </ol>
   <div class="next"><a class="btn" href="#ask">相談文をつくる</a><p>相談しただけで、依頼が決まることはありません。</p></div>
 </div></section>
@@ -218,7 +219,7 @@ dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const works = [
-  { name: '備品・貸出管理アプリ', img: './images/equipment.jpg', href: './equipment-demo.html', cta: 'デモを触る',
+  { name: '備品・貸出管理アプリ', img: './images/equipment.jpg', href: './equipment-demo.html', cta: 'デモを触る', manual: './equipment-manual.pdf',
     worry: '備品を誰が借りているか、|分からなくなる', reply: '貸出中と返却期限が、ひと目で分かる画面を作れます。',
     text: '備品の登録・検索と、貸出・返却の記録ができます。返却期限切れの件数を押すと、その備品だけに絞り込めます。',
     desc: '「どこにあるか・誰が借りているか・いつ返るか」を1画面で管理するデモです。架空の備品20件が入っています。',
@@ -247,7 +248,7 @@ works.forEach((w, i) => {
   const b = el('button', { type: 'button' }, el('span', {}, ...parts(w.label))); b.addEventListener('click', () => choose(i, true)); $('choices').append(b);
   const more = el('button', { type: 'button', textContent: '詳しく見る', ariaLabel: w.name + 'を詳しく見る' }); more.addEventListener('click', () => openDetail(w));
   const link = (props, ...k) => el('a', { href: w.href, target: '_blank', rel: 'noopener noreferrer', ...props }, ...k);
-  $('grid').append(el('article', {}, el('figure', {}, link({ ariaLabel: w.name + 'を開く' }, el('img', { src: w.img, width: 1280, height: 800, alt: w.name + 'の画面', loading: 'lazy' }))), el('h3', { textContent: w.name }), el('p', { textContent: w.text }), el('div', { className: 'links' }, link({ textContent: w.cta }), more)));
+  $('grid').append(el('article', {}, el('figure', {}, link({ ariaLabel: w.name + 'を開く' }, el('img', { src: w.img, width: 1280, height: 800, alt: w.name + 'の画面', loading: 'lazy' }))), el('h3', { textContent: w.name }), el('p', { textContent: w.text }), el('div', { className: 'links' }, link({ textContent: w.cta }), ...(w.manual ? [el('a', { href: w.manual, target: '_blank', rel: 'noopener noreferrer', textContent: '手順書を見る（PDF）' })] : []), more)));
 });
 [...works.map((w) => w.label), OTHER].forEach((t, i) => {
   const r = el('input', { type: 'radio', name: 'worry', value: String(i) });
