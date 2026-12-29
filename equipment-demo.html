@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>備品・貸出管理アプリ（デモ）｜PORTFOLIO</title>
+  <meta name="description" content="備品の登録・検索・貸出・返却・期限切れの確認をブラウザで体験できる、架空データの業務Webアプリデモ。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="備品・貸出管理アプリ（デモ）" />
+  <meta property="og:description" content="備品の登録・検索・貸出・返却・期限切れの確認を体験できるポートフォリオ用デモ。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181D'/%3E%3Crect x='5' y='10' width='22' height='12' rx='2' fill='%23FFD73B'/%3E%3Cpath d='M9 16h14' stroke='%2315181D' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EEF0F2;
+      --surface: #FFFFFF;
+      --ink: #15181D;
+      --ink-hover: #343A44;
+      --soft: #565E69;
+      --line: #D9DDE2;
+      --field-line: #7D8590;
+      --tape: #FFD73B;       /* 備品に貼るラベルテープの黄色 */
+      --tape-pale: #FFF5C7;
+      --red: #C3192D;
+      --red-pale: #FDECEE;
+      --green: #11643F;
+      --green-pale: #DFF3E8;
+      color-scheme: light;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      font-family: "BIZ UDPGothic", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    h1, h2 { font-weight: 700; line-height: 1.4; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid #1F5FD6; outline-offset: 2px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+
+    /* ボタン */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 8px 20px;
+      border: 1px solid var(--field-line); border-radius: 6px;
+      background: var(--surface); color: var(--ink);
+      font-size: 14px; font-weight: 700; line-height: 1.4; text-decoration: none; cursor: pointer;
+      transition: background-color .15s, border-color .15s;
+    }
+    .btn:hover { background: var(--bg); }
+    .btn-main { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+    .btn-main:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
+    .btn-return { background: var(--tape-pale); border-color: var(--ink); color: var(--ink); }
+    .btn-return:hover { background: var(--tape); border-color: var(--ink); }
+    .btn-tape { background: var(--tape); border-color: var(--tape); }
+    .btn-tape:hover { background: #FFE57A; border-color: #FFE57A; }
+    .btn-danger { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+    .btn-danger:hover { background: #9C1022; border-color: #9C1022; }
+    .btn-danger-line { color: var(--red); border-color: var(--red); }
+    .btn-danger-line:hover { background: var(--red-pale); }
+    .btn[aria-disabled="true"], .btn[aria-disabled="true"]:hover {
+      background: var(--bg); border-color: var(--line); color: var(--soft); cursor: not-allowed;
+    }
+    .link-btn {
+      min-height: 44px; padding: 4px 0; border: 0; background: none; font-size: 13px;
+      text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+    }
+    .link-btn:hover { text-decoration-thickness: 2px; }
+
+    /* 上部 */
+    .notice { background: var(--tape); font-size: 13px; }
+    .notice .wrap {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0 20px;
+    }
+    .notice p { padding: 6px 0; }
+    .notice .link-btn { font-weight: 700; }
+    .top { background: var(--ink); color: #FFFFFF; }
+    .top :focus-visible { outline-color: var(--tape); }
+    .page-head {
+      display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+      gap: 12px 24px; padding-top: 14px; padding-bottom: 24px;
+    }
+    .back { display: inline-flex; align-items: center; min-height: 44px; color: #D5DAE1; font-size: 13px; text-underline-offset: 4px; }
+    .back:hover { color: #FFFFFF; }
+    .page-head h1 { font-size: 30px; }
+    .warning {
+      margin-top: 20px; padding: 12px 16px; border-left: 6px solid var(--red);
+      background: var(--surface); font-size: 14px;
+    }
+
+    /* 件数（押すと絞り込み） */
+    .counts {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; margin-top: 24px;
+      border: 1px solid var(--line); border-radius: 10px; background: var(--line); overflow: hidden;
+    }
+    .count {
+      display: flex; flex-direction: column; align-items: flex-start;
+      padding: 14px 20px; border: 0; background: var(--surface); text-align: left; cursor: pointer;
+      transition: background-color .15s;
+    }
+    .count:hover { background: #F7F8F9; }
+    .count:focus-visible { outline-offset: -4px; }
+    .count-label { font-size: 13px; line-height: 1.5; }
+    .count-num { font-size: 34px; font-weight: 700; line-height: 1.25; }
+    .count-num small { margin-left: 4px; font-size: 13px; font-weight: 400; }
+    .count.has-overdue { color: var(--red); }
+    .count[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; }
+    .count[aria-pressed="true"]:focus-visible { outline-color: var(--tape); }
+    .count.has-overdue[aria-pressed="true"] { background: var(--red); }
+
+    /* 検索 */
+    .tools { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .tools > div { display: flex; flex-direction: column; gap: 4px; }
+    .tools .grow { flex: 1 1 300px; }
+    .tools .type { flex: 0 1 200px; }
+    label, legend, .label { font-size: 13px; font-weight: 700; }
+    .control {
+      width: 100%; min-height: 46px; padding: 9px 14px;
+      border: 1px solid var(--field-line); border-radius: 6px;
+      background: var(--surface); font-size: 16px; line-height: 1.6;
+    }
+    .control::placeholder { color: var(--soft); opacity: 1; }
+    .control[aria-invalid="true"] { border: 2px solid var(--red); background: #FFF9FA; }
+    textarea.control { min-height: 84px; resize: vertical; }
+    .result-line {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px;
+      min-height: 44px; margin-top: 8px; font-size: 13px; color: var(--soft);
+    }
+
+    /* 一覧（PC：表） */
+    .list { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+    .list th { padding: 11px 12px; border-bottom: 2px solid var(--ink); font-size: 13px; font-weight: 700; text-align: left; white-space: nowrap; }
+    .list td { padding: 13px 12px; border-top: 1px solid var(--line); vertical-align: middle; font-size: 14px; overflow-wrap: anywhere; }
+    .list tbody tr:first-child td { border-top: 0; }
+    .list th:first-child, .list td:first-child { padding-left: 20px; }
+    .list th:last-child, .list td:last-child { padding-right: 20px; }
+    .list tbody tr:hover td { background: #F7F8F9; }
+    .list tr.is-new td { background: var(--tape-pale); }
+    .w-id { width: 112px; } .w-type { width: 96px; } .w-place { width: 152px; }
+    .w-status { width: 104px; } .w-loan { width: 182px; } .w-act { width: 252px; }
+    .keep { display: inline-block; }
+    .item-name { font-weight: 700; font-size: 15px; line-height: 1.5; }
+    .item-memo {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+      font-size: 12px; color: var(--soft);
+    }
+    .loan-due { font-size: 13px; color: var(--soft); }
+    .actions { display: flex; gap: 6px; }
+    .actions .btn { min-height: 40px; padding: 6px 13px; font-size: 13px; white-space: nowrap; }
+    .actions .btn-main { min-width: 86px; }
+
+    /* 備品に貼るラベルテープ */
+    .tag {
+      display: inline-block; padding: 2px 9px; border-radius: 3px;
+      background: var(--tape); color: var(--ink);
+      font-size: 13px; font-weight: 700; letter-spacing: .03em; white-space: nowrap;
+    }
+
+    /* 状態 */
+    .badge {
+      display: inline-block; padding: 2px 9px; border: 1px solid transparent; border-radius: 4px;
+      font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-available { background: var(--green-pale); color: var(--green); }
+    .badge-lent { background: var(--surface); border-color: var(--ink); color: var(--ink); }
+    .badge-repair { background: #DDE1E6; color: #3C434D; }
+    .badge-overdue { background: var(--red); color: #FFFFFF; }
+    .status { display: flex; flex-wrap: wrap; gap: 4px; }
+
+    .empty { padding: 48px 20px; border: 1px dashed var(--field-line); border-radius: 10px; text-align: center; }
+    .empty p { margin-bottom: 16px; }
+    main { padding-bottom: 72px; }
+
+    /* 入力画面 */
+    dialog {
+      width: min(540px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+      padding: 0; border: 0; border-radius: 10px;
+      background: var(--surface); color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
+      box-shadow: 0 24px 60px -12px rgba(21, 24, 29, .5);
+    }
+    dialog::backdrop { background: rgba(21, 24, 29, .6); }
+    .dlg { padding: 26px; border-top: 8px solid var(--tape); }
+    .dlg h2 { font-size: 21px; overflow-wrap: anywhere; }
+    .dlg-target { margin-top: 10px; font-size: 14px; overflow-wrap: anywhere; }
+    .field { margin-top: 18px; }
+    .field > label, .field > .label, .field > legend { display: block; margin-bottom: 5px; }
+    fieldset { min-width: 0; border: 0; }
+    legend { padding: 0; }
+    .req { margin-left: 6px; padding: 1px 6px; border-radius: 3px; background: var(--red-pale); color: var(--red); font-size: 11px; font-weight: 700; }
+    .hint { margin-top: 6px; font-size: 13px; color: var(--soft); }
+    .error { margin-top: 6px; color: var(--red); font-size: 13px; font-weight: 700; }
+    .reason { margin-top: 8px; padding: 10px 14px; border-radius: 6px; background: var(--red-pale); color: #8F1020; font-size: 13px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .radios { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .radios label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 400; cursor: pointer; }
+    .radios input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+    .radios input:disabled + span { color: var(--soft); }
+    .radios input:disabled:checked + span { color: var(--ink); font-weight: 700; }
+    .dlg-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 26px; }
+    .danger-zone { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .history { margin-top: 18px; }
+    .history li { padding: 14px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+    .history li:last-child { border-bottom: 1px solid var(--line); }
+    .history-who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; font-weight: 700; }
+    .history dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 10px; margin-top: 6px; font-size: 13px; }
+    .history dt { color: var(--soft); font-size: 12px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 10; transform: translateX(-50%);
+      width: max-content; max-width: min(560px, calc(100vw - 32px)); padding: 13px 22px;
+      border-left: 8px solid var(--tape); border-radius: 6px;
+      background: var(--ink); color: #FFFFFF; font-size: 14px; overflow-wrap: anywhere;
+    }
+    .toast:empty { display: none; }
+
+    /* 一覧（タブレット・スマホ：カード） */
+    @media (max-width: 1119px) {
+      .list { display: block; border: 0; border-radius: 0; background: none; overflow: visible; }
+      .list thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .list tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .list tbody tr {
+        display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start;
+        grid-template-rows: auto auto auto auto 1fr; gap: 4px 12px;
+        padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+      }
+      .list tbody tr.is-new { background: var(--tape-pale); }
+      .list td, .list td:first-child, .list td:last-child { display: block; min-width: 0; padding: 0; border: 0; }
+      .list tbody tr td, .list tbody tr:hover td { background: none; }
+      .c-status { grid-column: 2; grid-row: 1; justify-self: end; }
+      .c-id { grid-column: 1; grid-row: 1; }
+      .c-name { grid-column: 1 / -1; grid-row: 2; margin-top: 4px; }
+      .c-type { grid-column: 1; grid-row: 3; }
+      .c-place { grid-column: 2; grid-row: 3; }
+      .list .c-type, .list .c-place { font-size: 13px; color: var(--soft); }
+      .c-loan { grid-column: 1 / -1; grid-row: 4; }
+      .c-loan:empty { display: none !important; }
+      .c-act { grid-column: 1 / -1; grid-row: 5; align-self: end; margin-top: 8px; }
+      .actions .btn { flex: 1 1 auto; min-height: 44px; }
+      .actions .btn-main { flex-grow: 3; }
+    }
+    @media (max-width: 639px) {
+      .wrap { padding-left: 16px; padding-right: 16px; }
+      .page-head { padding-top: 2px; padding-bottom: 16px; gap: 8px; }
+      .page-head h1 { font-size: 22px; }
+      .page-head > .btn { padding: 8px 14px; }
+      .counts { grid-template-columns: repeat(6, 1fr); margin-top: 16px; }
+      .count { grid-column: span 2; padding: 10px 14px; }
+      .count:nth-child(n+4) { grid-column: span 3; }
+      .count-num { font-size: 26px; }
+      .tools .type { flex: 1 1 100%; }
+      .list tbody { grid-template-columns: minmax(0, 1fr); }
+      .dlg { padding: 20px 16px; }
+      .two { grid-template-columns: 1fr; }
+      .dlg-actions .btn { flex: 1 1 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="notice">
+    <div class="wrap">
+      <p>架空のデータを使ったデモ版です。入力内容はこのブラウザ内だけに保存されます</p>
+      <button type="button" class="link-btn" id="resetBtn">最初の状態に戻す</button>
+    </div>
+  </div>
+
+  <header class="top">
+    <div class="wrap page-head">
+      <div>
+        <a class="back" href="./index.html">← ポートフォリオに戻る</a>
+        <h1>備品・貸出管理</h1>
+      </div>
+      <button type="button" class="btn btn-tape" id="addBtn">＋ 備品を登録</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="warning" id="storageWarning" role="alert" hidden></p>
+    <noscript><p class="warning">このデモを使うには、ブラウザの設定でJavaScriptを有効にしてください。</p></noscript>
+
+    <div class="counts" id="counts" role="group" aria-label="状態で絞り込む"></div>
+
+    <div class="tools" role="search">
+      <div class="grow">
+        <label for="searchInput">検索</label>
+        <input class="control" id="searchInput" type="search" placeholder="管理番号・備品名・借りた人" autocomplete="off" />
+      </div>
+      <div class="type">
+        <label for="typeFilter">種類</label>
+        <select class="control" id="typeFilter"></select>
+      </div>
+    </div>
+
+    <div class="result-line">
+      <p id="resultText" role="status"></p>
+      <button type="button" class="link-btn" id="clearBtn" hidden>条件をクリア</button>
+    </div>
+
+    <h2 class="sr-only" id="listHeading" tabindex="-1">備品の一覧</h2>
+    <table class="list" id="list" role="table" aria-labelledby="listHeading">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th class="w-id" role="columnheader" scope="col">管理番号</th>
+          <th role="columnheader" scope="col">備品名</th>
+          <th class="w-type" role="columnheader" scope="col">種類</th>
+          <th class="w-place" role="columnheader" scope="col">保管場所</th>
+          <th class="w-status" role="columnheader" scope="col">状態</th>
+          <th class="w-loan" role="columnheader" scope="col">借りた人・返却予定日</th>
+          <th class="w-act" role="columnheader" scope="col">操作</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup" id="listBody"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>
+      <p id="emptyText"></p>
+      <button type="button" class="btn" id="emptyClearBtn">条件をクリア</button>
+      <button type="button" class="btn btn-main" id="emptyAddBtn">＋ 備品を登録</button>
+    </div>
+  </main>
+
+  <!-- 登録・編集 -->
+  <dialog id="itemDialog" aria-labelledby="itemTitle">
+    <form class="dlg" id="itemForm" novalidate>
+      <h2 id="itemTitle"></h2>
+      <p class="dlg-target">管理番号 <span class="tag" id="itemNo"></span> <span id="itemNoHint">（自動で付きます）</span></p>
+      <div class="field">
+        <label for="itemName">備品名<span class="req">必須</span></label>
+        <input class="control" id="itemName" name="name" type="text" maxlength="60" autocomplete="off" autofocus required aria-describedby="err-name" />
+        <p class="error" id="err-name" hidden></p>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="itemType">種類</label>
+          <select class="control" id="itemType" name="type"></select>
+        </div>
+        <div class="field">
+          <label for="itemPlace">保管場所</label>
+          <input class="control" id="itemPlace" name="place" type="text" maxlength="40" autocomplete="off" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="itemMemo">メモ</label>
+        <textarea class="control" id="itemMemo" name="memo" maxlength="200"></textarea>
+      </div>
+      <fieldset class="field" id="statusField" aria-describedby="statusReason err-status">
+        <legend>状態</legend>
+        <div class="radios">
+          <label><input type="radio" name="status" value="available" /><span>在庫あり</span></label>
+          <label id="statusLentLabel"><input type="radio" name="status" value="lent" /><span>貸出中</span></label>
+          <label><input type="radio" name="status" value="repair" /><span>修理中</span></label>
+        </div>
+        <p class="reason" id="statusReason" hidden>貸出中のため「修理中」に変更できません。先に、一覧の「返却する」で返却を記録してください。</p>
+        <p class="error" id="err-status" hidden></p>
+      </fieldset>
+      <div class="dlg-actions">
+        <button type="button" class="btn" data-close>キャンセル</button>
+        <button type="submit" class="btn btn-main" id="itemSubmit"></button>
+      </div>
+      <div class="danger-zone" id="deleteZone">
+        <button type="button" class="btn btn-danger-line" id="deleteBtn" aria-describedby="deleteReason">この備品を削除</button>
+        <p class="reason" id="deleteReason" hidden>貸出中のため削除できません。先に、一覧の「返却する」で返却を記録してください。</p>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 貸出 -->
+  <dialog id="lendDialog" aria-labelledby="lendTitle">
+    <form class="dlg" id="lendForm" novalidate>
+      <h2 id="lendTitle">備品を貸し出す</h2>
+      <p class="dlg-target" id="lendTarget"></p>
+      <div class="field">
+        <label for="lendBorrower">借りた人<span class="req">必須</span></label>
+        <input class="control" id="lendBorrower" name="borrower" type="text" maxlength="40" autocomplete="off" autofocus required aria-describedby="err-borrower" />
+        <p class="error" id="err-borrower" hidden></p>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="lendDate">貸出日<span class="req">必須</span></label>
+          <input class="control" id="lendDate" name="lentOn" type="date" required aria-describedby="err-lentOn" />
+          <p class="error" id="err-lentOn" hidden></p>
+        </div>
+        <div class="field">
+          <label for="lendDue">返却予定日<span class="req">必須</span></label>
+          <input class="control" id="lendDue" name="dueOn" type="date" max="2099-12-31" required aria-describedby="err-dueOn" />
+          <p class="error" id="err-dueOn" hidden></p>
+        </div>
+      </div>
+      <p class="reason" id="err-lendForm" role="alert" hidden></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn" data-close>キャンセル</button>
+        <button type="submit" class="btn btn-main">貸し出す</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 返却 -->
+  <dialog id="returnDialog" aria-labelledby="returnTitle">
+    <form class="dlg" id="returnForm" novalidate>
+      <h2 id="returnTitle">返却を記録する</h2>
+      <p class="dlg-target" id="returnTarget"></p>
+      <p class="hint" id="returnLoan"></p>
+      <div class="field">
+        <label for="returnDate">返却日<span class="req">必須</span></label>
+        <input class="control" id="returnDate" name="returnedOn" type="date" autofocus required aria-describedby="err-returnedOn" />
+        <p class="error" id="err-returnedOn" hidden></p>
+      </div>
+      <p class="reason" id="err-returnForm" role="alert" hidden></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn" data-close>キャンセル</button>
+        <button type="submit" class="btn btn-main">返却する</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 履歴 -->
+  <dialog id="historyDialog" aria-labelledby="historyTitle">
+    <div class="dlg">
+      <h2 id="historyTitle">貸出履歴</h2>
+      <p class="dlg-target" id="historyTarget"></p>
+      <div id="historyBody"></div>
+      <div class="dlg-actions"><button type="button" class="btn" data-close autofocus>閉じる</button></div>
+    </div>
+  </dialog>
+
+  <!-- 確認 -->
+  <dialog id="confirmDialog" role="alertdialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <div class="dlg">
+      <h2 id="confirmTitle"></h2>
+      <p class="dlg-target" id="confirmText"></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn" data-close autofocus>やめる</button>
+        <button type="button" class="btn btn-danger" id="confirmOk"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const STORAGE_KEY = 'portfolio.equipment-demo.v1';
+    const TYPES = ['ノートPC', 'スマホ', 'モニター', '周辺機器', 'その他'];
+    const STATUS_LABEL = { available: '在庫あり', lent: '貸出中', repair: '修理中' };
+    const FILTERS = [
+      ['all', '全体'], ['available', '在庫あり'], ['lent', '貸出中'],
+      ['repair', '修理中'], ['overdue', '返却期限切れ']
+    ];
+    const $ = (id) => document.getElementById(id);
+
+    /* ---------- 日付 ----------
+       日付は 'YYYY-MM-DD' の文字列で持つ。toISOString() は世界標準時になり
+       日本の朝に1日ずれるため使わず、端末の年月日から組み立てる。 */
+    const pad = (n) => String(n).padStart(2, '0');
+    const toYmd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const today = () => toYmd(new Date());
+    const parts = (ymd) => ymd.split('-').map(Number);
+    function addDays(ymd, n) {
+      const [y, m, d] = parts(ymd);
+      return toYmd(new Date(y, m - 1, d + n));
+    }
+    function daysBetween(from, to) {
+      const [y1, m1, d1] = parts(from);
+      const [y2, m2, d2] = parts(to);
+      return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+    }
+    function isDate(v) {
+      return typeof v === 'string' && /^20\d\d-\d\d-\d\d$/.test(v) && addDays(v, 0) === v;
+    }
+    const fullDate = (ymd) => ymd.replace(/-/g, '/');
+    function shortDate(ymd) {
+      const [y, m, d] = parts(ymd);
+      const week = '日月火水木金土'[new Date(y, m - 1, d).getDay()];
+      const year = y === new Date().getFullYear() ? '' : `${y}/`;
+      return `${year}${m}/${d}（${week}）`;
+    }
+
+    /* ---------- 備品の状態 ----------
+       「貸出中」は未返却の記録があるかどうか、「期限切れ」は日付から毎回求める。 */
+    const openLoan = (item) => item.loans.find((l) => l.returnedOn === null) || null;
+    const statusOf = (item) => (openLoan(item) ? 'lent' : item.repair ? 'repair' : 'available');
+    function overdueDays(item) {
+      const loan = openLoan(item);
+      return loan ? Math.max(0, daysBetween(loan.dueOn, today())) : 0;
+    }
+    const formatNo = (n) => `EQ-${String(n).padStart(3, '0')}`;
+
+    /* ---------- サンプルデータ（すべて架空。日付は基準日からの日数） ---------- */
+    function createSample() {
+      const base = today();
+      const past = (borrower, lent, due, returned) => ({
+        borrower, lentOn: addDays(base, lent), dueOn: addDays(base, due),
+        returnedOn: returned === null ? null : addDays(base, returned)
+      });
+      const now = (borrower, lent, due) => past(borrower, lent, due, null);
+      const rows = [
+        ['ノートPC 14インチ（営業用）', 'ノートPC', '事務所 棚A', '充電器つき', false, [past('森野 はると', -62, -55, -55), past('海野 なぎさ', -24, -17, -18)]],
+        ['ノートPC 14インチ（貸出用）', 'ノートPC', '事務所 棚A', '充電器つき', false, [past('花園 ひより', -40, -33, -33), now('青葉 みなと', -2, 5)]],
+        ['ノートPC 15インチ（動画編集用）', 'ノートPC', '事務所 棚A', '', false, [past('青葉 みなと', -51, -44, -42), now('星野 つむぎ', -10, -3)]],
+        ['プロジェクター', '周辺機器', '会議室 収納', 'リモコン・ケーブル一式', false, [past('海野 なぎさ', -30, -29, -29), now('花園 ひより', -1, 0)]],
+        ['モニター 24インチ', 'モニター', '倉庫', '画面のちらつきで修理に出しています', true, [past('森野 はると', -45, -15, -14)]],
+        ['スマホ（動作確認用）', 'スマホ', '事務所 引き出し1', 'SIMなし', false, [past('星野 つむぎ', -20, -13, -13)]],
+        ['スマホ（外出用）', 'スマホ', '事務所 引き出し1', '', false, [now('海野 なぎさ', -4, 1)]],
+        ['モニター 27インチ', 'モニター', '倉庫', '', false, []],
+        ['モバイルモニター 15インチ', 'モニター', '事務所 棚B', 'ケース入り', false, [past('月岡 ひかり', -28, -21, -21), now('森野 はると', -5, 9)]],
+        ['Webカメラ', '周辺機器', '事務所 棚B', '', false, [past('花園 ひより', -16, -9, -10)]],
+        ['ワイヤレスマイク', '周辺機器', '会議室 収納', '2本セット', false, [past('星野 つむぎ', -33, -32, -32), now('月岡 ひかり', -6, -1)]],
+        ['ヘッドセット', '周辺機器', '事務所 棚B', '', false, []],
+        ['モバイルWi-Fiルーター', '周辺機器', '事務所 引き出し1', '', false, [past('青葉 みなと', -19, -14, -14), now('月岡 ひかり', -3, 3)]],
+        ['ノートPC 13インチ（予備）', 'ノートPC', '倉庫', 'バッテリー交換待ち', true, [past('海野 なぎさ', -70, -40, -38)]],
+        ['外付けSSD 1TB', '周辺機器', '事務所 引き出し2', '', false, [past('星野 つむぎ', -12, -5, -5)]],
+        ['ラベルプリンター', '周辺機器', '事務所 棚B', '用紙は引き出し2', false, []],
+        ['スマホ（予備）', 'スマホ', '事務所 引き出し1', '画面割れのため修理中', true, [past('森野 はると', -36, -29, -29)]],
+        ['延長コードリール', 'その他', '倉庫', '30m', false, [past('花園 ひより', -8, -7, -7)]],
+        ['会議用スピーカー', '周辺機器', '会議室 収納', '', false, [past('青葉 みなと', -14, -13, -13)]],
+        ['折りたたみ台車', 'その他', '倉庫', '', false, [past('月岡 ひかり', -22, -21, -21)]]
+      ];
+      return {
+        nextNo: rows.length + 1,
+        items: rows.map(([name, type, place, memo, repair, loans], i) => ({ no: i + 1, name, type, place, memo, repair, loans }))
+      };
+    }
+
+    /* ---------- 保存と読み込み ---------- */
+    const isText = (v) => typeof v === 'string';
+    function isLoan(l) {
+      return !!l && isText(l.borrower) && isDate(l.lentOn) && isDate(l.dueOn) && l.dueOn >= l.lentOn &&
+        (l.returnedOn === null || (isDate(l.returnedOn) && l.returnedOn >= l.lentOn));
+    }
+    function isItem(it) {
+      return !!it && Number.isInteger(it.no) && it.no > 0 && isText(it.name) && it.name.trim() !== '' &&
+        TYPES.includes(it.type) && isText(it.place) && isText(it.memo) && typeof it.repair === 'boolean' &&
+        Array.isArray(it.loans) && it.loans.every(isLoan) &&
+        it.loans.filter((l) => l.returnedOn === null).length <= (it.repair ? 0 : 1);
+    }
+    function isState(s) {
+      return !!s && Number.isInteger(s.nextNo) && Array.isArray(s.items) && s.items.every(isItem) &&
+        new Set(s.items.map((it) => it.no)).size === s.items.length &&
+        s.items.every((it) => it.no < s.nextNo);
+    }
+    function parseState(raw) {
+      try {
+        const s = JSON.parse(raw);
+        return isState(s) ? s : null;
+      } catch (_) {
+        return null;
+      }
+    }
+    function warn(text) {
+      $('storageWarning').textContent = text;
+      $('storageWarning').hidden = false;
+    }
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {
+        warn('このブラウザでは保存できないため、ページを閉じるか再読み込みすると入力内容は消えます。操作はこのまま試せます。');
+      }
+    }
+    function load() {
+      let raw = null;
+      try {
+        raw = localStorage.getItem(STORAGE_KEY);
+      } catch (_) { /* 保存できない環境。直後の save() で案内を出す */ }
+      const saved = raw === null ? null : parseState(raw);
+      if (saved) {
+        state = saved;
+        return;
+      }
+      state = createSample();
+      if (raw !== null) warn('保存されていたデータを読み込めなかったため、サンプルの20件を表示しています。');
+      save();
+    }
+
+    let state;
+    const view = { filter: 'all', text: '', type: '' };
+    const findItem = (no) => state.items.find((it) => it.no === no) || null;
+
+    /* ---------- 入力のチェック ---------- */
+    const GONE = 'この備品は、別の画面で削除されています。';
+    function checkDate(value, label) {
+      if (!value) return `${label}を、年・月・日まですべて入力してください。`;
+      if (!isDate(value)) return `${label}は、2000年から2099年までの日付にしてください。`;
+      return '';
+    }
+    /* それぞれ、問題がなければ null、あれば { 欄の名前: メッセージ } を返す */
+    function lend(no, input) {
+      const item = findItem(no);
+      if (!item) return { lendForm: GONE };
+      const status = statusOf(item);
+      if (status !== 'available') return { lendForm: `この備品は「${STATUS_LABEL[status]}」のため貸し出せません。` };
+      const errors = {};
+      const borrower = input.borrower.trim();
+      if (!borrower) errors.borrower = '借りた人の名前を入力してください。';
+      const lentError = checkDate(input.lentOn, '貸出日') ||
+        (input.lentOn > today() ? `貸出日は、今日（${fullDate(today())}）までの日付にしてください。` : '');
+      if (lentError) errors.lentOn = lentError;
+      const dueError = checkDate(input.dueOn, '返却予定日') ||
+        (!lentError && input.dueOn < input.lentOn ? `返却予定日は、貸出日（${fullDate(input.lentOn)}）以降の日付にしてください。` : '');
+      if (dueError) errors.dueOn = dueError;
+      if (Object.keys(errors).length) return errors;
+      item.loans.push({ borrower, lentOn: input.lentOn, dueOn: input.dueOn, returnedOn: null });
+      return null;
+    }
+    function giveBack(no, returnedOn) {
+      const item = findItem(no);
+      if (!item) return { returnForm: GONE };
+      const loan = openLoan(item);
+      if (!loan) return { returnForm: 'この備品は、すでに返却されています。' };
+      const latest = loan.lentOn > today() ? loan.lentOn : today();
+      const error = checkDate(returnedOn, '返却日') ||
+        (returnedOn < loan.lentOn ? `返却日は、貸出日（${fullDate(loan.lentOn)}）以降の日付にしてください。` : '') ||
+        (returnedOn > latest ? `返却日は、今日（${fullDate(today())}）までの日付にしてください。` : '');
+      if (error) return { returnedOn: error };
+      loan.returnedOn = returnedOn;
+      return null;
+    }
+    function saveItem(no, input) {
+      const item = no === null ? null : findItem(no);
+      if (no !== null && !item) return { status: GONE };
+      const name = input.name.trim();
+      if (!name) return { name: '備品名を入力してください。例：ノートPC 14インチ' };
+      if (item && openLoan(item) && input.status === 'repair') {
+        return { status: '貸出中のため「修理中」に変更できません。先に返却を記録してください。' };
+      }
+      const values = { name, type: input.type, place: input.place.trim(), memo: input.memo.trim() };
+      if (item) {
+        Object.assign(item, values, { repair: input.status === 'repair' });
+      } else {
+        state.items.push({ no: state.nextNo, ...values, repair: false, loans: [] });
+        state.nextNo += 1;
+      }
+      return null;
+    }
+    function removeItem(no) {
+      const item = findItem(no);
+      if (!item || openLoan(item)) return false;
+      state.items = state.items.filter((it) => it.no !== no);
+      return true;
+    }
+
+    /* ---------- 表示 ----------
+       入力された文字は必ず textContent（文字として表示）で入れ、HTMLとしては扱わない。 */
+    function el(tag, props = {}, ...children) {
+      const node = document.createElement(tag);
+      for (const [key, value] of Object.entries(props)) {
+        if (key === 'class') node.className = value;
+        else if (key === 'text') node.textContent = value;
+        else if (key === 'onclick') node.addEventListener('click', value);
+        else node.setAttribute(key, value);
+      }
+      node.append(...children.filter(Boolean));
+      return node;
+    }
+    /* 全角・半角、大文字・小文字、ひらがな・カタカナの違いを無視して探す */
+    const normalize = (s) => s.normalize('NFKC').toLowerCase()
+      .replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+
+    function matchesFilter(item, filter) {
+      if (filter === 'all') return true;
+      if (filter === 'overdue') return overdueDays(item) > 0;
+      return statusOf(item) === filter;
+    }
+    function visibleItems() {
+      const words = normalize(view.text).split(/\s+/).filter(Boolean);
+      return state.items.filter((item) => {
+        if (!matchesFilter(item, view.filter)) return false;
+        if (view.type && item.type !== view.type) return false;
+        const loan = openLoan(item);
+        const target = normalize([formatNo(item.no), item.name, loan ? loan.borrower : ''].join('\n'));
+        return words.every((w) => target.includes(w));
+      });
+    }
+    function statusBadges(item) {
+      const status = statusOf(item);
+      const late = overdueDays(item);
+      const box = el('div', { class: 'status' }, el('span', { class: `badge badge-${status}`, text: STATUS_LABEL[status] }));
+      if (late > 0) box.append(el('span', { class: 'badge badge-overdue', text: `${late}日超過` }));
+      return box;
+    }
+    /* keep：この単位の途中では改行しない */
+    const keep = (text) => el('span', { class: 'keep', text });
+    function dueLine(loan) {
+      const left = daysBetween(today(), loan.dueOn);
+      const note = left === 0 ? '今日が返却予定日' : left > 0 ? `あと${left}日` : '';
+      return el('div', { class: 'loan-due' }, keep(`${shortDate(loan.dueOn)}返却予定`), ' ', note && keep(note));
+    }
+    function renderRow(item) {
+      const status = statusOf(item);
+      const loan = openLoan(item);
+      const main = {
+        available: ['貸し出す', () => openLend(item.no)],
+        lent: ['返却する', () => openReturn(item.no)],
+        repair: ['修理完了', () => finishRepair(item.no)]
+      }[status];
+      const button = (label, action, cls, onclick) =>
+        el('button', { type: 'button', class: cls, 'data-action': action, 'aria-label': `${label}：${item.name}`, text: label, onclick });
+      const cell = (cls, ...children) => el('td', { role: 'cell', class: cls }, ...children);
+
+      const loanCell = cell('c-loan');
+      if (loan) {
+        loanCell.append(el('div', { text: `${loan.borrower} さん` }), dueLine(loan));
+      } else if (status === 'repair') {
+        loanCell.append(el('div', { class: 'loan-due' }, keep('修理が終わるまで'), keep('貸し出せません')));
+      }
+      return el('tr', { role: 'row', 'data-no': item.no },
+        cell('c-id', el('span', { class: 'tag', text: formatNo(item.no) })),
+        cell('c-name', el('div', { class: 'item-name', text: item.name }), item.memo && el('div', { class: 'item-memo', text: item.memo })),
+        cell('c-type', item.type),
+        cell('c-place', item.place),
+        cell('c-status', statusBadges(item)),
+        loanCell,
+        cell('c-act', el('div', { class: 'actions' },
+          button(main[0], 'main', `btn btn-main${loan ? ' btn-return' : ''}`, main[1]),
+          button('編集', 'edit', 'btn', () => openItem(item.no)),
+          button('履歴', 'history', 'btn', () => openHistory(item.no))))
+      );
+    }
+    function render() {
+      for (const [key] of FILTERS) {
+        const count = state.items.filter((it) => matchesFilter(it, key)).length;
+        const btn = $(`count-${key}`);
+        btn.querySelector('b').textContent = count;
+        btn.setAttribute('aria-pressed', String(view.filter === key));
+        if (key === 'overdue') btn.classList.toggle('has-overdue', count > 0);
+      }
+      const items = visibleItems();
+      const filtering = view.filter !== 'all' || view.text.trim() !== '' || view.type !== '';
+      $('listBody').replaceChildren(...items.map(renderRow));
+      $('list').hidden = items.length === 0;
+      $('empty').hidden = items.length > 0;
+      $('emptyText').textContent = filtering ? '条件に合う備品はありません。' : '備品がまだ登録されていません。';
+      $('emptyClearBtn').hidden = !filtering;
+      $('emptyAddBtn').hidden = filtering;
+      const filterName = FILTERS.find(([key]) => key === view.filter)[1];
+      $('resultText').textContent = filtering
+        ? `${view.filter === 'all' ? '' : `「${filterName}」で絞り込み中　`}${state.items.length}件中 ${items.length}件を表示`
+        : `全${state.items.length}件を表示`;
+      $('clearBtn').hidden = !filtering || items.length === 0;
+      renderedOn = today();
+    }
+    let renderedOn = '';
+
+    function clearFilters() {
+      view.filter = 'all';
+      view.text = '';
+      view.type = '';
+      $('searchInput').value = '';
+      $('typeFilter').value = '';
+      render();
+    }
+    function update() {
+      save();
+      render();
+    }
+    let toastTimer;
+    function toast(text) {
+      $('toast').textContent = text;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 5000);
+    }
+    /* 一覧を作り直した後も、キーボード操作の位置を元の備品に戻す */
+    function focusRow(no, action = 'main') {
+      const btn = document.querySelector(`tr[data-no="${no}"] [data-action="${action}"]`);
+      (btn || $('listHeading')).focus({ preventScroll: !btn });
+    }
+
+    /* ---------- 入力画面 ---------- */
+    let current = null; // 操作中の備品の番号（新規登録は null）
+
+    function clearErrors(form) {
+      form.querySelectorAll('[id^="err-"]').forEach((p) => { p.hidden = true; p.textContent = ''; });
+      form.querySelectorAll('[aria-invalid]').forEach((f) => f.removeAttribute('aria-invalid'));
+    }
+    function showErrors(form, errors) {
+      clearErrors(form);
+      let first = null;
+      for (const [name, message] of Object.entries(errors)) {
+        const p = $(`err-${name}`);
+        p.textContent = message;
+        p.hidden = false;
+        const field = form.elements[name];
+        if (field instanceof HTMLElement) {
+          field.setAttribute('aria-invalid', 'true');
+          first = first || field;
+        }
+      }
+      if (first) first.focus();
+    }
+    function targetLine(node, item) {
+      node.replaceChildren(el('span', { class: 'tag', text: formatNo(item.no) }), ` ${item.name}`);
+    }
+    function open(dialogId) {
+      const dialog = $(dialogId);
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    }
+
+    function openItem(no) {
+      const item = no === null ? null : findItem(no);
+      const form = $('itemForm');
+      const status = item ? statusOf(item) : 'available';
+      const lent = status === 'lent';
+      current = no;
+      form.reset();
+      clearErrors(form);
+      $('itemTitle').textContent = item ? '備品を編集' : '備品を登録';
+      $('itemSubmit').textContent = item ? '保存する' : '登録する';
+      $('itemNo').textContent = formatNo(item ? item.no : state.nextNo);
+      $('itemNoHint').hidden = !!item;
+      if (item) {
+        for (const key of ['name', 'type', 'place', 'memo']) form.elements[key].value = item[key];
+      }
+      form.elements.status.value = status;
+      for (const radio of form.elements.status) radio.disabled = lent;
+      $('statusField').hidden = !item;
+      $('statusLentLabel').hidden = !lent;
+      $('statusReason').hidden = !lent;
+      $('deleteZone').hidden = !item;
+      $('deleteBtn').setAttribute('aria-disabled', String(lent));
+      $('deleteReason').hidden = !lent;
+      open('itemDialog');
+    }
+    function openLend(no) {
+      const item = findItem(no);
+      const form = $('lendForm');
+      current = no;
+      form.reset();
+      clearErrors(form);
+      targetLine($('lendTarget'), item);
+      form.elements.lentOn.value = today();
+      form.elements.lentOn.max = today();
+      form.elements.dueOn.min = today();
+      open('lendDialog');
+    }
+    function openReturn(no) {
+      const item = findItem(no);
+      const loan = openLoan(item);
+      const form = $('returnForm');
+      current = no;
+      form.reset();
+      clearErrors(form);
+      targetLine($('returnTarget'), item);
+      const late = overdueDays(item);
+      $('returnLoan').textContent = `${loan.borrower} さん　貸出日 ${fullDate(loan.lentOn)}　返却予定日 ${fullDate(loan.dueOn)}${late ? `（${late}日超過）` : ''}`;
+      const latest = loan.lentOn > today() ? loan.lentOn : today();
+      form.elements.returnedOn.value = latest;
+      form.elements.returnedOn.min = loan.lentOn;
+      form.elements.returnedOn.max = latest;
+      open('returnDialog');
+    }
+    function openHistory(no) {
+      const item = findItem(no);
+      targetLine($('historyTarget'), item);
+      const loans = [...item.loans].reverse().sort((a, b) => (a.lentOn < b.lentOn ? 1 : a.lentOn > b.lentOn ? -1 : 0));
+      const pair = (label, value) => el('div', {}, el('dt', { text: label }), el('dd', { text: value }));
+      const row = (loan) => {
+        const late = daysBetween(loan.dueOn, loan.returnedOn || today());
+        const badge = !loan.returnedOn
+          ? el('span', { class: `badge ${late > 0 ? 'badge-overdue' : 'badge-lent'}`, text: late > 0 ? `貸出中・${late}日超過` : '貸出中' })
+          : late > 0 && el('span', { class: 'badge badge-repair', text: `${late}日遅れで返却` });
+        return el('li', {},
+          el('div', { class: 'history-who' }, el('span', { text: `${loan.borrower} さん` }), badge),
+          el('dl', {}, pair('貸出日', fullDate(loan.lentOn)), pair('返却予定日', fullDate(loan.dueOn)),
+            pair('返却日', loan.returnedOn ? fullDate(loan.returnedOn) : '未返却')));
+      };
+      $('historyBody').replaceChildren(loans.length
+        ? el('ul', { class: 'history' }, ...loans.map(row))
+        : el('p', { class: 'field', text: 'まだ貸し出しの記録はありません。' }));
+      open('historyDialog');
+    }
+    function finishRepair(no) {
+      const item = findItem(no);
+      item.repair = false;
+      update();
+      toast(`「${item.name}」を在庫ありに戻しました`);
+      focusRow(no);
+    }
+    let onConfirm = null;
+    function confirmAction(title, text, okLabel, action) {
+      $('confirmTitle').textContent = title;
+      $('confirmText').textContent = text;
+      $('confirmOk').textContent = okLabel;
+      onConfirm = action;
+      open('confirmDialog');
+    }
+
+    /* ---------- 操作の受け付け ---------- */
+    $('itemForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = e.target.elements;
+      const no = current;
+      const errors = saveItem(no, {
+        name: f.name.value, type: f.type.value, place: f.place.value, memo: f.memo.value, status: f.status.value
+      });
+      if (errors) return showErrors(e.target, errors);
+      $('itemDialog').close();
+      if (no !== null) {
+        update();
+        toast(`「${findItem(no).name}」を保存しました`);
+        return focusRow(no, 'edit');
+      }
+      const item = state.items[state.items.length - 1];
+      save();
+      clearFilters();
+      toast(`${formatNo(item.no)}「${item.name}」を登録しました`);
+      const row = document.querySelector(`tr[data-no="${item.no}"]`);
+      row.classList.add('is-new');
+      row.scrollIntoView({ block: 'center' });
+      focusRow(item.no);
+    });
+    $('deleteBtn').addEventListener('click', () => {
+      const no = current;
+      const item = findItem(no);
+      if (!item || openLoan(item)) return;
+      const count = item.loans.length;
+      confirmAction('この備品を削除しますか？',
+        `${formatNo(no)}「${item.name}」を削除します。${count ? `この備品の貸出履歴（${count}件）も一緒に消えます。` : 'この備品の貸出履歴も一緒に消えます（今は0件）。'}削除すると元に戻せません。`,
+        '削除する', () => {
+          const done = removeItem(no);
+          $('itemDialog').close();
+          update();
+          toast(done ? `「${item.name}」を削除しました` : '貸出中のため削除できませんでした。先に返却を記録してください');
+          focusRow(no);
+        });
+    });
+    $('lendForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = e.target.elements;
+      const errors = lend(current, { borrower: f.borrower.value, lentOn: f.lentOn.value, dueOn: f.dueOn.value });
+      if (errors) return showErrors(e.target, errors);
+      $('lendDialog').close();
+      update();
+      const item = findItem(current);
+      toast(`「${item.name}」を ${openLoan(item).borrower} さんに貸し出しました`);
+      focusRow(current);
+    });
+    $('lendDate').addEventListener('change', (e) => { $('lendDue').min = e.target.value; });
+    $('returnForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errors = giveBack(current, e.target.elements.returnedOn.value);
+      if (errors) return showErrors(e.target, errors);
+      $('returnDialog').close();
+      update();
+      toast(`「${findItem(current).name}」の返却を記録しました`);
+      focusRow(current);
+    });
+    $('confirmOk').addEventListener('click', () => {
+      $('confirmDialog').close();
+      onConfirm();
+    });
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', () => btn.closest('dialog').close());
+    });
+    /* 入力し直した欄のエラーは消す */
+    document.querySelectorAll('dialog form').forEach((form) => {
+      form.addEventListener('input', (e) => {
+        const p = $(`err-${e.target.name}`);
+        if (p) p.hidden = true;
+        e.target.removeAttribute('aria-invalid');
+      });
+    });
+    $('addBtn').addEventListener('click', () => openItem(null));
+    $('emptyAddBtn').addEventListener('click', () => openItem(null));
+    $('clearBtn').addEventListener('click', () => { clearFilters(); $('searchInput').focus(); });
+    $('emptyClearBtn').addEventListener('click', () => { clearFilters(); $('searchInput').focus(); });
+    $('searchInput').addEventListener('input', (e) => { view.text = e.target.value; render(); });
+    $('typeFilter').addEventListener('change', (e) => { view.type = e.target.value; render(); });
+    $('resetBtn').addEventListener('click', () => {
+      confirmAction('最初の状態に戻しますか？',
+        '登録・編集・貸出などの変更はすべて消え、サンプルの20件に戻ります。',
+        '最初の状態に戻す', () => {
+          state = createSample();
+          $('storageWarning').hidden = true;
+          save();
+          clearFilters();
+          toast('最初の状態（サンプル20件）に戻しました');
+        });
+    });
+    /* 別のタブで変更されたら、こちらの表示も合わせる */
+    window.addEventListener('storage', (e) => {
+      if (e.key !== STORAGE_KEY || e.newValue === null) return;
+      const next = parseState(e.newValue);
+      if (next) { state = next; render(); }
+    });
+    /* 開いたまま日付が変わったら、期限切れを計算し直す */
+    const refreshIfNewDay = () => { if (renderedOn !== today()) render(); };
+    document.addEventListener('visibilitychange', refreshIfNewDay);
+    setInterval(refreshIfNewDay, 60000);
+
+    /* ---------- 開始 ---------- */
+    $('counts').append(...FILTERS.map(([key, label]) =>
+      el('button', {
+        type: 'button', class: 'count', id: `count-${key}`, 'aria-pressed': 'false',
+        onclick: () => { view.filter = view.filter === key ? 'all' : key; render(); }
+      },
+      el('span', { class: 'count-label', text: label }),
+      el('span', { class: 'count-num' }, el('b'), el('small', { text: '件' })))));
+    const options = () => TYPES.map((t) => el('option', { value: t, text: t }));
+    $('typeFilter').append(el('option', { value: '', text: 'すべての種類' }), ...options());
+    $('itemType').append(...options());
+    load();
+    render();
+  })();
+  </script>
+</body>
+</html>
