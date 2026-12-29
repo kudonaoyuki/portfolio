@@ -93,7 +93,10 @@ h1 { font-size: clamp(31px, 3.7vw, 50px); }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .shots img { border-radius: 20px; box-shadow: 0 0 0 2px var(--plum); } .shots figcaption { margin-bottom: 10px; font-weight: 700; font-size: 15px; }
 .limit { margin-top: 40px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.4); }
 .after { margin-top: 6px; }
-footer { padding: 26px 0; background: var(--plum); color: #fff; font-size: 14px; }
+.promise { padding: 100px 0 110px; background: var(--leaf); }
+.promise dl { margin: 44px 0 0; } .promise dl > div { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; padding: 24px 0; border-top: 2px solid #CFDFD0; } .promise dl > div:last-child { border-bottom: 2px solid #CFDFD0; }
+.promise dt { font-family: var(--round); font-weight: 700; font-size: 20px; line-height: 1.6; } .promise dd { margin: 0; max-width: 44em; }
+footer { padding: 40px 0 30px; background: var(--plum); color: #fff; font-size: 14px; } footer p { max-width: 62em; } footer p + p { margin-top: 12px; }
 
 dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 28px; background: #fff; color: var(--plum); overflow: hidden auto; overscroll-behavior: contain; } dialog::backdrop { background: rgba(40, 20, 32, .65); }
 .dlg { padding: 36px; } .dlg h3 { font-size: 24px; } .dlg > p { margin-top: 10px; } .dlg li { margin-top: 16px; } .dlg strong { display: block; color: var(--green); } .dlg .acts { margin-top: 28px; }
@@ -107,6 +110,7 @@ dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
   .choices { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-left: 32px; } .choices button { min-height: 48px; } .say { padding: 12px 18px; } .hero .acts .btn { flex: 1 1 100%; }
   .works { padding: 68px 0 76px; border-radius: 36px 36px 0 0; } .grid { grid-template-columns: minmax(0, 1fr); gap: 52px; margin-top: 34px; } .grid h3 { font-size: 22px; }
   .fix { padding: 72px 0; } .fix .wrap { gap: 36px; } .shots { gap: 12px; } .hero .acts .more-link { flex: 1 1 100%; justify-content: center; }
+  .promise { padding: 68px 0 72px; } .promise dl { margin-top: 30px; } .promise dl > div { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 20px 0; } .promise dt { font-size: 18px; }
   .flow { padding: 68px 0 72px; } .flow ol { margin-top: 30px; } .flow li { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 0; } .can { padding: 72px 0; } .ask { padding: 72px 0 80px; } .letter pre { padding: 22px 20px; } .dlg { padding: 28px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -116,7 +120,7 @@ dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
 <header><div class="wrap">
   <a class="logo" href="#top">PORTFOLIO</a>
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">メニュー</button>
-  <nav id="nav"><a href="#works">制作見本</a><a href="#flow">ご依頼の流れ</a><a href="#can">お願いできること</a><a href="#ask">相談文をつくる</a></nav>
+  <nav id="nav"><a href="#works">制作見本</a><a href="#flow">ご依頼の流れ</a><a href="#can">お願いできること</a><a href="#promise">お約束</a><a href="#ask">相談文をつくる</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -173,6 +177,21 @@ dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
   </div>
 </div></section>
 
+<section class="promise" id="promise"><div class="wrap">
+  <h2><span class="nb">お互いに安心して</span><span class="nb">進めるための約束</span></h2>
+  <p class="sub"><span class="nb">ご依頼の前に、</span><span class="nb">知って</span><span class="nb">おいて</span><span class="nb">ほしい</span><span class="nb">ことです。</span><span class="nb">細かい条件は、</span><span class="nb">見積もりの</span><span class="nb">ときに</span><span class="nb">文章で</span><span class="nb">確認します。</span></p>
+  <dl>
+    <div><dt>作業を始める時期</dt><dd><span class="nb">作る範囲・</span><span class="nb">金額・</span><span class="nb">納期を</span><span class="nb">文章で決め、</span><span class="nb">ご利用の</span><span class="nb">サービスで</span><span class="nb">契約と</span><span class="nb">前払い</span><span class="nb">（仮払いなど）の</span><span class="nb">手続きが</span><span class="nb">済んでから</span><span class="nb">始めます。</span></dd></div>
+    <div><dt>直しと追加のご要望</dt><dd><span class="nb">見積もりに</span><span class="nb">入っている</span><span class="nb">内容の</span><span class="nb">直しは、</span><span class="nb">2回まで</span><span class="nb">金額に</span><span class="nb">含みます。</span><span class="nb">一度に</span><span class="nb">まとめて</span><span class="nb">いただいた分を</span><span class="nb">1回と</span><span class="nb">数え、</span><span class="nb">私の</span><span class="nb">ミスの</span><span class="nb">直しは</span><span class="nb">数えません。</span><span class="nb">あとから</span><span class="nb">増えた</span><span class="nb">ご要望は、</span><span class="nb">追加の</span><span class="nb">金額と</span><span class="nb">納期を</span><span class="nb">お伝えし、</span><span class="nb">了承を</span><span class="nb">いただいてから</span><span class="nb">作ります。</span></dd></div>
+    <div><dt>お渡し後の確認と不具合</dt><dd><span class="nb">お渡しから</span><span class="nb">7日以内に、</span><span class="nb">動作を</span><span class="nb">ご確認ください。</span><span class="nb">30日以内に</span><span class="nb">ご連絡</span><span class="nb">いただいた</span><span class="nb">不具合は、</span><span class="nb">無料で</span><span class="nb">直します。</span><span class="nb">ご自身で</span><span class="nb">変更された</span><span class="nb">部分や、</span><span class="nb">外部サービスの</span><span class="nb">仕様変更が</span><span class="nb">原因の</span><span class="nb">ものは、</span><span class="nb">別に</span><span class="nb">お見積もり</span><span class="nb">します。</span></dd></div>
+    <div><dt>途中でやめる場合</dt><dd><span class="nb">ご都合で</span><span class="nb">途中で</span><span class="nb">やめる</span><span class="nb">場合は、</span><span class="nb">進んだ分の</span><span class="nb">料金を</span><span class="nb">いただきます。</span><span class="nb">手続きは、</span><span class="nb">ご利用の</span><span class="nb">サービスの</span><span class="nb">ルールに</span><span class="nb">合わせます。</span></dd></div>
+    <div><dt>送らないでほしい情報</dt><dd><span class="nb">パスワード、</span><span class="nb">カード番号、</span><span class="nb">お客さまの</span><span class="nb">名簿などは</span><span class="nb">送らないで</span><span class="nb">ください。</span></dd></div>
+    <div><dt>著作権と実績紹介</dt><dd><span class="nb">できたものの</span><span class="nb">著作権は、</span><span class="nb">お支払いが</span><span class="nb">終わった</span><span class="nb">時点で</span><span class="nb">お渡しします。</span><span class="nb">ほかの</span><span class="nb">仕事でも</span><span class="nb">使う</span><span class="nb">共通の</span><span class="nb">部品や、</span><span class="nb">ほかの人が</span><span class="nb">作った</span><span class="nb">素材は</span><span class="nb">除きます。</span><span class="nb">実績として</span><span class="nb">紹介するのは、</span><span class="nb">許可を</span><span class="nb">いただいた</span><span class="nb">場合だけです。</span></dd></div>
+    <div><dt>補償の上限</dt><dd><span class="nb">私の</span><span class="nb">責任で</span><span class="nb">損害が</span><span class="nb">出た</span><span class="nb">場合の</span><span class="nb">補償は、</span><span class="nb">その</span><span class="nb">お仕事で</span><span class="nb">受け取った</span><span class="nb">金額までと</span><span class="nb">します。</span><span class="nb">わざと、</span><span class="nb">または</span><span class="nb">重大な</span><span class="nb">不注意に</span><span class="nb">よる</span><span class="nb">場合は</span><span class="nb">除きます。</span></dd></div>
+    <div><dt>やりとりとお支払い</dt><dd><span class="nb">ご利用の</span><span class="nb">サービスの</span><span class="nb">中だけで</span><span class="nb">行います。</span><span class="nb">サービスの</span><span class="nb">外での</span><span class="nb">ご連絡や、</span><span class="nb">直接の</span><span class="nb">お振り込みには</span><span class="nb">応じていません。</span></dd></div>
+  </dl>
+</div></section>
+
 <section class="ask" id="ask"><div class="wrap">
   <h2><span class="nb">選ぶだけで、</span><span class="nb">相談文ができます</span></h2>
   <p>下の文章は、このままでも送れます。コピーして、クラウドワークス・ランサーズ・ココナラなどのメッセージ窓口に貼り付けてください。</p>
@@ -187,7 +206,11 @@ dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
   </div>
 </div></section>
 </main>
-<footer><div class="wrap">© 2026 PORTFOLIO</div></footer>
+<footer><div class="wrap">
+  <p><span class="nb">制作見本に</span><span class="nb">出てくる</span><span class="nb">お店・</span><span class="nb">人物・</span><span class="nb">データは</span><span class="nb">架空です。</span><span class="nb">文章や</span><span class="nb">画面を、</span><span class="nb">無断で</span><span class="nb">転載しないで</span><span class="nb">ください。</span></p>
+  <p><span class="nb">このページでは、</span><span class="nb">アクセス解析を</span><span class="nb">使っていません。</span><span class="nb">相談文に</span><span class="nb">入力した</span><span class="nb">内容は、</span><span class="nb">どこにも</span><span class="nb">送信されません。</span><span class="nb">サイトの</span><span class="nb">公開に</span><span class="nb">GitHub Pages、</span><span class="nb">文字の</span><span class="nb">表示に</span><span class="nb">Google Fontsを</span><span class="nb">使っているため、</span><span class="nb">ページを</span><span class="nb">開くと</span><span class="nb">IPアドレスなどが</span><span class="nb">それぞれの</span><span class="nb">会社に</span><span class="nb">送られます。</span></p>
+  <p>© 2026 PORTFOLIO</p>
+</div></footer>
 
 <dialog id="detail" aria-labelledby="dTitle"><div class="dlg"><h3 id="dTitle"></h3><p id="dDesc"></p><ul id="dList"></ul><div class="acts"><a class="btn" id="dLink" target="_blank" rel="noopener noreferrer"></a><button type="button" class="btn line" id="dClose">閉じる</button></div></div></dialog>
 
