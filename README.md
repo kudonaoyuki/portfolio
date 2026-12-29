@@ -1,11 +1,11 @@
 # Portfolio（GitHub Pages 公開用セット）
 
 ## 同梱ファイル
-- `index.html`：ポートフォリオ本体（青を基調に、作品の実際の画面を大きく見せるデザイン／4作品を掲載）
+- `index.html`：ポートフォリオ本体（白を基調にしたやわらかいデザイン／4作品の紹介、相談から受け取りまでの流れ、相談文づくり）
 - `komorebi-seitai-lp.html`：制作見本①「こもれび整体院」サンプルLP
 - `sheets-gas-demo.html`：制作見本②「スプレッドシート × GAS 業務自動化」体験デモ（実コード付き）
 - `equipment-demo.html`：制作見本③「備品・貸出管理アプリ」体験デモ（架空データ。登録・検索・貸出・返却・履歴。入力内容はブラウザ内だけに保存）
-- `images/`：`index.html` の作品画面と、`komorebi-seitai-lp.html` の写真（このフォルダがないと画像が表示されません）
+- `images/`：`index.html` の作品画面・不具合を直す前後の画像と、`komorebi-seitai-lp.html` の写真（このフォルダがないと画像が表示されません）
 
 ※ 『ITのしくみ』（`https://kudonaoyuki.github.io/kouryaku-site/`）は既存公開URLへ直接リンクしています。
 
