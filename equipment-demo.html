@@ -133,6 +133,9 @@
       background: var(--surface); font-size: 16px; line-height: 1.6;
     }
     .control::placeholder { color: var(--soft); opacity: 1; }
+    /* iPhoneの日付欄は幅の指定を無視して右にはみ出すため、標準の見た目を外す */
+    input[type="date"].control { -webkit-appearance: none; appearance: none; min-width: 0; }
+    input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     .control[aria-invalid="true"] { border: 2px solid var(--red); background: #FFF9FA; }
     textarea.control { min-height: 84px; resize: vertical; }
     .result-line {
@@ -188,7 +191,7 @@
     dialog {
       width: min(540px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
       padding: 0; border: 0; border-radius: 10px;
-      background: var(--surface); color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
+      background: var(--surface); color: var(--ink); overflow: hidden auto; overscroll-behavior: contain;
       box-shadow: 0 24px 60px -12px rgba(21, 24, 29, .5);
     }
     dialog::backdrop { background: rgba(21, 24, 29, .6); }
