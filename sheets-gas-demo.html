@@ -4,331 +4,431 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>スプレッドシート × GAS 業務自動化デモ｜PORTFOLIO</title>
-  <meta name="description" content="スプレッドシートの入力チェック・重複検知・月次自動集計をブラウザで体験できるGAS業務自動化デモ。" />
+  <meta name="description" content="売上・経費の表の入力まちがいを見つけ、その場で直し、月ごとに集計するまでを試せるデモです。" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="スプレッドシート × GAS 業務自動化デモ" />
-  <meta property="og:description" content="入力チェック・月次集計・グラフ化・CSV出力・実コード（Code.gs）を体験できるポートフォリオ用デモ。" />
+  <meta property="og:description" content="入力まちがいを見つけて、直して、月ごとに集計。スプレッドシートに貼れるコードも公開しています。" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='12' fill='%23FFFFFF'%3EGAS%3C/text%3E%3C/svg%3E" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: "Inter", "Noto Sans JP", sans-serif;
-      background-color: #F1F5F9;
-      color: #0F172A;
-      overflow-x: hidden;
+    :root {
+      --ink: #0F172A; --soft: #475569; --line: #CBD5E1; --hair: #E2E8F0; --bg: #F1F5F9; --pale: #F8FAFC;
+      --teal: #0F766E; --teal-d: #115E59; --teal-pale: #F0FDFA; --amber: #B45309; --amber-d: #92400E;
+      --red: #BE123C; --red-pale: #FEF2F2; --red-line: #FECDD3; --green: #047857; --green-pale: #D1FAE5; --focus: #1D4ED8;
     }
-    .font-mono-code {
-      font-family: "JetBrains Mono", monospace;
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.7 "Inter", "Noto Sans JP", sans-serif; }
+    h1, h2, p, ol, ul { margin: 0; }
+    ol, ul { padding: 0; list-style: none; }
+    [hidden] { display: none !important; }
+    .nb { display: inline-block; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .wrap { max-width: 1152px; margin: 0 auto; padding: 0 20px; }
+
+    .top { background: #0B0D12; color: #F1F5F9; }
+    .top .wrap { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .top h1 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+    .top a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #475569; border-radius: 10px; color: #F1F5F9; font-size: 13px; text-decoration: none; }
+    .top a:hover { border-color: #F1F5F9; }
+
+    main.wrap { padding-top: 28px; padding-bottom: 48px; }
+    .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-bottom: 20px; }
+    .flow { display: flex; flex-wrap: wrap; gap: 6px 10px; font-weight: 700; }
+    .flow li:not(:last-child)::after { content: "→"; margin-left: 10px; color: var(--soft); font-weight: 400; }
+
+    .sheet { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: clip; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 20px; background: var(--pale); border-bottom: 1px solid var(--hair); }
+    .btn { min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.4; }
+    .btn.check { background: var(--amber); color: #fff; }
+    .btn.check:hover { background: var(--amber-d); }
+    .btn.sum, .btn.save { background: var(--teal); color: #fff; }
+    .btn.sum:hover, .btn.save:hover { background: var(--teal-d); }
+    .btn.plain { background: #fff; border-color: #94A3B8; color: #1E293B; }
+    .btn.plain:hover { background: var(--bg); }
+    .btn.del { background: #fff; border-color: var(--red); color: var(--red); }
+    .btn.del:hover { background: var(--red-pale); }
+    .btn.quiet { background: none; color: var(--soft); font-weight: 500; }
+    .btn.quiet:hover { color: var(--ink); background: var(--hair); }
+    .bar .quiet { margin-left: auto; }
+
+    .status { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 48px; padding: 8px 20px; background: #E2E8F0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .status.ng { background: #FFE4E6; }
+    .status.ok { background: #CCFBF1; }
+    .status button { flex: none; min-height: 40px; padding: 0 12px; border: 1px solid #64748B; border-radius: 10px; background: #fff; font-size: 13px; font-weight: 600; }
+
+    .tabs { display: flex; padding: 0 12px; background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto; }
+    .tabs button { min-height: 48px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; }
+    .tabs button[aria-selected="true"] { background: #fff; border-color: var(--teal); color: var(--teal); font-weight: 700; }
+    .tabs :focus-visible { outline-offset: -3px; }
+    .badge { display: inline-block; min-width: 20px; margin-left: 4px; padding: 0 6px; border-radius: 10px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; }
+    .panel { padding: 20px; }
+    .panel > .lead { margin-bottom: 14px; color: var(--soft); font-size: 14px; }
+    .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 14px; }
+    .head p { color: var(--soft); font-size: 14px; }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    th { padding: 10px 12px; background: var(--bg); color: #334155; font-weight: 600; white-space: nowrap; }
+    td { padding: 8px 12px; border-top: 1px solid var(--hair); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .frame { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .rows .no { width: 44px; color: var(--soft); text-align: center; }
+    .rows .id, .rows .date, .rows .amt, .rows .cat { white-space: nowrap; }
+    .rows .memo { min-width: 160px; overflow-wrap: anywhere; }
+    .rows .judge { min-width: 170px; }
+    .rows .act { width: 76px; padding-left: 0; }
+    .rows tr.ng > td { background: var(--red-pale); }
+    .rows tr.new > td { box-shadow: inset 0 2px var(--teal), inset 0 -2px var(--teal); }
+    .miss { color: var(--red); font-weight: 700; }
+    .type { padding: 2px 8px; border-radius: 6px; background: var(--bg); color: #334155; white-space: nowrap; }
+    .type.sales { background: #CCFBF1; color: var(--teal-d); }
+    .pill { display: inline-block; padding: 1px 10px; border-radius: 12px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .pill.ok { background: var(--green-pale); color: #065F46; }
+    .pill.ng { background: var(--red); color: #fff; }
+    .pill.yet { background: var(--bg); color: var(--soft); font-weight: 500; }
+    .why { margin-top: 2px; color: #9F1239; font-size: 13px; line-height: 1.5; }
+    .edit-btn { min-height: 40px; padding: 0 14px; border: 1px solid #94A3B8; border-radius: 10px; background: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .edit-btn:hover { background: var(--bg); }
+    .ng .edit-btn { border-color: var(--red); color: var(--red); }
+
+    .form { padding: 18px; background: var(--pale); contain: inline-size; }
+    #addArea .form { margin-bottom: 16px; border: 1px solid var(--line); border-radius: 12px; }
+    tr.editing > td { padding: 0; border-top: 2px solid var(--teal); border-bottom: 2px solid var(--teal); }
+    .form h2 { font-size: 16px; }
+    .form .why { margin: 4px 0 0; font-size: 14px; }
+    .fields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .fields label { display: block; margin-bottom: 4px; color: #334155; font-size: 13px; font-weight: 600; }
+    .fields input, .fields select { width: 100%; min-width: 0; height: 44px; padding: 0 10px; border: 1px solid #94A3B8; border-radius: 10px; background: #fff; font-size: 15px; }
+    .fields [aria-invalid="true"] { border: 2px solid var(--red); background: var(--red-pale); }
+    .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+    .acts .del { margin-left: auto; }
+
+    .empty { padding: 40px 20px; border: 1px dashed #94A3B8; border-radius: 12px; text-align: center; }
+    .empty p { margin-bottom: 14px; }
+    .old { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; padding: 12px 16px; border: 1px solid #F59E0B; border-radius: 12px; background: #FFFBEB; font-weight: 600; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpis div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+    .kpis dt { color: #334155; font-size: 13px; font-weight: 600; }
+    .kpis dd { margin: 2px 0 0; font-size: 24px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; }
+    .kpis .main { background: var(--teal-pale); border-color: #5EEAD4; }
+    .kpis .out { background: var(--red-pale); border-color: var(--red-line); }
+    .kpis { margin-top: 0; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .two td, .two th { white-space: nowrap; }
+    .two h2 { margin-bottom: 8px; font-size: 15px; }
+    .chart { position: relative; height: 260px; }
+
+    .todo li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border: 1px solid var(--red-line); border-radius: 12px; background: var(--red-pale); }
+    .todo li + li { margin-top: 10px; }
+    .todo .why { font-size: 14px; }
+    .good { padding: 16px; border-radius: 12px; background: var(--green-pale); color: #065F46; font-weight: 600; }
+
+    .steps { margin: 0 0 16px 1.4em; list-style: decimal; font-size: 14px; }
+    pre { margin: 0; padding: 18px; border-radius: 12px; background: #0B0D12; color: #E2E8F0; font: 13px/1.7 "JetBrains Mono", "Noto Sans JP", monospace; overflow: auto; max-height: 560px; }
+    pre code { font: inherit; }
+    .foot { margin-top: 18px; color: var(--soft); font-size: 13px; }
+
+    @media (max-width: 1000px) { .fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 980px) {
+      .wrap { padding: 0 14px; }
+      .top h1 { font-size: 14px; }
+      main.wrap { padding-top: 18px; }
+      .bar { padding: 12px 14px; }
+      .bar .btn { padding: 0 14px; }
+      .bar .check, .bar .sum { flex: 1 1 calc(50% - 5px); padding: 0 6px; }
+      .status { padding: 8px 14px; }
+      .tabs { padding: 0; }
+      .tabs button { flex: 1 0 auto; padding: 0 8px; font-size: 13px; }
+      .panel { padding: 14px; }
+      .fields { grid-template-columns: 1fr 1fr; }
+      .fields input, .fields select { font-size: 16px; }
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .kpis dd { font-size: 20px; }
+      .two { grid-template-columns: minmax(0, 1fr); }
+      .two th, .two td { padding-left: 8px; padding-right: 8px; }
+      .rows.frame { border: 0; border-radius: 0; overflow: visible; }
+      .rows table, .rows tbody { display: block; }
+      .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .rows tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "no id amt" "date date cat" "memo memo type" "judge judge act"; gap: 4px 10px; align-items: center; margin-bottom: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+      .rows tr.ng { background: var(--red-pale); border-color: #FB7185; }
+      .rows tr.new { border: 2px solid var(--teal); }
+      .rows tr.new > td { box-shadow: none; }
+      .rows td { padding: 0; border: 0; }
+      .rows .no { grid-area: no; width: auto; min-width: 1.4em; } .rows .id { grid-area: id; font-weight: 600; } .rows .amt { grid-area: amt; font-size: 16px; font-weight: 700; }
+      .rows .date { grid-area: date; } .rows .cat { grid-area: cat; text-align: right; } .rows .memo { grid-area: memo; min-width: 0; } .rows .typ { grid-area: type; text-align: right; }
+      .rows .judge { grid-area: judge; min-width: 0; } .rows .act { grid-area: act; width: auto; justify-self: end; }
+      .edit-btn { min-height: 44px; }
+      .rows tr.editing { display: block; padding: 0; border: 2px solid var(--teal); overflow: hidden; }
+      .rows tr.editing > td { display: block; border: 0; }
+      .form { padding: 14px; }
+      .todo li { padding: 12px 14px; }
     }
-    .sheet-tab.active {
-      background-color: #FFFFFF;
-      color: #0F766E;
-      border-bottom: 2px solid #0F766E;
-      font-weight: 600;
-    }
-    .row-error {
-      background-color: #FEF2F2 !important;
-    }
-    .row-warn {
-      background-color: #FFFBEB !important;
+    @media (max-width: 370px) {
+      .tabs button { padding: 0 5px; font-size: 12px; }
+      .tabs .badge { min-width: 18px; margin-left: 2px; padding: 0 4px; line-height: 18px; }
+      .kpis div { padding: 12px; }
+      .kpis dd { font-size: 18px; }
+      .two th, .two td { padding-left: 4px; padding-right: 4px; font-size: 12px; }
     }
   </style>
 </head>
-<body class="antialiased">
-
-  <!-- Top Bar (matches dark portfolio shell) -->
-  <header class="bg-[#0B0D12] text-slate-100 border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono-code text-[11px] shrink-0">
-          GAS DEMO
-        </span>
-        <h1 class="text-sm sm:text-base font-semibold truncate">
-          月次売上・経費 入力チェック＆自動集計システム
-        </h1>
-      </div>
-      <a href="./index.html" class="text-xs text-slate-300 hover:text-white border border-white/15 rounded-lg px-3 py-1.5 shrink-0 transition-colors">
-        ← ポートフォリオに戻る
-      </a>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1><span class="nb">売上・経費の</span><span class="nb">入力チェックと月次集計</span></h1>
+      <a href="./index.html">戻る</a>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-5 py-6 sm:py-8 space-y-6">
+  <main class="wrap">
+    <div class="intro">
+      <p><span class="nb">架空の小売店のデータです。</span><span class="nb">入力まちがいを3つ入れてあります。</span></p>
+      <ol class="flow"><li>見つける</li><li>直す</li><li>集計する</li></ol>
+    </div>
 
-    <!-- Before / After Value Strip -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
-        <div>
-          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Before（手作業）</p>
-          <p class="text-lg font-bold text-slate-700 mt-0.5">目で見て確認し、手で集計</p>
-          <p class="text-xs text-slate-500 mt-0.5">入力漏れ・重複の見落としリスクあり</p>
+    <section class="sheet" aria-label="売上・経費の表">
+      <div class="bar">
+        <button type="button" class="btn check" id="btnValidate">① 入力チェック</button>
+        <button type="button" class="btn sum" id="btnAggregate">② 月ごとに集計</button>
+        <button type="button" class="btn plain" id="btnExportCsv">CSVに書き出す</button>
+        <button type="button" class="btn quiet" id="btnReset">最初に戻す</button>
+      </div>
+      <div class="status" id="statusBanner"><span id="statusText" role="status"></span><button type="button" id="btnUndo" hidden>元に戻す</button></div>
+      <div class="tabs" role="tablist" aria-label="表示の切り替え">
+        <button type="button" role="tab" id="tab-input" data-tab="input" aria-controls="panel-input">明細データ</button>
+        <button type="button" role="tab" id="tab-summary" data-tab="summary" aria-controls="panel-summary">月次サマリー</button>
+        <button type="button" role="tab" id="tab-log" data-tab="log" aria-controls="panel-log">要確認<span id="errorBadge" class="badge" hidden></span></button>
+        <button type="button" role="tab" id="tab-code" data-tab="code" aria-controls="panel-code">GASコード</button>
+      </div>
+
+      <div class="panel" id="panel-input" role="tabpanel" aria-labelledby="tab-input">
+        <div class="head">
+          <p id="rowCount"></p>
+          <button type="button" class="btn plain" id="btnAdd">＋ 行を足す</button>
         </div>
-        <span class="text-xs font-mono-code px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">MANUAL</span>
-      </div>
-      <div class="bg-teal-50/80 rounded-2xl border border-teal-200 p-4 flex items-center justify-between">
-        <div>
-          <p class="text-[11px] font-semibold text-teal-700 uppercase tracking-wider">After（GAS自動化）</p>
-          <p class="text-lg font-bold text-teal-900 mt-0.5">ボタンで確認から集計まで</p>
-          <p class="text-xs text-teal-700 mt-0.5">異常行を自動ハイライト＆月次転記</p>
-        </div>
-        <span class="text-xs font-mono-code px-2.5 py-1 rounded-full bg-teal-600 text-white">AUTO</span>
-      </div>
-      <div class="bg-white rounded-2xl border border-slate-200 p-4">
-        <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">試せること</p>
-        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-          架空の小売店のデータです。<strong>「重複ID・金額未入力・カテゴリ未選択」</strong>をわざと入れてあります。下のボタンで動作を試せます。
-        </p>
-      </div>
-    </section>
-
-    <!-- Action Toolbar (simulates Google Sheets custom menu) -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="btnValidate" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
-            ① 入力チェックを実行
-          </button>
-          <button type="button" id="btnAggregate" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
-            ② 月次集計・転記を実行
-          </button>
-          <button type="button" id="btnExportCsv" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-medium transition-colors">
-            CSV出力
-          </button>
-        </div>
-        <button type="button" id="btnReset" class="px-3 py-1.5 rounded-lg text-xs text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition-colors">
-          初期データに戻す
-        </button>
-      </div>
-
-      <!-- Status Log Banner -->
-      <div id="statusBanner" class="px-4 sm:px-5 py-2.5 text-xs bg-slate-100/80 border-b border-slate-200 text-slate-600 flex items-center justify-between gap-2">
-        <span id="statusText">待機中：まずは「① 入力チェックを実行」または「② 月次集計・転記を実行」を押してください。</span>
-        <span id="statusTime" class="font-mono-code text-[11px] text-slate-400 shrink-0"></span>
-      </div>
-
-      <!-- Sheet Tabs -->
-      <div class="flex items-center border-b border-slate-200 bg-slate-100 px-3 overflow-x-auto">
-        <button type="button" data-tab="input" class="sheet-tab active px-4 py-2.5 text-xs sm:text-sm text-slate-600 whitespace-nowrap">
-          明細データ（入力）
-        </button>
-        <button type="button" data-tab="summary" class="sheet-tab px-4 py-2.5 text-xs sm:text-sm text-slate-600 whitespace-nowrap">
-          月次サマリー（自動出力）
-        </button>
-        <button type="button" data-tab="log" class="sheet-tab px-4 py-2.5 text-xs sm:text-sm text-slate-600 whitespace-nowrap">
-          エラーチェック結果 <span id="errorBadge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px]">0</span>
-        </button>
-        <button type="button" data-tab="code" class="sheet-tab px-4 py-2.5 text-xs sm:text-sm text-slate-600 whitespace-nowrap">
-          GASコード（Code.gs）
-        </button>
-      </div>
-
-      <!-- Tab Panel: Input Sheet -->
-      <div id="panel-input" class="tab-panel p-4 sm:p-5 space-y-4">
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
-            <thead>
-              <tr class="bg-slate-100 text-slate-600 border-b border-slate-200">
-                <th class="py-2.5 px-3 font-medium w-10 text-center">#</th>
-                <th class="py-2.5 px-3 font-medium">伝票ID</th>
-                <th class="py-2.5 px-3 font-medium">日付</th>
-                <th class="py-2.5 px-3 font-medium">区分</th>
-                <th class="py-2.5 px-3 font-medium">カテゴリ</th>
-                <th class="py-2.5 px-3 font-medium">内容</th>
-                <th class="py-2.5 px-3 font-medium text-right">金額（円）</th>
-                <th class="py-2.5 px-3 font-medium">判定</th>
-              </tr>
-            </thead>
-            <tbody id="inputTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+        <div id="addArea"></div>
+        <div class="rows frame">
+          <table>
+            <thead><tr><th class="no">行</th><th>伝票ID</th><th>日付</th><th>区分</th><th>カテゴリ</th><th>内容</th><th class="num">金額（円）</th><th>判定</th><th><span hidden>操作</span></th></tr></thead>
+            <tbody id="inputTableBody"></tbody>
           </table>
         </div>
-
-        <!-- Add row mini form -->
-        <form id="addRowForm" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 grid grid-cols-2 sm:grid-cols-6 gap-2.5 items-end">
-          <div>
-            <label class="block text-[11px] text-slate-500 mb-1" for="newId">伝票ID</label>
-            <input id="newId" type="text" placeholder="INV-011" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-500 mb-1" for="newDate">日付</label>
-            <input id="newDate" type="date" value="2026-12-26" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-500 mb-1" for="newType">区分</label>
-            <select id="newType" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
-              <option value="売上">売上</option>
-              <option value="経費">経費</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-500 mb-1" for="newCat">カテゴリ</label>
-            <select id="newCat" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
-              <option value="店頭販売">店頭販売</option>
-              <option value="ネット販売">ネット販売</option>
-              <option value="卸売">卸売</option>
-              <option value="仕入れ">仕入れ</option>
-              <option value="消耗品">消耗品</option>
-              <option value="">（未選択）</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-500 mb-1" for="newAmount">金額</label>
-            <input id="newAmount" type="number" placeholder="35000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-          </div>
-          <button type="submit" class="py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium transition-colors">
-            ＋ 行を追加
-          </button>
-        </form>
       </div>
 
-      <!-- Tab Panel: Summary -->
-      <div id="panel-summary" class="tab-panel hidden p-4 sm:p-5 space-y-6">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="rounded-xl bg-teal-50 border border-teal-200 p-4">
-            <p class="text-[11px] text-teal-700 font-medium">売上合計（正常行）</p>
-            <p id="kpiSales" class="text-xl sm:text-2xl font-bold text-teal-900 mt-1">¥0</p>
-          </div>
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
-            <p class="text-[11px] text-slate-600 font-medium">経費合計（正常行）</p>
-            <p id="kpiExpense" class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">¥0</p>
-          </div>
-          <div class="rounded-xl bg-sky-50 border border-sky-200 p-4">
-            <p class="text-[11px] text-sky-700 font-medium">差引収支</p>
-            <p id="kpiProfit" class="text-xl sm:text-2xl font-bold text-sky-900 mt-1">¥0</p>
-          </div>
-          <div class="rounded-xl bg-rose-50 border border-rose-200 p-4">
-            <p class="text-[11px] text-rose-700 font-medium">除外（要確認）件数</p>
-            <p id="kpiExcluded" class="text-xl sm:text-2xl font-bold text-rose-800 mt-1">0件</p>
-          </div>
+      <div class="panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" hidden>
+        <div class="empty" id="sumEmpty">
+          <p>まだ集計していません。</p>
+          <button type="button" class="btn sum" data-run="aggregate">② 月ごとに集計</button>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-7 border border-slate-200 rounded-xl p-4 bg-white">
-            <p class="text-xs font-semibold text-slate-700 mb-3">月別 売上・経費バランス（自動集計）</p>
-            <div class="relative h-64">
-              <canvas id="summaryChart"></canvas>
+        <div id="sumBody" hidden>
+          <div class="old" id="sumOld" hidden><span>表を変える前の集計です。</span><button type="button" class="btn sum" data-run="aggregate">集計し直す</button></div>
+          <dl class="kpis">
+            <div class="main"><dt>売上合計</dt><dd id="kpiSales"></dd></div>
+            <div><dt>経費合計</dt><dd id="kpiExpense"></dd></div>
+            <div><dt>差引</dt><dd id="kpiProfit"></dd></div>
+            <div id="kpiOutBox"><dt><span class="nb">集計に</span><span class="nb">入っていない行</span></dt><dd id="kpiExcluded"></dd></div>
+          </dl>
+          <div class="two">
+            <div>
+              <h2>月ごと</h2>
+              <div class="frame"><table><thead><tr><th>年月</th><th class="num">売上</th><th class="num">経費</th><th class="num">差引</th></tr></thead><tbody id="monthTableBody"></tbody></table></div>
+            </div>
+            <div>
+              <h2>カテゴリごと</h2>
+              <div class="frame"><table><thead><tr><th>区分</th><th>カテゴリ</th><th class="num">金額</th></tr></thead><tbody id="categoryTableBody"></tbody></table></div>
             </div>
           </div>
-          <div class="lg:col-span-5 border border-slate-200 rounded-xl overflow-hidden bg-white">
-            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-700">
-              カテゴリ別内訳
-            </div>
-            <table class="w-full text-xs text-left">
-              <thead class="border-b border-slate-200 text-slate-500 bg-slate-50/50">
-                <tr>
-                  <th class="py-2 px-3">区分</th>
-                  <th class="py-2 px-3">カテゴリ</th>
-                  <th class="py-2 px-3 text-right">金額</th>
-                </tr>
-              </thead>
-              <tbody id="categoryTableBody" class="divide-y divide-slate-100"></tbody>
-            </table>
+          <div id="chartBox">
+            <h2 style="margin:20px 0 8px;font-size:15px">月ごとの売上と経費</h2>
+            <div class="chart"><canvas id="summaryChart" role="img" aria-label="月ごとの売上と経費の棒グラフ。数字は上の表と同じです。"></canvas></div>
           </div>
         </div>
       </div>
 
-      <!-- Tab Panel: Error Log -->
-      <div id="panel-log" class="tab-panel hidden p-4 sm:p-5">
-        <div id="errorLogContainer" class="space-y-2.5 text-sm text-slate-600">
-          まだ入力チェックが実行されていません。「① 入力チェックを実行」ボタンを押してください。
-        </div>
-      </div>
+      <div class="panel" id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden></div>
 
-      <!-- Tab Panel: GAS Code -->
-      <div id="panel-code" class="tab-panel hidden p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <p class="text-xs text-slate-600">
-            実際に Googleスプレッドシート の「拡張機能 ＞ Apps Script」にそのまま貼り付けて動く構成のサンプルコードです。
-          </p>
-          <button type="button" id="btnCopyGas" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium shrink-0">
-            コードをコピー
-          </button>
+      <div class="panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+        <div class="head">
+          <p>Googleスプレッドシートに貼ると、同じチェックと集計が動きます。</p>
+          <button type="button" class="btn sum" id="btnCopyGas">コードをコピー</button>
         </div>
-        <pre class="bg-[#0F172A] text-slate-100 rounded-xl p-4 overflow-x-auto text-xs font-mono-code leading-relaxed"><code id="gasCodeBlock">function onOpen() {
+        <ol class="steps">
+          <li>シートの名前を「明細データ」にし、1行目に「伝票ID、日付、区分、カテゴリ、内容、金額、判定」と入れる</li>
+          <li>「拡張機能」から「Apps Script」を開き、コードを貼り付けて保存する</li>
+          <li>スプレッドシートを開き直すと、上に「業務自動化メニュー」が出る</li>
+        </ol>
+        <pre tabindex="0" aria-label="GASコード"><code id="gasCodeBlock">// お店に合わせて書きかえる所：区分ごとに使うカテゴリ
+const CATEGORIES = {
+  '売上': ['店頭販売', 'ネット販売', '卸売'],
+  '経費': ['仕入れ', '消耗品', '送料'],
+};
+
+const INPUT_SHEET = '明細データ';
+const OUTPUT_SHEET = '月次サマリー';
+const HEADERS = ['伝票ID', '日付', '区分', 'カテゴリ', '内容', '金額', '判定'];
+
+// スプレッドシートを開いたときに、メニューを足す
+function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('業務自動化メニュー')
-    .addItem('① 入力チェックを実行', 'validateRows')
-    .addItem('② 月次集計・転記を実行', 'buildMonthlySummary')
+    .addItem('① 入力チェック', 'validateRows')
+    .addItem('② 月ごとに集計', 'buildMonthlySummary')
     .addToUi();
 }
 
+// ① 入力チェック
 function validateRows() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('明細データ');
-  const values = sheet.getDataRange().getValues(); // 1行目はヘッダー
-  const seenIds = new Set();
-  const logs = [];
-
-  for (let i = 1; i &lt; values.length; i++) {
-    const [id, date, type, category, memo, amount] = values[i];
-    const rowNum = i + 1;
-    const issues = [];
-
-    if (!id) issues.push('伝票IDが未入力');
-    else if (seenIds.has(id)) issues.push(`伝票IDが重複 (${id})`);
-    seenIds.add(id);
-
-    if (!date) issues.push('日付が未入力');
-    if (!category) issues.push('カテゴリ未選択');
-    if (amount === '' || isNaN(amount) || Number(amount) &lt;= 0) {
-      issues.push('金額が未入力または不正');
-    }
-
-    const rowRange = sheet.getRange(rowNum, 1, 1, 7);
-    if (issues.length &gt; 0) {
-      rowRange.setBackground('#FEF2F2');
-      sheet.getRange(rowNum, 7).setValue('要確認');
-      logs.push([new Date(), rowNum, id || '-', issues.join(' / ')]);
-    } else {
-      rowRange.setBackground('#FFFFFF');
-      sheet.getRange(rowNum, 7).setValue('OK');
-    }
-  }
-
-  return logs;
+  const result = checkRows_();
+  if (!result) return;
+  const message = result.ngCount
+    ? `${result.total}件中、${result.ngCount}件が要確認です。赤い行の「判定」に理由があります。`
+    : `${result.total}件すべてOKです。`;
+  SpreadsheetApp.getActiveSpreadsheet().toast(message, '入力チェック', 10);
 }
 
+// ② 月ごとに集計（先に入力チェックをやり直してから集計する）
 function buildMonthlySummary() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const src = ss.getSheetByName('明細データ').getDataRange().getValues();
+  const result = checkRows_();
+  if (!result) return;
+
   const monthly = {};
-
-  for (let i = 1; i &lt; src.length; i++) {
-    const [id, date, type, category, , amount, status] = src[i];
-    if (status !== 'OK' || !date) continue;
-    const ym = Utilities.formatDate(new Date(date), 'Asia/Tokyo', 'yyyy-MM');
-    if (!monthly[ym]) monthly[ym] = { sales: 0, expense: 0 };
-    if (type === '売上') monthly[ym].sales += Number(amount);
-    if (type === '経費') monthly[ym].expense += Number(amount);
-  }
-
-  const outSheet = ss.getSheetByName('月次サマリー') || ss.insertSheet('月次サマリー');
-  outSheet.clear();
-  outSheet.appendRow(['年月', '売上合計', '経費合計', '差引収支']);
-
-  Object.keys(monthly).sort().forEach((ym) => {
-    const s = monthly[ym].sales;
-    const e = monthly[ym].expense;
-    outSheet.appendRow([ym, s, e, s - e]);
+  result.okRows.forEach((row) =&gt; {
+    if (!monthly[row.month]) monthly[row.month] = { sales: 0, expense: 0 };
+    if (row.type === '売上') monthly[row.month].sales += row.amount;
+    else monthly[row.month].expense += row.amount;
   });
+
+  const table = [['年月', '売上合計', '経費合計', '差引']];
+  Object.keys(monthly).sort().forEach((month) =&gt; {
+    const { sales, expense } = monthly[month];
+    table.push([month, sales, expense, sales - expense]);
+  });
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const out = ss.getSheetByName(OUTPUT_SHEET) || ss.insertSheet(OUTPUT_SHEET);
+  out.clear();
+  out.getRange(1, 1, table.length, 1).setNumberFormat('@'); // 年月を文字のまま入れる
+  out.getRange(1, 2, table.length, 3).setNumberFormat('#,##0');
+  out.getRange(1, 1, table.length, 4).setValues(table);
+  ss.setActiveSheet(out);
+
+  const message = `${result.total}件中、${result.okRows.length}件を集計しました。`
+    + (result.ngCount ? `要確認の${result.ngCount}件は入っていません。` : '');
+  ss.toast(message, '月ごとに集計', 10);
+}
+
+// すべての行を調べて、色と判定を書き込む
+function checkRows_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(INPUT_SHEET);
+  if (!sheet) {
+    return stop_(`「${INPUT_SHEET}」という名前のシートがありません。シートの名前を確かめてください。`);
+  }
+  const header = sheet.getMaxColumns() &lt; HEADERS.length
+    ? []
+    : sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0].map(clean_);
+  if (header.join() !== HEADERS.join()) {
+    return stop_(`「${INPUT_SHEET}」の1行目を、左から「${HEADERS.join('、')}」の順にしてください。`);
+  }
+  const lastRow = sheet.getLastRow();
+  if (lastRow &lt; 2) return stop_('2行目から下に、明細を入力してください。');
+
+  const values = sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();
+  const timeZone = ss.getSpreadsheetTimeZone();
+  const firstRowOfId = {};
+  const okRows = [];
+  const judges = [];
+  const colors = [];
+  let total = 0;
+
+  values.forEach((row, i) =&gt; {
+    const [rawId, rawDate, rawType, rawCategory, , rawAmount] = row;
+    if (row.slice(0, 6).every((v) =&gt; clean_(v) === '')) { // 空の行は飛ばす
+      judges.push(['']);
+      colors.push(HEADERS.map(() =&gt; null));
+      return;
+    }
+    total++;
+    const issues = [];
+
+    const id = clean_(rawId).toUpperCase();
+    if (!id) issues.push('伝票IDが未入力');
+    else if (firstRowOfId[id]) issues.push(`伝票IDが${firstRowOfId[id]}行目と同じ`);
+    else firstRowOfId[id] = i + 2;
+
+    const month = toMonth_(rawDate, timeZone);
+    const year = Number(month.slice(0, 4));
+    if (clean_(rawDate) === '') issues.push('日付が未入力');
+    else if (!month) issues.push('日付の書き方が違う（例：2026/10/05）');
+    else if (year &lt; 2000 || year &gt; new Date().getFullYear() + 1) issues.push(`日付の年を確認（${year}年）`);
+
+    const type = clean_(rawType);
+    const category = clean_(rawCategory);
+    if (!type) issues.push('区分が未入力');
+    else if (!CATEGORIES[type]) issues.push(`区分「${type}」は使えない`);
+    if (!category) issues.push('カテゴリが未入力');
+    else if (CATEGORIES[type] &amp;&amp; !CATEGORIES[type].includes(category)) {
+      issues.push(`「${type}」に「${category}」は使えない`);
+    }
+
+    const amount = Number(clean_(rawAmount));
+    if (clean_(rawAmount) === '') issues.push('金額が未入力');
+    else if (isNaN(amount)) issues.push('金額が数字ではない');
+    else if (amount &lt; 1 || !Number.isInteger(amount)) issues.push('金額は1以上の整数にする');
+
+    const ok = issues.length === 0;
+    if (ok) okRows.push({ month, type, amount });
+    judges.push([ok ? 'OK' : '要確認：' + issues.join('、')]);
+    colors.push(HEADERS.map(() =&gt; (ok ? null : '#FDE2E2')));
+  });
+
+  if (total === 0) return stop_('2行目から下に、明細を入力してください。');
+
+  sheet.getRange(2, 1, values.length, HEADERS.length).setBackgrounds(colors);
+  sheet.getRange(2, HEADERS.length, values.length, 1).setValues(judges);
+  return { total, okRows, ngCount: total - okRows.length };
+}
+
+// 全角と半角、前後の空白の違いをそろえる
+function clean_(value) {
+  return String(value === null || value === undefined ? '' : value).normalize('NFKC').trim();
+}
+
+// 日付を「2026-10」の形にする。日付として読めないときは空にする
+function toMonth_(value, timeZone) {
+  if (Object.prototype.toString.call(value) === '[object Date]') {
+    return isNaN(value) ? '' : Utilities.formatDate(value, timeZone, 'yyyy-MM');
+  }
+  const m = clean_(value).match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/);
+  if (!m) return '';
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const real = d.getMonth() === Number(m[2]) - 1 &amp;&amp; d.getDate() === Number(m[3]);
+  return real ? `${m[1]}-${m[2].padStart(2, '0')}` : '';
+}
+
+function stop_(message) {
+  SpreadsheetApp.getUi().alert(message);
+  return null;
 }</code></pre>
       </div>
     </section>
-
-    <p class="text-[11px] text-slate-500 text-center">
-      ※ 本ページはポートフォリオ用の動作デモです（データはブラウザ内のみで処理され、外部送信されません）。
-    </p>
+    <p class="foot"><span class="nb">入力した内容は保存も送信もされません。</span><span class="nb">ページを開き直すと、最初の11件に戻ります。</span></p>
   </main>
 
   <script>
+    // GASコードと同じ決まり
+    const CATEGORIES = { '売上': ['店頭販売', 'ネット販売', '卸売'], '経費': ['仕入れ', '消耗品', '送料'] };
     const INITIAL_ROWS = [
       { id: 'INV-001', date: '2026-10-05', type: '売上', cat: '店頭販売', memo: '店頭売上（10月1週）', amount: 182400 },
       { id: 'INV-002', date: '2026-10-18', type: '経費', cat: '仕入れ', memo: '雑貨の仕入れ', amount: 96000 },
       { id: 'INV-003', date: '2026-10-27', type: '売上', cat: 'ネット販売', memo: 'ネット注文 12件', amount: 58600 },
       { id: 'INV-004', date: '2026-11-04', type: '売上', cat: '卸売', memo: 'カフェ向け食器', amount: 74000 },
-      { id: 'INV-005', date: '2026-11-12', type: '経費', cat: '', memo: '配送料（未分類）', amount: 8200 },
+      { id: 'INV-005', date: '2026-11-12', type: '経費', cat: '', memo: '配送料', amount: 8200 },
       { id: 'INV-006', date: '2026-11-20', type: '売上', cat: '店頭販売', memo: '店頭売上（11月3週）', amount: 203500 },
       { id: 'INV-006', date: '2026-11-20', type: '売上', cat: '店頭販売', memo: '店頭売上（11月3週）', amount: 203500 },
       { id: 'INV-007', date: '2026-12-03', type: '経費', cat: '消耗品', memo: '包装紙・レジ袋', amount: '' },
@@ -337,297 +437,363 @@ function buildMonthlySummary() {
       { id: 'INV-010', date: '2026-12-22', type: '経費', cat: '仕入れ', memo: '年末商品の仕入れ', amount: 118000 },
     ];
 
-    let rows = [];
-    let validationMap = new Map();
-    let errorLogs = [];
-    let hasValidated = false;
-    let chartInstance = null;
+    const $ = (id) => document.getElementById(id);
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const clean = (v) => String(v ?? '').normalize('NFKC').trim();
+    const yen = (n) => (n < 0 ? '-¥' : '¥') + Math.abs(n).toLocaleString('ja-JP');
 
-    const inputTableBody = document.getElementById('inputTableBody');
-    const statusText = document.getElementById('statusText');
-    const statusTime = document.getElementById('statusTime');
-    const errorBadge = document.getElementById('errorBadge');
+    let rows = [];        // judge は、未チェックなら null、チェック後は見つかった問題の一覧
+    let summary = null;   // ②を押したときの集計
+    let summaryOld = false;
+    let changed = false;
+    let editing = null;   // 直している行。足すときは 'new'
+    let newRow = null;    // 足したばかりの行
+    let undo = null;
+    let chart = null;
 
-    function escapeHtml(str) {
-      return String(str ?? '').replace(/[&<>"']/g, (c) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[c]));
+    // ---- チェックと集計 ----
+    function toMonth(value) {
+      const m = clean(value).match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/);
+      if (!m) return '';
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return d.getMonth() === Number(m[2]) - 1 && d.getDate() === Number(m[3]) ? `${m[1]}-${m[2].padStart(2, '0')}` : '';
     }
 
-    function csvCell(val) {
-      const s = String(val ?? '');
-      return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-    }
-
-    function yen(n) {
-      return '¥' + Number(n || 0).toLocaleString('ja-JP');
-    }
-
-    function nowLabel() {
-      const d = new Date();
-      return d.toTimeString().slice(0, 8);
-    }
-
-    function resetData() {
-      rows = INITIAL_ROWS.map((r) => ({ ...r }));
-      validationMap.clear();
-      errorLogs = [];
-      hasValidated = false;
-      errorBadge.classList.add('hidden');
-      renderInputTable();
-      document.getElementById('errorLogContainer').innerHTML =
-        '<p class="text-sm text-slate-600">まだ入力チェックが実行されていません。「① 入力チェックを実行」ボタンを押してください。</p>';
-      statusText.textContent = '初期データを読み込みました（正常行・重複ID・カテゴリ未選択・金額未入力を収録）。';
-      statusTime.textContent = nowLabel();
-      updateSummaryView(false);
-    }
-
-    function renderInputTable() {
-      inputTableBody.innerHTML = rows.map((r, idx) => {
-        const v = validationMap.get(idx);
-        const cls = v ? (v.ok ? '' : 'row-error') : '';
-        const statusHtml = !v
-          ? '<span class="text-[11px] text-slate-400">未チェック</span>'
-          : v.ok
-            ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-medium">OK</span>'
-            : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-medium" title="${escapeHtml(v.issues.join(' / '))}">要確認 (${v.issues.length})</span>`;
-        return `
-          <tr class="${cls}">
-            <td class="py-2.5 px-3 text-center text-slate-400 font-mono-code text-xs">${idx + 1}</td>
-            <td class="py-2.5 px-3 font-mono-code text-xs">${r.id ? escapeHtml(r.id) : '<span class="text-rose-600">未入力</span>'}</td>
-            <td class="py-2.5 px-3 text-xs">${escapeHtml(r.date || '-')}</td>
-            <td class="py-2.5 px-3 text-xs">
-              <span class="px-2 py-0.5 rounded ${r.type === '売上' ? 'bg-teal-50 text-teal-700' : 'bg-slate-100 text-slate-600'}">${escapeHtml(r.type)}</span>
-            </td>
-            <td class="py-2.5 px-3 text-xs">${r.cat ? escapeHtml(r.cat) : '<span class="text-rose-600 font-medium">未選択</span>'}</td>
-            <td class="py-2.5 px-3 text-xs text-slate-700">${escapeHtml(r.memo)}</td>
-            <td class="py-2.5 px-3 text-xs text-right font-mono-code">${r.amount === '' ? '<span class="text-rose-600 font-medium">未入力</span>' : yen(r.amount)}</td>
-            <td class="py-2.5 px-3 text-xs">${statusHtml}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function runValidation() {
-      validationMap.clear();
-      errorLogs = [];
-      const seen = new Set();
-
-      rows.forEach((r, idx) => {
+    function checkRows() {
+      const first = new Map();
+      rows.forEach((r) => {
         const issues = [];
-        if (!r.id || !String(r.id).trim()) {
-          issues.push('伝票IDが未入力');
-        } else if (seen.has(r.id)) {
-          issues.push(`伝票IDが重複（${r.id}）`);
-        } else {
-          seen.add(r.id);
-        }
-        if (!r.date) issues.push('日付が未入力');
-        if (!r.cat) issues.push('カテゴリが未選択');
-        if (r.amount === '' || isNaN(Number(r.amount)) || Number(r.amount) <= 0) {
-          issues.push('金額が未入力または0以下');
-        }
-        const ok = issues.length === 0;
-        validationMap.set(idx, { ok, issues });
-        if (!ok) errorLogs.push({ row: idx + 1, id: r.id || '-', issues });
+        const add = (field, text, same) => issues.push({ field, text, same });
+        const id = clean(r.id).toUpperCase();
+        if (!id) add('id', '伝票IDが未入力');
+        else if (first.has(id)) add('id', '', first.get(id));
+        else first.set(id, r);
+
+        const year = Number(toMonth(r.date).slice(0, 4));
+        if (!clean(r.date)) add('date', '日付が未入力');
+        else if (!year) add('date', '日付の書き方が違う（例：2026/10/05）');
+        else if (year < 2000 || year > new Date().getFullYear() + 1) add('date', `日付の年を確認（${year}年）`);
+
+        const type = clean(r.type);
+        const cat = clean(r.cat);
+        if (!type) add('type', '区分が未入力');
+        else if (!CATEGORIES[type]) add('type', `区分「${type}」は使えない`);
+        if (!cat) add('cat', 'カテゴリが未入力');
+        else if (CATEGORIES[type] && !CATEGORIES[type].includes(cat)) add('cat', `「${type}」に「${cat}」は使えない`);
+
+        const amount = Number(clean(r.amount));
+        if (clean(r.amount) === '') add('amount', '金額が未入力');
+        else if (isNaN(amount)) add('amount', '金額が数字ではない');
+        else if (amount < 1 || !Number.isInteger(amount)) add('amount', '金額は1以上の整数にする');
+        r.judge = issues;
       });
-
-      hasValidated = true;
-      renderInputTable();
-
-      if (errorLogs.length > 0) {
-        errorBadge.textContent = errorLogs.length;
-        errorBadge.classList.remove('hidden');
-        document.getElementById('errorLogContainer').innerHTML = errorLogs.map((e) => `
-          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="font-mono-code text-xs font-semibold text-rose-700">${e.row}行目（${escapeHtml(e.id)}）</span>
-              <p class="text-xs sm:text-sm text-rose-900 mt-0.5">${escapeHtml(e.issues.join(' ／ '))}</p>
-            </div>
-            <span class="text-[11px] text-rose-600 font-medium shrink-0">自動除外対象</span>
-          </div>
-        `).join('');
-        statusText.textContent = `チェック完了：${rows.length}件中、要確認 ${errorLogs.length}件を検出しました（「エラーチェック結果」タブで確認可能）。`;
-      } else {
-        errorBadge.classList.add('hidden');
-        document.getElementById('errorLogContainer').innerHTML =
-          '<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">エラーは見つかりませんでした。すべての行が正常です。</div>';
-        statusText.textContent = `チェック完了：${rows.length}件すべて正常です。`;
-      }
-      statusTime.textContent = nowLabel();
+      return rows.filter((r) => r.judge.length).length;
     }
 
-    function updateSummaryView(showStatus = true) {
-      let sales = 0;
-      let expense = 0;
-      let excluded = 0;
-      const monthly = {};
-      const byCat = {};
+    const reason = (i) => (i.same ? `伝票IDが${rows.indexOf(i.same) + 1}行目と同じ` : i.text);
+    const reasons = (r) => r.judge.map(reason).join('、');
+    const isNg = (r) => Boolean(r.judge && r.judge.length);
 
-      rows.forEach((r, idx) => {
-        const v = validationMap.get(idx);
-        const isValid = v ? v.ok : false;
-        if (!isValid) {
-          if (hasValidated) excluded++;
+    function aggregate() {
+      const ng = checkRows();
+      const s = { total: rows.length, ng, sales: 0, expense: 0, months: {}, cats: {} };
+      rows.filter((r) => !isNg(r)).forEach((r) => {
+        const key = clean(r.type) === '売上' ? 'sales' : 'expense';
+        const month = toMonth(r.date);
+        const amount = Number(clean(r.amount));
+        s.months[month] = s.months[month] || { sales: 0, expense: 0 };
+        s.months[month][key] += amount;
+        s[key] += amount;
+        const cat = `${clean(r.type)}\t${clean(r.cat)}`;
+        s.cats[cat] = (s.cats[cat] || 0) + amount;
+      });
+      summary = s;
+      summaryOld = false;
+    }
+
+    // ---- 表示 ----
+    function say(text, kind = '', undoFn = null) {
+      $('statusText').innerHTML = text.split(/(?<=。)/).map((t) => `<span class="nb">${esc(t)}</span>`).join('');
+      $('statusBanner').className = `status ${kind}`;
+      undo = undoFn;
+      $('btnUndo').hidden = !undoFn;
+    }
+
+    function formHtml(r) {
+      const add = !r;
+      const v = r || { id: '', date: '', type: '売上', cat: '', memo: '', amount: '' };
+      const bad = new Set(((r && r.judge) || []).map((i) => i.field));
+      const field = (key, label, control) => `<div><label for="f-${key}">${label}</label>${control(`id="f-${key}" name="${key}"${bad.has(key) ? ' aria-invalid="true" aria-describedby="f-why"' : ''}`)}</div>`;
+      const nextId = 'INV-' + String(Math.max(0, ...rows.map((x) => Number((clean(x.id).match(/^INV-(\d+)$/i) || [])[1] || 0))) + 1).padStart(3, '0');
+      return `<form class="form" id="rowForm" novalidate>
+        <h2>${add ? '行を足す' : `${rows.indexOf(r) + 1}行目を直す`}</h2>
+        ${bad.size ? `<p class="why" id="f-why">${esc(reasons(r))}${r.judge.some((i) => i.same) ? '。二重に入れた行なら消し、別の取引なら番号を変えてください。' : ''}</p>` : ''}
+        <div class="fields">
+          ${field('id', '伝票ID', (a) => `<input ${a} type="text" autocomplete="off" placeholder="例：${nextId}" value="${esc(v.id)}">`)}
+          ${field('date', '日付', (a) => `<input ${a} type="date" value="${esc(v.date)}">`)}
+          ${field('type', '区分', (a) => `<select ${a}>${Object.keys(CATEGORIES).map((t) => `<option${t === v.type ? ' selected' : ''}>${t}</option>`).join('')}</select>`)}
+          ${field('cat', 'カテゴリ', (a) => `<select ${a}>${catOptions(v.type, v.cat)}</select>`)}
+          ${field('memo', '内容', (a) => `<input ${a} type="text" autocomplete="off" value="${esc(v.memo)}">`)}
+          ${field('amount', '金額（円）', (a) => `<input ${a} type="text" inputmode="numeric" autocomplete="off" placeholder="例：35000" value="${esc(v.amount)}">`)}
+        </div>
+        <div class="acts">
+          <button type="submit" class="btn save">${add ? 'この行を足す' : '直した内容にする'}</button>
+          <button type="button" class="btn plain" data-act="cancel">やめる</button>
+          ${add ? '' : '<button type="button" class="btn del" data-act="delete">この行を消す</button>'}
+        </div>
+      </form>`;
+    }
+
+    const catOptions = (type, cat) => `<option value="">選んでください</option>` + (CATEGORIES[type] || []).map((c) => `<option${c === cat ? ' selected' : ''}>${c}</option>`).join('');
+
+    function rowHtml(r, i) {
+      if (editing === r) return `<tr class="editing"><td colspan="9">${formHtml(r)}</td></tr>`;
+      const miss = '<span class="miss">未入力</span>';
+      const amount = clean(r.amount) === '' ? miss : isNaN(Number(r.amount)) ? `<span class="miss">${esc(r.amount)}</span>` : yen(Number(r.amount));
+      const judge = !r.judge ? '<span class="pill yet">未チェック</span>'
+        : isNg(r) ? `<span class="pill ng">要確認</span><p class="why">${esc(reasons(r))}</p>` : '<span class="pill ok">OK</span>';
+      return `<tr class="${isNg(r) ? 'ng' : ''}${newRow === r ? ' new' : ''}">
+        <td class="no">${i + 1}</td><td class="id mono">${r.id ? esc(r.id) : miss}</td><td class="date">${r.date ? esc(r.date.replace(/-/g, '/')) : miss}</td>
+        <td class="typ"><span class="type${r.type === '売上' ? ' sales' : ''}">${esc(r.type)}</span></td><td class="cat">${r.cat ? esc(r.cat) : miss}</td>
+        <td class="memo">${esc(r.memo)}</td><td class="amt num">${amount}</td><td class="judge">${judge}</td>
+        <td class="act"><button type="button" class="edit-btn" data-edit="${i}" aria-label="${i + 1}行目を直す">直す</button></td></tr>`;
+    }
+
+    function render() {
+      const ngRows = rows.filter(isNg);
+      const yet = rows.filter((r) => !r.judge).length;
+      $('inputTableBody').innerHTML = rows.map(rowHtml).join('');
+      $('addArea').innerHTML = editing === 'new' ? formHtml(null) : '';
+      $('btnAdd').hidden = editing === 'new';
+      $('rowCount').textContent = `全${rows.length}件` + (yet === rows.length ? '' : `（要確認${ngRows.length}件${yet ? `、未チェック${yet}件` : ''}）`);
+      $('errorBadge').hidden = !ngRows.length;
+      $('errorBadge').textContent = ngRows.length;
+
+      $('panel-log').innerHTML = ngRows.length
+        ? `<ul class="todo">${ngRows.map((r) => { const i = rows.indexOf(r); return `<li><div><b>${i + 1}行目　<span class="mono">${esc(r.id || '伝票IDなし')}</span></b><p class="why">${esc(reasons(r))}</p></div><button type="button" class="edit-btn" data-edit="${i}" aria-label="${i + 1}行目を直す">直す</button></li>`; }).join('')}</ul>`
+        : yet ? `<div class="empty"><p>${yet === rows.length ? 'まだチェックしていません。' : `要確認の行はありません。未チェックの行が${yet}件あります。`}</p><button type="button" class="btn check" data-run="validate">① 入力チェック</button></div>`
+          : '<p class="good">要確認の行はありません。すべてOKです。</p>';
+      renderSummary();
+    }
+
+    function renderSummary() {
+      $('sumEmpty').hidden = Boolean(summary);
+      $('sumBody').hidden = !summary;
+      if (!summary) return;
+      const s = summary;
+      $('sumOld').hidden = !summaryOld;
+      $('kpiSales').textContent = yen(s.sales);
+      $('kpiExpense').textContent = yen(s.expense);
+      $('kpiProfit').textContent = yen(s.sales - s.expense);
+      $('kpiExcluded').textContent = `${s.ng}件`;
+      $('kpiOutBox').className = s.ng ? 'out' : '';
+      const months = Object.keys(s.months).sort();
+      $('monthTableBody').innerHTML = months.map((m) => { const { sales, expense } = s.months[m]; return `<tr><td>${m}</td><td class="num">${yen(sales)}</td><td class="num">${yen(expense)}</td><td class="num">${yen(sales - expense)}</td></tr>`; }).join('') || '<tr><td colspan="4">集計できる行がありません</td></tr>';
+      $('categoryTableBody').innerHTML = Object.entries(s.cats).sort((a, b) => (a[0].split('\t')[0] === b[0].split('\t')[0] ? b[1] - a[1] : a[0].startsWith('売上') ? -1 : 1))
+        .map(([k, v]) => `<tr><td>${esc(k.split('\t')[0])}</td><td>${esc(k.split('\t')[1])}</td><td class="num">${yen(v)}</td></tr>`).join('') || '<tr><td colspan="3">集計できる行がありません</td></tr>';
+      drawChart(months, s);
+    }
+
+    // グラフの部品を読み込めないときは、グラフだけを隠す（表の数字は出る）
+    function drawChart(months, s) {
+      const usable = typeof Chart !== 'undefined' && months.length > 0;
+      $('chartBox').hidden = !usable;
+      if (chart) { chart.destroy(); chart = null; }
+      if (!usable || $('panel-summary').hidden) return;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      chart = new Chart($('summaryChart'), {
+        type: 'bar',
+        data: { labels: months, datasets: [
+          { label: '売上', data: months.map((m) => s.months[m].sales), backgroundColor: '#0F766E', borderRadius: 4, maxBarThickness: 64 },
+          { label: '経費', data: months.map((m) => s.months[m].expense), backgroundColor: '#94A3B8', borderRadius: 4, maxBarThickness: 64 },
+        ] },
+        options: { responsive: true, maintainAspectRatio: false, ...(still ? { animation: false } : {}),
+          plugins: { legend: { position: 'bottom', labels: { color: '#334155', font: { size: 13 } } }, tooltip: { callbacks: { label: (c) => `${c.dataset.label} ${yen(c.parsed.y)}` } } },
+          scales: { x: { ticks: { color: '#334155', font: { size: 13 } }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: '#334155', font: { size: 12 }, callback: (v) => yen(v) } } } },
+      });
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('[role="tab"]').forEach((t) => {
+        const on = t.dataset.tab === name;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        $(`panel-${t.dataset.tab}`).hidden = !on;
+      });
+      if (name === 'summary') renderSummary();
+    }
+
+    // ---- 操作 ----
+    // 表を変えたら、その行と、その行を「同じID」として見ていた行だけを未チェックに戻す
+    function touch(r) {
+      r.judge = null;
+      rows.forEach((x) => { if (x.judge && x.judge.some((i) => i.same === r)) x.judge = null; });
+      changed = true;
+      summaryOld = Boolean(summary);
+    }
+
+    const leftText = () => {
+      const n = rows.filter(isNg).length;
+      return n ? `要確認は残り${n}件です。` : '①を押して確かめてください。';
+    };
+
+    function runValidate() {
+      editing = newRow = null;
+      const ng = checkRows();
+      render();
+      if (ng) say(`${rows.length}件中、${ng}件が要確認です。「直す」から直せます。`, 'ng');
+      else say(`${rows.length}件すべてOKです。`, 'ok');
+    }
+
+    function runAggregate() {
+      editing = newRow = null;
+      aggregate();
+      switchTab('summary');
+      render();
+      if (summary.ng) say(`${summary.total}件中、${summary.total - summary.ng}件を集計しました。要確認の${summary.ng}件は入っていません。`, 'ng');
+      else say(`${summary.total}件すべてを集計しました。`, 'ok');
+    }
+
+    function openForm(target) {
+      editing = target;
+      newRow = null;
+      switchTab('input');
+      render();
+      const form = $('rowForm');
+      form.scrollIntoView({ block: 'center' });
+      (form.querySelector('[aria-invalid="true"]') || form.elements.id).focus({ preventScroll: true });
+    }
+
+    function closeForm(focusRow) {
+      editing = null;
+      render();
+      const i = rows.indexOf(focusRow);
+      const button = i < 0 ? $('btnAdd') : $('inputTableBody').querySelector(`[data-edit="${i}"]`);
+      button.focus({ preventScroll: true });
+      button.scrollIntoView({ block: 'nearest' });
+    }
+
+    function saveForm(form) {
+      const get = (k) => form.elements[k].value.trim();
+      const plain = clean(get('amount')).replace(/^¥|円$|,/g, '').trim();
+      const next = { id: get('id'), date: get('date'), type: get('type'), cat: get('cat'), memo: get('memo'), amount: plain !== '' && !isNaN(Number(plain)) ? Number(plain) : get('amount') };
+      if (editing === 'new') {
+        if (!next.id && !next.date && !next.cat && !next.memo && next.amount === '') {
+          say('何も入力されていません。', 'ng');
+          form.elements.id.focus();
           return;
         }
-        const amt = Number(r.amount);
-        const ym = (r.date || '').slice(0, 7) || '不明';
-        if (!monthly[ym]) monthly[ym] = { sales: 0, expense: 0 };
-        if (r.type === '売上') {
-          sales += amt;
-          monthly[ym].sales += amt;
-        } else {
-          expense += amt;
-          monthly[ym].expense += amt;
-        }
-        const ck = `${r.type}__${r.cat}`;
-        byCat[ck] = (byCat[ck] || 0) + amt;
-      });
-
-      document.getElementById('kpiSales').textContent = yen(sales);
-      document.getElementById('kpiExpense').textContent = yen(expense);
-      document.getElementById('kpiProfit').textContent = yen(sales - expense);
-      document.getElementById('kpiExcluded').textContent = `${excluded}件`;
-
-      const catBody = document.getElementById('categoryTableBody');
-      const catEntries = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
-      catBody.innerHTML = catEntries.length
-        ? catEntries.map(([k, v]) => {
-            const [t, c] = k.split('__');
-            return `<tr><td class="py-2 px-3">${t}</td><td class="py-2 px-3 font-medium">${c}</td><td class="py-2 px-3 text-right font-mono-code">${yen(v)}</td></tr>`;
-          }).join('')
-        : '<tr><td colspan="3" class="py-4 px-3 text-center text-slate-400">集計データがありません</td></tr>';
-
-      const labels = Object.keys(monthly).sort();
-      const salesData = labels.map((l) => monthly[l].sales);
-      const expenseData = labels.map((l) => monthly[l].expense);
-
-      const ctx = document.getElementById('summaryChart').getContext('2d');
-      if (chartInstance) chartInstance.destroy();
-      chartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: labels.length ? labels : ['未集計'],
-          datasets: [
-            { label: '売上', data: labels.length ? salesData : [0], backgroundColor: '#0F766E', borderRadius: 6 },
-            { label: '経費', data: labels.length ? expenseData : [0], backgroundColor: '#94A3B8', borderRadius: 6 },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom' } },
-          scales: { y: { beginAtZero: true } },
-        },
-      });
-
-      if (showStatus) {
-        statusText.textContent = `集計完了：正常データから売上 ${yen(sales)}・経費 ${yen(expense)}（差引 ${yen(sales - expense)}）を出力しました。`;
-        statusTime.textContent = nowLabel();
+        const r = { ...next, judge: null };
+        rows.push(r);
+        touch(r);
+        newRow = r;
+        say(`${rows.length}行目に足しました。①を押して確かめてください。`);
+        closeForm(r);
+        return;
       }
+      const r = editing;
+      if (Object.keys(next).some((k) => next[k] !== r[k])) {
+        Object.assign(r, next);
+        touch(r);
+        say(`${rows.indexOf(r) + 1}行目を直しました。${leftText()}`);
+      }
+      closeForm(r);
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll('.sheet-tab').forEach((t) => {
-        t.classList.toggle('active', t.dataset.tab === tabName);
+    function deleteRow(r) {
+      const before = { list: [...rows], judges: rows.map((x) => x.judge), summaryOld, changed };
+      const i = rows.indexOf(r);
+      touch(r);
+      rows.splice(i, 1);
+      closeForm(rows[Math.min(i, rows.length - 1)]);
+      say(`${i + 1}行目を消しました。${leftText()}`, '', () => {
+        rows = before.list;
+        rows.forEach((x, n) => { x.judge = before.judges[n]; });
+        ({ summaryOld, changed } = before);
+        closeForm(r);
+        say(`${i + 1}行目を元に戻しました。`);
       });
-      document.querySelectorAll('.tab-panel').forEach((p) => {
-        p.classList.toggle('hidden', p.id !== `panel-${tabName}`);
-      });
-      if (tabName === 'summary' && chartInstance) chartInstance.resize();
     }
 
-    document.querySelectorAll('.sheet-tab').forEach((t) => {
-      t.addEventListener('click', () => switchTab(t.dataset.tab));
-    });
+    function reset() {
+      if (changed && !confirm('足した行や直した内容が消えます。最初の11件に戻しますか？')) return;
+      start();
+    }
 
-    document.getElementById('btnValidate').addEventListener('click', () => {
-      runValidation();
-    });
-
-    document.getElementById('btnAggregate').addEventListener('click', () => {
-      if (!hasValidated) runValidation();
-      updateSummaryView(true);
-      switchTab('summary');
-    });
-
-    document.getElementById('btnReset').addEventListener('click', () => {
-      resetData();
+    function start() {
+      rows = INITIAL_ROWS.map((r) => ({ ...r, judge: null }));
+      summary = editing = newRow = null;
+      summaryOld = changed = false;
       switchTab('input');
-    });
+      render();
+      say('まず「① 入力チェック」を押してください。');
+    }
 
-    document.getElementById('btnExportCsv').addEventListener('click', () => {
-      if (!hasValidated) runValidation();
-      const lines = ['伝票ID,日付,区分,カテゴリ,内容,金額,判定'];
-      rows.forEach((r, idx) => {
-        const v = validationMap.get(idx);
-        lines.push([r.id, r.date, r.type, r.cat, r.memo, r.amount, v && v.ok ? 'OK' : '要確認'].map(csvCell).join(','));
-      });
-      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
+    function exportCsv() {
+      const ng = checkRows();
+      render();
+      const cell = (v) => (/[",\n\r]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+      const lines = [['伝票ID', '日付', '区分', 'カテゴリ', '内容', '金額', '判定'], ...rows.map((r) => [r.id, r.date, r.type, r.cat, r.memo, r.amount, isNg(r) ? `要確認：${reasons(r)}` : 'OK'])];
+      const url = URL.createObjectURL(new Blob(['\uFEFF' + lines.map((l) => l.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
       const a = document.createElement('a');
       a.href = url;
       a.download = 'gas-demo-export.csv';
-      document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      statusText.textContent = 'CSVファイルを書き出しました（gas-demo-export.csv）。';
-      statusTime.textContent = nowLabel();
-    });
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      say(`${rows.length}件を書き出しました。${ng ? `要確認の${ng}件も入っています。` : ''}`);
+    }
 
-    document.getElementById('addRowForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const id = document.getElementById('newId').value.trim();
-      const date = document.getElementById('newDate').value;
-      const type = document.getElementById('newType').value;
-      const cat = document.getElementById('newCat').value;
-      const amountRaw = document.getElementById('newAmount').value;
-      rows.push({
-        id,
-        date,
-        type,
-        cat,
-        memo: '追加テストデータ',
-        amount: amountRaw === '' ? '' : Number(amountRaw),
-      });
-      hasValidated = false;
-      validationMap.clear();
-      renderInputTable();
-      document.getElementById('newId').value = '';
-      document.getElementById('newAmount').value = '';
-      statusText.textContent = '行を追加しました。「① 入力チェックを実行」または「② 月次集計・転記を実行」を押してください。';
-      statusTime.textContent = nowLabel();
-    });
-
-    document.getElementById('btnCopyGas').addEventListener('click', async () => {
-      const text = document.getElementById('gasCodeBlock').textContent;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-          statusText.textContent = 'GASコードをクリップボードにコピーしました。';
-          statusTime.textContent = nowLabel();
-          return;
-        }
-      } catch (_) {}
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        statusText.textContent = 'GASコードをクリップボードにコピーしました。';
-        statusTime.textContent = nowLabel();
-      } catch (_) {
-        statusText.textContent = 'コピーに失敗しました。手動で選択してコピーしてください。';
+    async function copyCode() {
+      const text = $('gasCodeBlock').textContent;
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.append(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        ta.remove();
       }
-      document.body.removeChild(ta);
+      say(ok ? 'コードをコピーしました。' : 'コピーできませんでした。コードを選んでコピーしてください。', ok ? 'ok' : 'ng');
+    }
+
+    $('btnValidate').addEventListener('click', runValidate);
+    $('btnAggregate').addEventListener('click', runAggregate);
+    $('btnExportCsv').addEventListener('click', exportCsv);
+    $('btnReset').addEventListener('click', reset);
+    $('btnAdd').addEventListener('click', () => openForm('new'));
+    $('btnCopyGas').addEventListener('click', copyCode);
+    $('btnUndo').addEventListener('click', () => undo && undo());
+
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-edit],[data-run],[data-act]');
+      if (!b) return;
+      if (b.dataset.edit) openForm(rows[Number(b.dataset.edit)]);
+      if (b.dataset.run) (b.dataset.run === 'validate' ? runValidate : runAggregate)();
+      if (b.dataset.act === 'cancel') closeForm(editing);
+      if (b.dataset.act === 'delete') deleteRow(editing);
+    });
+    document.addEventListener('change', (e) => {
+      if (e.target.id !== 'f-type') return;
+      const cat = $('f-cat');
+      cat.innerHTML = catOptions(e.target.value, cat.value);
+    });
+    document.addEventListener('submit', (e) => { e.preventDefault(); saveForm(e.target); });
+
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => switchTab(t.dataset.tab));
+      t.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        switchTab(next.dataset.tab);
+        next.focus();
+      });
     });
 
-    resetData();
+    start();
   </script>
 </body>
 </html>
