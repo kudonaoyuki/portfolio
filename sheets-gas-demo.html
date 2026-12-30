@@ -270,6 +270,7 @@ function validateRows() {
     else if (seenIds.has(id)) issues.push(`伝票IDが重複 (${id})`);
     seenIds.add(id);
 
+    if (!date) issues.push('日付が未入力');
     if (!category) issues.push('カテゴリ未選択');
     if (amount === '' || isNaN(amount) || Number(amount) &lt;= 0) {
       issues.push('金額が未入力または不正');
@@ -421,6 +422,7 @@ function buildMonthlySummary() {
         } else {
           seen.add(r.id);
         }
+        if (!r.date) issues.push('日付が未入力');
         if (!r.cat) issues.push('カテゴリが未選択');
         if (r.amount === '' || isNaN(Number(r.amount)) || Number(r.amount) <= 0) {
           issues.push('金額が未入力または0以下');
