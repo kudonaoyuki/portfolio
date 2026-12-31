@@ -1,744 +1,167 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>こもれび整体院｜静かに整う、大人のための完全個室整体（サンプルLP）</title>
-  <meta name="description" content="和室・障子・木漏れ日をモチーフにした整体院のポートフォリオ用サンプルLP。お悩みチェック連動コース提案・料金タブ・デモ予約フォーム実装。" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="こもれび整体院｜和室整体サンプルLP" />
-  <meta property="og:description" content="ポートフォリオ用の整体院サンプルLP（レスポンシブ・UI動作実装）" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231C2233'/%3E%3Cpath d='M7 6h18v20H7zM16 6v20M7 12.700h18M7 19.300h18' fill='none' stroke='%23FFE0A0' stroke-width='2'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --paper: #F5F7F4;      /* 障子紙 */
-      --ink: #1C2233;        /* 畳の縁の藍 */
-      --ink-2: #2B3349;
-      --soft: #505766;
-      --wood: #5B3A24;       /* 柱 */
-      --tatami: #CDCFA6;     /* 畳 */
-      --leaf: #4C6B22;       /* 若葉 */
-      --lamp: #FFDF9C;       /* 灯り */
-      --line: #CFD4CE;
-      --serif: "Noto Serif JP", "Hiragino Mincho ProN", serif;
-      --sans: "Noto Sans JP", "Hiragino Sans", sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body { margin: 0; overflow-x: clip; font-family: var(--sans); font-size: 16px; line-height: 2; text-wrap: pretty; line-break: strict; color: var(--ink); background: var(--paper); }
-    h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
-    ul, ol { list-style: none; }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.6; letter-spacing: .04em; }
-    h2 { font-size: clamp(28px, 3.3vw, 46px); }
-    img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    a { color: inherit; }
-    button, input, select, textarea { font: inherit; color: inherit; }
-    button { cursor: pointer; }
-    :focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
-    .dark :focus-visible { outline-color: var(--lamp); }
-    .wrap { width: min(1180px, 100% - 64px); margin: 0 auto; }
-    .nb { display: inline-block; }
-    .tate { writing-mode: vertical-rl; letter-spacing: .1em; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こもれび整体院｜痛いのが苦手な人の整体院（架空のLP）</title>
+<meta name="description" content="ポートフォリオ用に作った、架空の整体院のLPです。つらい所と押す強さを選び、空いている時間を見て予約するまでを試せます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="こもれび整体院｜架空の整体院のLP">
+<meta property="og:description" content="つらい所と押す強さを選び、空いている時間を見て予約するまでを試せます。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231C2233'/%3E%3Cpath d='M7 6h18v20H7zM16 6v20M7 12.700h18M7 19.300h18' fill='none' stroke='%23FFE0A0' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #f4f6f2; --ink: #1c2233; --soft: #4d5464; --wood: #5b3a24; --leaf: #46631f; --lamp: #ffdf9c; --line: #c9cfc6; --red: #9a3324; --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+* { box-sizing: border-box; min-width: 0; } [hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; color: var(--ink); background: var(--paper); font: 400 1.03rem/1.95 "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif; line-break: strict; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; text-wrap: balance; } h2 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.5; } h3 { font-size: 1.4rem; line-height: 1.6; }
+p, li, dd, label { text-wrap: pretty; } .nb { display: inline-block; } a { color: inherit; } img { display: block; width: 100%; height: 100%; object-fit: cover; }
+button, input, select { font: inherit; color: inherit; } button { cursor: pointer; }
+:focus-visible { outline: 3px solid #b8690a; outline-offset: 3px; } .dark :focus-visible { outline-color: #fff; }
+.wrap { width: min(1140px, 100% - 40px); margin-inline: auto; } .lead { margin-top: 14px; max-width: 32em; color: var(--soft); } .s { padding: clamp(76px, 10vw, 136px) 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 8px 30px; border: 0; border-radius: 4px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; line-height: 1.5; transition: transform .12s; } .btn:active { transform: scale(.97); } .btn:hover { background: #33405f; } .btn.lamp { background: var(--lamp); color: var(--ink); } .btn.lamp:hover { background: #fff0cc; }
+.note { background: var(--ink); color: #fff; font-size: .8rem; } .note .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 20px; } .note a { min-height: 44px; display: inline-flex; align-items: center; } .note span { padding: 6px 0; } .note span .nb { padding: 0; }
+.head { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); } .head .wrap { width: min(1360px, 100% - 40px); min-height: 66px; display: flex; align-items: center; gap: 28px; } .name { font: 600 1.3rem/1.4 var(--serif); text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; white-space: nowrap; }
+.head nav { margin-left: auto; display: flex; gap: 22px; font-weight: 500; } .head nav a { min-height: 48px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; } .head nav a:hover { text-decoration: underline; text-underline-offset: 7px; } .head .btn { min-height: 46px; padding: 4px 20px; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 30px; border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: #FFFFFF; font-weight: 500; line-height: 1.5; text-decoration: none; transition: background-color .25s, color .25s; }
-    .btn:hover { background: var(--leaf); border-color: var(--leaf); }
-    .btn-line { background: transparent; color: var(--ink); }
-    .btn-line:hover { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
-    .btn-lamp { background: var(--lamp); border-color: var(--lamp); color: var(--ink); }
-    .btn-lamp:hover { background: #FFFFFF; border-color: #FFFFFF; }
+/* 最初の画面：障子が開く */
+.hero { position: relative; display: grid; grid-template-columns: 1fr minmax(390px, 34%); height: calc(100svh - 112px); min-height: 560px; max-height: 860px; overflow: clip; }
+.room { position: relative; overflow: hidden; background: var(--wood); } .room img { object-position: 42% 50%; transition: transform 3.4s cubic-bezier(.2,.6,.2,1); }
+.door { position: absolute; inset-block: 0; width: 50.2%; border: 12px solid var(--wood); background: repeating-linear-gradient(90deg, var(--wood) 0 3px, transparent 3px 25%), repeating-linear-gradient(0deg, var(--wood) 0 3px, transparent 3px calc(100% / 7)), linear-gradient(115deg, #fff, #edf0ea 60%, #dde2d8); transition: transform 1.9s cubic-bezier(.65,.02,.2,1); } .door.l { left: 0; transform: translateX(-91%); } .door.r { right: 0; transform: translateX(91%); } .shut .door { transform: none; } .shut .room img { transform: scale(1.1); }
+.say { position: relative; z-index: 2; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 18px; padding: 26px 26px 34px; } h1 { writing-mode: vertical-rl; font-size: clamp(2.2rem, min(5vw, (100svh - 370px) / 6), 4.5rem); line-height: 1.5; letter-spacing: .06em; font-weight: 600; text-wrap: nowrap; } h1 span { display: block; }
+.offer { display: grid; gap: 12px; width: 100%; max-width: 380px; } .yen { display: flex; align-items: baseline; justify-content: center; gap: 12px; font-weight: 500; } .yen b { font: 600 2.1rem/1.2 var(--serif); } .fine { font-size: .9rem; color: var(--soft); text-align: center; line-height: 1.7; }
+.shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: multiply; overflow: hidden; } .shade svg { position: absolute; width: 720px; height: 530px; right: -70px; top: -70px; fill: #3e4b34; stroke: #3e4b34; opacity: .17; filter: blur(6px); transform-origin: 100% 0; animation: sway 11s ease-in-out infinite alternate; } .shade svg + svg { right: 8%; top: -150px; opacity: .1; filter: blur(12px); animation-duration: 15s; } @keyframes sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.8deg) translate(-14px, 12px); } }
 
-    /* 上部 */
-    .notice { background: var(--ink); color: #FFFFFF; font-size: 12px; }
-    .notice div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 5px 32px; }
-    .notice a { text-underline-offset: 3px; }
-    .head { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; min-height: 72px; padding: 0 32px; background: var(--paper); border-bottom: 1px solid var(--line); }
-    .name { font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: .1em; text-decoration: none; }
-    .nav { display: flex; align-items: center; gap: 30px; font-size: 15px; }
-    .nav a { text-decoration: none; }
-    .nav a:hover { color: var(--leaf); text-decoration: underline; text-underline-offset: 8px; }
-    .nav .btn { min-height: 46px; padding: 6px 22px; }
-    .menu-btn { display: none; min-width: 48px; min-height: 48px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 2px; background: none; font-size: 14px; font-weight: 500; }
+/* つらい所：障子に灯りをともす */
+.worry { background: var(--ink); color: #fff; } .worry .lead { color: #d9dfec; } .wg { display: grid; gap: 34px; margin-top: 38px; }
+.shoji { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; padding: 13px; background: var(--wood); border-radius: 3px; box-shadow: 0 0 calc(var(--lit, 0) * 26px) calc(var(--lit, 0) * 3px) rgba(255,205,120,.42); transition: box-shadow .7s; }
+.pane { position: relative; min-height: clamp(118px, 13vw, 158px); border: 0; padding: 12px 10px 14px; display: grid; align-content: end; justify-items: center; text-align: center; font: 600 clamp(1.02rem, 1.8vw, 1.28rem)/1.5 var(--serif); color: var(--ink); background: #a9b3c4; overflow: hidden; } .pane::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 34%, #fffaf0, var(--lamp) 68%, #f4c674); opacity: 0; transition: opacity .55s; } .pane::after { content: ""; position: absolute; inset: 0 0 44%; background: linear-gradient(var(--wood), var(--wood)) 33.3% 0 / 2px 100% no-repeat, linear-gradient(var(--wood), var(--wood)) 66.6% 0 / 2px 100% no-repeat, linear-gradient(var(--wood), var(--wood)) 0 50% / 100% 2px no-repeat, linear-gradient(var(--wood), var(--wood)) 0 100% / 100% 2px no-repeat; } .pane span { position: relative; } .pane[aria-pressed=true]::before { opacity: 1; } .pane:focus-visible { z-index: 2; outline-offset: -5px; outline-color: var(--ink) !important; }
+.look { border-top: 1px solid #56607a; padding-top: 22px; } .look dt { color: var(--lamp); font-weight: 700; } .look dd { font: 600 clamp(1.3rem, 2.4vw, 1.75rem)/1.6 var(--serif); min-height: 3.2em; } .look p { margin: 6px 0 20px; color: #d9dfec; min-height: 2em; }
 
-    /* 障子が開く最初の画面 */
-    .hero { position: relative; display: grid; grid-template-columns: 64fr 36fr; grid-template-rows: minmax(0, 1fr); height: calc(100svh - 106px); min-height: 520px; max-height: 900px; overflow: hidden; }
-    .room { position: relative; overflow: hidden; background: var(--wood); }
-    .room > img { transform: scale(1.02); transition: transform 5s cubic-bezier(.2, .6, .2, 1); }
-    .is-closed .room > img { transform: scale(1.12); }
-    .door {
-      position: absolute; top: 0; bottom: 0; width: 50.2%; border: 12px solid var(--wood);
-      background:
-        repeating-linear-gradient(90deg, var(--wood) 0 3px, transparent 3px calc(100% / 4)),
-        repeating-linear-gradient(0deg, var(--wood) 0 3px, transparent 3px calc(100% / 7)),
-        linear-gradient(115deg, #FFFFFF, #EDF0EA 60%, #DDE2D8);
-      box-shadow: 0 0 40px rgba(20, 14, 8, .35);
-      transition: transform 3s cubic-bezier(.65, .02, .2, 1);
-    }
-    .door-l { left: 0; transform: translateX(-90%); }
-    .door-r { right: 0; transform: translateX(90%); }
-    .is-closed .door { transform: none; }
-    .door-btn { position: absolute; left: 50%; bottom: 24px; z-index: 4; transform: translateX(-50%); min-height: 44px; padding: 6px 20px; border: 0; border-radius: 2px; background: rgba(28, 34, 51, .86); color: #FFFFFF; font-size: 14px; }
-    .door-btn:hover { background: var(--ink); }
-    .say { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 20px; padding: 44px 28px 40px; }
-    h1 { font-size: clamp(24px, min(3.4vw, (100svh - 334px) / 13.2), 48px); line-height: 2; }
-    .say-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+/* 押す強さ */
+.power .wrap { display: grid; gap: 38px; align-items: center; } .ph { position: relative; aspect-ratio: 3 / 2; border-radius: 4px 4px 0 0; overflow: hidden; background: var(--ink); } .ph img { position: absolute; inset: 0; opacity: 0; transition: opacity .45s; } .ph img.on { opacity: 1; } .gauge { position: relative; display: flex; justify-content: space-between; align-items: center; min-height: 54px; padding: 0 16px; border-radius: 0 0 4px 4px; overflow: hidden; font-weight: 700; font-size: .92rem; background: linear-gradient(90deg, #dfe6d6, #dfe6d6 54%, #8a2c1e 54%); } .gauge i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, .15) * 100%); background: var(--lamp); transition: width .5s cubic-bezier(.3,1.3,.5,1); } .gauge span { position: relative; } .gauge .ng { width: 46%; margin-right: -16px; text-align: center; color: #fff; } .choose { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 26px; } .choose button { min-height: 66px; padding: 6px; border: 2px solid var(--ink); border-radius: 4px; background: transparent; font-weight: 700; line-height: 1.45; } .choose button[aria-pressed=true] { background: var(--ink); color: #fff; } .pt { margin-top: 20px; min-height: 6em; }
 
-    /* 葉の影 */
-    .shade { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; mix-blend-mode: multiply; }
-    .shade svg { position: absolute; width: 760px; height: 560px; fill: #3E4B34; stroke: #3E4B34; overflow: visible; transform-origin: 100% 0; animation: sway 11s ease-in-out infinite alternate; }
-    .shade svg:nth-child(1) { right: -60px; top: -70px; opacity: .2; filter: blur(5px); }
-    .shade svg:nth-child(2) { right: 20%; top: -150px; opacity: .13; filter: blur(11px); animation-duration: 15s; animation-delay: -6s; }
-    .shade svg:nth-child(3) { right: 52%; top: -120px; opacity: .17; filter: blur(7px); animation-duration: 13s; animation-delay: -3s; }
-    @keyframes sway { from { transform: rotate(-2.2deg) translate(0, 0); } to { transform: rotate(2.6deg) translate(-14px, 12px); } }
+/* 60分：読み進めると、写真と時刻と光が変わる */
+.hour { background: #eef2ea; transition: background 1s; } .hour[data-k="1"] { background: #f3f3e6; } .hour[data-k="2"] { background: #f7f0de; } .hour[data-k="3"] { background: #fbead0; } .hour[data-k="4"] { background: #fbe0bd; }
+.hg { display: grid; margin-top: 34px; } .stage { position: sticky; top: 66px; z-index: 2; margin-inline: -20px; height: 42svh; min-height: 260px; overflow: hidden; background: var(--ink); } .stage img { position: absolute; inset: 0; opacity: 0; transition: opacity .7s; } .stage img.on { opacity: 1; } .min { position: absolute; left: 0; bottom: 0; background: var(--ink); color: #fff; padding: 8px 20px 10px; font: 600 2.1rem/1.2 var(--serif); font-variant-numeric: tabular-nums; } .min small { font: 500 .95rem/1 "Zen Kaku Gothic New", sans-serif; margin-left: 4px; }
+.steps li { min-height: 46svh; padding: 40px 0; display: grid; align-content: center; gap: 8px; } .steps time { font-weight: 700; color: var(--leaf); } .steps h3 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); }
 
-    /* ひと呼吸 */
-    .breath { position: relative; overflow: hidden; padding: 130px 0 140px; }
-    .breath .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-    .breath p.lead { margin: 26px 0 0; max-width: 31em; }
-    .points { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 24px; font-weight: 700; color: var(--leaf); }
-    .sun { position: relative; display: grid; place-items: center; aspect-ratio: 1; width: min(440px, 100%); justify-self: center; }
-    .sun::before, .sun::after { content: ""; position: absolute; border-radius: 50%; transition: transform var(--t, 1s) ease-in-out; transform: scale(var(--s, .62)); }
-    .sun::before { inset: 0; background: radial-gradient(circle, rgba(255, 223, 156, .95) 0 38%, rgba(255, 223, 156, .35) 62%, rgba(255, 223, 156, 0) 72%); }
-    .sun::after { inset: 14%; border: 1px solid #C09B4B; }
-    .sun-in { position: relative; z-index: 1; display: grid; justify-items: center; gap: 12px; text-align: center; }
-    .sun-in p { min-height: 1.6em; font-family: var(--serif); font-size: 26px; line-height: 1.6; }
-    .sun-in .btn { min-height: 46px; padding: 6px 22px; font-size: 15px; }
+.who .wrap { display: grid; gap: 34px; align-items: center; } .who figure { overflow: hidden; border-radius: 4px; aspect-ratio: 4 / 5; max-height: 640px; width: 100%; } .who figure img { object-position: 50% 25%; } .facts { margin-top: 26px; } .facts div { display: grid; grid-template-columns: 6em 1fr; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); } .facts div:first-child { border-top: 1px solid var(--line); } .facts dt { font-weight: 700; }
+.price { background: #fff; } .plans { display: grid; gap: 0; margin-top: 30px; } .plan { display: grid; gap: 4px 20px; padding: 26px 0; border-top: 1px solid var(--line); align-items: center; } .plan:last-child { border-bottom: 1px solid var(--line); } .plan .p { font: 600 clamp(2.1rem, 5vw, 3.1rem)/1.25 var(--serif); font-variant-numeric: tabular-nums; } .plan .p small { font: 500 1rem/1 "Zen Kaku Gothic New", sans-serif; margin-left: 4px; } .plan .btn { justify-self: start; }
+.ask .wrap { display: grid; gap: 54px; } .faq { margin-top: 24px; } .faq details { border-bottom: 1px solid #a9b1a4; } .faq details:first-child { border-top: 1px solid #a9b1a4; } summary { position: relative; min-height: 66px; padding: 15px 42px 15px 0; display: flex; align-items: center; font-weight: 700; line-height: 1.6; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; } summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 10px; height: 10px; border: solid var(--leaf); border-width: 0 3px 3px 0; transform: translateY(-70%) rotate(45deg); } [open] > summary::after { transform: translateY(-20%) rotate(225deg); } .faq details p { padding: 0 30px 22px 0; }
+.stop { background: #fff; border-radius: 6px; padding: 30px clamp(22px, 3vw, 38px); align-self: start; } .stop li { padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 700; } .stop h2 { font-size: clamp(1.45rem, 2.6vw, 1.95rem); } .stop p { margin-top: 14px; }
 
-    /* 障子のお悩みチェック */
-    .check { padding: 120px 0; background: var(--ink); color: #FFFFFF; }
-    .check-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 40px; margin-bottom: 44px; }
-    .check-head p { max-width: 26em; }
-    .shoji { --bar: 84px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; background: var(--wood); box-shadow: 0 0 calc(var(--lit, 0) * 30px) calc(var(--lit, 0) * 4px) rgba(255, 210, 130, .4); transition: box-shadow .8s; }
-    .pane {
-      position: relative; display: flex; align-items: flex-end; min-height: 190px; padding: 20px 22px; border: 0; border-radius: 0;
-      background: #3A435B; color: #FFFFFF; font-family: var(--serif); font-size: 20px; line-height: 1.6; text-align: left; transition: color .5s;
-    }
-    .pane::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, #FFF6DD, var(--lamp) 70%, #F3C672); opacity: 0; transition: opacity .7s; }
-    .pane::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--wood), var(--wood)) 50% 0 / 2px var(--bar) no-repeat, linear-gradient(var(--wood), var(--wood)) 0 var(--bar) / 100% 2px no-repeat; }
-    .pane:hover { background: #48536F; }
-    .pane[aria-pressed="true"] { color: var(--ink); }
-    .pane[aria-pressed="true"]::before { opacity: 1; }
-    .pane span { position: relative; z-index: 1; }
-    .pane:focus-visible { z-index: 2; outline-color: #FFFFFF; outline-offset: 2px; }
-    .advice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 40px; }
-    .advice > div { flex: 1 1 380px; }
-    .advice strong { display: block; font-weight: 500; color: var(--lamp); }
-    .advice p { font-size: 18px; line-height: 1.8; }
-
-    /* 理由 */
-    .why { padding: 140px 0 60px; }
-    .why h2 { margin-bottom: 72px; }
-    .reason { display: grid; grid-template-columns: 58vw minmax(0, 1fr); gap: 5vw; align-items: end; margin-bottom: 130px; padding-right: max(32px, (100vw - 1180px) / 2); }
-    .reason figure { margin: 0; height: min(620px, 46vw); overflow: hidden; }
-    .reason h3 { font-size: clamp(24px, 2.4vw, 34px); margin-bottom: 20px; }
-    .reason p + p { margin-top: 14px; color: var(--soft); font-size: 15px; }
-    .reason.flip { grid-template-columns: minmax(0, 1fr) 58vw; padding-right: 0; padding-left: max(32px, (100vw - 1180px) / 2); }
-    .reason.flip figure { order: 2; }
-
-    /* 畳の流れ */
-    .flow { padding: 40px 0 150px; }
-    .flow-top { max-width: 40em; margin-bottom: 52px; }
-    .mats { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 250px); gap: 3px; background: #8F9268; border: 3px solid #8F9268; }
-    .mat { display: flex; flex-direction: column; justify-content: center; padding: 30px 34px; background-color: var(--tatami); }
-    .mat-h { border: solid var(--ink); border-width: 14px 0; background-image: repeating-linear-gradient(90deg, rgba(92, 96, 48, .16) 0 1px, transparent 1px 5px); }
-    .mat-v { border: solid var(--ink); border-width: 0 14px; background-image: repeating-linear-gradient(0deg, rgba(92, 96, 48, .16) 0 1px, transparent 1px 5px); }
-    .mat:nth-child(1) { grid-area: 1 / 1 / 2 / 3; }
-    .mat:nth-child(2) { grid-area: 1 / 3 / 3 / 4; }
-    .mat:nth-child(3) { grid-area: 3 / 2 / 4 / 4; }
-    .mat:nth-child(4) { grid-area: 2 / 1 / 4 / 2; }
-    .half { grid-area: 2 / 2 / 3 / 3; display: grid; place-content: center; text-align: center; background: var(--ink); color: var(--lamp); font-family: var(--serif); line-height: 1.5; }
-    .half b { font-size: 58px; font-weight: 400; line-height: 1.2; color: #FFFFFF; }
-    .mat .n { font-family: var(--serif); font-size: 34px; line-height: 1.3; }
-    .mat h3 { font-size: 23px; margin-bottom: 6px; }
-    .mat p { max-width: 30em; font-size: 15px; line-height: 1.9; }
-
-    /* 料金 */
-    .price { padding: 120px 0; background: #FFFFFF; }
-    .price-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 52px; }
-    .tabs { display: flex; border-bottom: 1px solid var(--ink); }
-    .tabs button { min-height: 48px; padding: 6px 22px; border: 0; background: none; font-weight: 500; }
-    .tabs button:hover { color: var(--leaf); }
-    .tabs button[aria-selected="true"] { background: var(--ink); color: #FFFFFF; }
-    .plans { display: grid; grid-template-columns: 1fr 1fr; }
-    .plan { display: flex; flex-direction: column; padding: 6px 56px 6px 0; }
-    .plan + .plan { padding: 6px 0 6px 56px; border-left: 1px solid var(--line); }
-    .plan .meta { font-size: 15px; font-weight: 700; color: var(--leaf); }
-    .plan h3 { font-size: 26px; margin: 4px 0 8px; }
-    .plan .yen { margin: 22px 0 28px; font-family: var(--serif); font-size: clamp(50px, 6vw, 82px); line-height: 1.1; }
-    .plan .yen small { display: block; margin-top: 10px; font-family: var(--sans); font-size: 15px; line-height: 1.6; color: var(--soft); }
-    .plan .btn { align-self: flex-start; margin-top: auto; }
-
-    /* 質問 */
-    .faq { padding: 130px 0; }
-    .faq .wrap { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; }
-    .faq details { border-top: 1px solid var(--ink); }
-    .faq details:last-child { border-bottom: 1px solid var(--ink); }
-    .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 4px; font-size: 18px; font-weight: 500; line-height: 1.7; cursor: pointer; list-style: none; }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq summary:hover { color: var(--leaf); }
-    .faq summary::after { content: "開く"; flex: none; font-size: 14px; color: var(--leaf); }
-    .faq details[open] summary::after { content: "閉じる"; }
-    .faq details p { padding: 0 4px 28px; max-width: 42em; }
-
-    /* ご案内 */
-    .access { padding: 120px 0; background: var(--ink); color: #FFFFFF; }
-    .access .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-    .access dl div { display: grid; grid-template-columns: 6em 1fr; padding: 12px 0; border-top: 1px solid #4A5470; line-height: 1.8; }
-    .access dt { color: var(--lamp); }
-    .access dl div:last-child { border-bottom: 1px solid #4A5470; }
-    .access p { margin: 22px 0 30px; max-width: 28em; }
-    .foot { padding: 34px 32px; background: var(--ink); border-top: 1px solid #4A5470; color: #D3D8E4; font-size: 14px; text-align: center; }
-
-    /* 予約 */
-    dialog { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-top: 12px solid var(--wood); background: var(--paper); color: var(--ink); overflow: hidden auto; overscroll-behavior: contain; }
-    dialog::backdrop { background: rgba(18, 22, 34, .72); }
-    .dlg { padding: 32px 36px 36px; }
-    .dlg h2 { font-size: 26px; }
-    .dlg .sub { font-size: 14px; color: var(--soft); }
-    .field { margin-top: 18px; min-width: 0; }
-    .field label { display: block; font-size: 14px; font-weight: 700; }
-    .req { margin-left: 8px; font-weight: 500; color: #9A3324; }
-    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
-    .control { width: 100%; min-height: 50px; padding: 9px 14px; border: 1px solid #7E8590; border-radius: 2px; background: #FFFFFF; font-size: 16px; line-height: 1.7; }
-    .control::placeholder { color: #646B78; opacity: 1; }
-    /* iPhoneの日付欄は幅の指定を無視して右にはみ出すため、標準の見た目を外す */
-    input[type="date"].control { -webkit-appearance: none; appearance: none; min-width: 0; }
-    input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
-    .control[aria-invalid="true"] { border: 2px solid #9A3324; }
-    .error { margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 1.7; color: #9A3324; }
-    .dlg-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-    .dlg-act .btn:first-child { flex: 1 1 260px; }
-    .done dl { margin: 22px 0 0; }
-    .done dl div { display: grid; grid-template-columns: 7em 1fr; padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
-    .done dt { font-weight: 700; }
-
-    @media (max-width: 1000px) {
-      .menu-btn { display: block; }
-      .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 20px 24px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 20px 30px rgba(28, 34, 51, .16); font-size: 17px; }
-      .nav.is-open { display: flex; }
-      .nav a { padding: 9px 0; }
-      .nav .btn { margin-top: 10px; min-height: 52px; }
-      .shoji { --bar: 58px; }
-      .mats { display: flex; flex-direction: column; }
-      .mat { border-width: 12px 0; padding: 24px; background-image: repeating-linear-gradient(90deg, rgba(92, 96, 48, .16) 0 1px, transparent 1px 5px); }
-      .half { order: -1; padding: 22px; }
-      .half b { font-size: 44px; }
-    }
-    @media (max-width: 760px) {
-      body { font-size: 15px; }
-      .wrap { width: calc(100% - 40px); }
-      .notice div { padding: 5px 20px; }
-      .head { min-height: 64px; padding: 0 20px; }
-      .hero { display: block; height: auto; max-height: none; min-height: 0; }
-      .room { height: 44svh; min-height: 300px; }
-      .room > img { object-position: 62% 50%; }
-      .door { border-width: 8px; }
-      .say { padding: 34px 20px 44px; gap: 30px; }
-      h1 { font-size: min(7.6vw, 32px); line-height: 2; }
-      .say-act { width: 100%; }
-      .say-act .btn { flex: 1 1 100%; }
-      .shade svg { width: 460px; height: 340px; }
-      .shade svg:nth-child(1) { right: calc(100% + 50px); top: 43svh; scale: -1 1; opacity: .24; }
-      .breath { padding: 72px 0; }
-      .breath .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-      .sun { width: min(320px, 100%); }
-      .check, .price, .faq { padding: 76px 0; }
-      .shoji { --bar: 38px; grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 9px; }
-      .pane { min-height: 98px; padding: 14px; font-size: 16px; }
-      .advice .btn { width: 100%; }
-      .why { padding: 80px 0 10px; }
-      .why h2 { margin-bottom: 32px; }
-      .reason, .reason.flip { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 0 20px; margin-bottom: 68px; }
-      .reason figure { height: 72vw; margin: 0 0 0 -20px; }
-      .reason.flip figure { order: 0; margin: 0 -20px 0 0; }
-      .flow { padding: 20px 0 80px; }
-      .flow-top { margin-bottom: 30px; }
-      .tabs { width: 100%; }
-      .tabs button { flex: 1 1 auto; padding: 6px 8px; }
-      .plans { grid-template-columns: minmax(0, 1fr); }
-      .plan { padding: 0 0 44px; }
-      .plan + .plan { padding: 40px 0 0; border-left: 0; border-top: 1px solid var(--line); }
-      .plan .btn { width: 100%; }
-      .faq .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-      .faq summary { font-size: 16px; padding: 18px 0; }
-      .access { padding: 72px 0; }
-      .access .wrap { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-      .access .btn { width: 100%; }
-      .dlg { padding: 24px 20px; }
-      .two { grid-template-columns: minmax(0, 1fr); }
-    }
-    @media (max-width: 350px) {
-      .pane { min-height: 122px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
-  </style>
+/* 予約 */
+.book { background: var(--ink); color: #fff; } .book .lead { color: #d9dfec; } .bk { display: grid; gap: 30px; margin-top: 34px; } .bk legend, .sum h3 { padding: 0; font: 600 1.25rem/1.6 var(--serif); margin-bottom: 12px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.opt { min-height: 60px; padding: 6px; border: 2px solid #8b96b0; border-radius: 4px; background: transparent; color: #fff; font-weight: 700; line-height: 1.45; font-variant-numeric: tabular-nums; } .opt small { display: block; font-size: .82rem; font-weight: 500; } .opt[aria-pressed=true] { background: var(--lamp); border-color: var(--lamp); color: var(--ink); } .opt:disabled { border-style: dashed; border-color: #5a6581; color: #aab4c9; cursor: default; }
+.sum { background: var(--paper); color: var(--ink); border-radius: 6px; padding: clamp(24px, 3vw, 38px); } .sum .facts { margin: 0 0 20px; } .sum :focus-visible { outline-color: #b8690a; } .sum label { display: block; font-weight: 700; margin-top: 14px; } .sum input { width: 100%; min-height: 54px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; font-size: max(16px, 1rem); } .sum input[aria-invalid=true] { border-color: var(--red); } .err { color: var(--red); font-weight: 700; font-size: .95rem; } .sum .btn { width: 100%; margin-top: 20px; } .sum .btn:disabled { background: #6d7486; cursor: default; } .sum .fine { margin-top: 10px; } .done { outline: 0; }
+.acc .wrap { display: grid; gap: 34px; align-items: center; } .acc figure { overflow: hidden; border-radius: 4px; aspect-ratio: 3 / 2; }
+footer { background: var(--ink); color: #fff; padding: 36px 0; font-size: .92rem; } footer .wrap { display: grid; gap: 8px; }
+.bar { display: none; }
+@media (min-width: 900px) { .wg { grid-template-columns: 1.5fr 1fr; align-items: center; gap: 56px; } .look { border: 0; padding: 0; } .power .wrap { grid-template-columns: 1fr 1.05fr; gap: 70px; } .hg { grid-template-columns: 1.35fr 1fr; gap: 64px; } .stage { margin: 0; top: 14vh; height: 72vh; max-height: 640px; border-radius: 4px; } .steps li { min-height: 66vh; padding: 0; } .steps li:first-child { min-height: 72vh; } .who .wrap { grid-template-columns: 1fr 1.25fr; gap: 72px; } .plan { grid-template-columns: 1.2fr 1fr 190px; } .plan .btn { justify-self: end; } .ask .wrap { grid-template-columns: 1.35fr 1fr; gap: 72px; } .bk { grid-template-columns: 1.25fr 1fr; gap: 56px; } .pick { display: grid; gap: 30px; align-content: start; } .times { grid-template-columns: repeat(5, 1fr); } .acc .wrap { grid-template-columns: 1.2fr 1fr; gap: 64px; } }
+@media (max-width: 899px) {
+  body { font-size: 1rem; } .head .btn, .head .pc { display: none; } .head nav { gap: 18px; font-size: .95rem; } .pick { display: grid; gap: 28px; }
+  .hero { grid-template-columns: 1fr clamp(124px, 37vw, 200px); grid-template-rows: minmax(250px, 1fr) auto; height: calc(100svh - 152px); min-height: 480px; max-height: 760px; } .say { display: contents; } h1 { grid-area: 1 / 2; justify-self: center; align-self: center; z-index: 2; font-size: clamp(1.7rem, min(7.7vw, (100svh - 372px) / 6), 2.5rem); line-height: 1.5; } .offer { grid-area: 2 / 1 / 3 / 3; z-index: 2; max-width: none; padding: 14px 20px 18px; gap: 8px; } .offer .btn { width: 100%; } .room img { object-position: 23% 50%; } .gauge .ng { font-size: .84rem; } .door { border-width: 8px; } .shade svg { width: 440px; height: 330px; }
+  .shoji { grid-template-columns: 1fr 1fr; gap: 7px; padding: 9px; } .look .btn { width: 100%; }
+  .bar { position: fixed; inset: auto 0 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border-top: 1px solid var(--line); padding: 9px 16px calc(9px + env(safe-area-inset-bottom)); transform: translateY(110%); visibility: hidden; transition: transform .3s, visibility .3s; } .bar.on { transform: none; visibility: visible; } .bar p { line-height: 1.35; font-size: .85rem; font-weight: 500; white-space: nowrap; } .bar b { display: block; font: 600 1.3rem/1.2 var(--serif); } .bar .btn { min-height: 50px; padding: 4px 18px; flex: 0 1 220px; }
+}
+@media (max-width: 899px) and (min-width: 600px) { .shoji { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
 </head>
 <body>
-  <div class="notice dark"><div>
-    <span><span class="nb">※ Web制作ポートフォリオ用の</span><span class="nb">架空サンプルLPです</span><span class="nb">（予約送信はデモ動作）</span></span>
-    <a href="./index.html">← ポートフォリオに戻る</a>
-  </div></div>
+<div class="note dark"><div class="wrap"><span><span class="nb">見本用の、</span><span class="nb">架空の</span><span class="nb">整体院です。</span><span class="nb">予約は</span><span class="nb">できません</span></span><a href="./index.html">← ポートフォリオに戻る</a></div></div>
+<header class="head"><div class="wrap"><a class="name" href="#top">こもれび整体院</a><nav aria-label="ページ内の案内"><a class="pc" href="#power">押す強さ</a><a href="#hour">60分の流れ</a><a href="#price">料金</a><a class="pc" href="#ask">質問</a></nav><a class="btn" href="#book">予約する</a></div></header>
+<main id="top">
+<section class="hero" id="hero">
+  <div class="room"><img src="./images/komorebi/room.webp" width="1600" height="900" alt="障子越しの光が入る、畳敷きの部屋。白い布団の台が置いてある" fetchpriority="high"><div class="door l"></div><div class="door r"></div></div>
+  <div class="say"><h1><span>痛いのが</span><span>苦手な人の</span><span>整体院。</span></h1>
+    <div class="offer"><p class="yen"><span>初めての60分</span><b>4,980円</b></p><a class="btn" href="#book">空いている時間を見る</a><p class="fine"><span class="nb">強く</span><span class="nb">押しません。</span><span class="nb">骨も</span><span class="nb">鳴らしません。</span></p></div></div>
+  <div class="shade" id="shade" aria-hidden="true"></div>
+</section>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const h = document.getElementById('hero'); h.classList.add('shut'); setTimeout(() => h.classList.remove('shut'), 650); }</script>
 
-  <header class="head">
-    <a class="name" href="#top">こもれび整体院</a>
-    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">メニュー</button>
-    <nav class="nav" id="nav">
-      <a href="#worries">お悩み</a>
-      <a href="#features">選ばれる理由</a>
-      <a href="#flow">施術の流れ</a>
-      <a href="#pricing">料金</a>
-      <a href="#faq">よくあるご質問</a>
-      <button type="button" class="btn" data-book="初回お試し整体（60分）">初回予約・相談</button>
-    </nav>
-  </header>
+<section class="s worry dark" id="worry"><div class="wrap"><h2><span class="nb">つらい所に、</span><span class="nb">灯りをつけてください。</span></h2><p class="lead"><span class="nb">いくつでも</span><span class="nb">選べます。</span><span class="nb">初めての</span><span class="nb">日に、</span><span class="nb">どこから</span><span class="nb">見るかが</span><span class="nb">分かります。</span></p>
+  <div class="wg"><div class="shoji" id="shoji" role="group" aria-label="つらい所を選ぶ（いくつでも）"><button type="button" class="pane" aria-pressed="false"><span><span class="nb">首と肩が</span><span class="nb">重い</span></span></button><button type="button" class="pane" aria-pressed="false"><span><span class="nb">腰が</span><span class="nb">つらい</span></span></button><button type="button" class="pane" aria-pressed="false"><span><span class="nb">寝ても</span><span class="nb">疲れが残る</span></span></button><button type="button" class="pane" aria-pressed="false"><span><span class="nb">目の奥が</span><span class="nb">疲れる</span></span></button><button type="button" class="pane" aria-pressed="false"><span><span class="nb">背中が</span><span class="nb">丸くなる</span></span></button><button type="button" class="pane" aria-pressed="false"><span><span class="nb">足が</span><span class="nb">だるい</span></span></button></div>
+  <div class="look" aria-live="polite"><dl><dt>最初に見る所</dt><dd id="lk"><span class="nb">つらい所を選ぶと、</span><span class="nb">ここに出ます。</span></dd></dl><p id="lp"><span class="nb">首と</span><span class="nb">肩だけ、</span><span class="nb">のように</span><span class="nb">一か</span><span class="nb">所でもかまいません。</span></p><a class="btn lamp" id="lb" href="#book">空いている時間を見る</a></div></div></div></section>
 
-  <main>
-    <section class="hero" id="hero">
-      <div class="room">
-        <img src="./images/komorebi-room.jpg" width="1344" height="756" alt="障子越しの光が入る、畳敷きの施術室" />
-        <div class="door door-l"></div>
-        <div class="door door-r"></div>
-        <button type="button" class="door-btn" id="doorBtn" hidden>障子を閉める</button>
-      </div>
-      <div class="say">
-        <h1 class="tate"><span class="nb">「なんとなくの不調」に、</span><br /><span class="nb">静かに整うひとときを。</span></h1>
-        <div class="say-act">
-          <button type="button" class="btn" data-book="初回お試し整体（60分）">初回体験を予約する</button>
-          <a class="btn btn-line" href="#flow">施術の流れを見る</a>
-        </div>
-      </div>
-      <div class="shade" id="shade" aria-hidden="true"></div>
-    </section>
-    <script>
-      // 障子は閉じた状態から始める（JavaScriptが使えない環境では開いたまま表示）
-      document.getElementById('hero').classList.add('is-closed');
-    </script>
+<section class="s power" id="power"><div class="wrap"><div class="cut"><div class="ph" id="ph"><img class="on" src="./images/komorebi/press0.webp" width="1200" height="800" alt="布の上に、手のひらを置いただけの様子" loading="lazy"><img src="./images/komorebi/press1.webp" width="1200" height="800" alt="手のひらで布を軽く押し、少しへこんだ様子" loading="lazy"><img src="./images/komorebi/press2.webp" width="1200" height="800" alt="手のひらが布に半分ほど沈んだ様子" loading="lazy"></div><div class="gauge" id="gauge" aria-hidden="true"><i></i><span>弱い</span><span class="ng">ここからは押さない</span></div></div>
+  <div><h2><span class="nb">押す強さは、</span><span class="nb">あなたが決めます。</span></h2><p class="lead"><span class="nb">途中で</span><span class="nb">変えてもかまいません。</span><span class="nb">言いにくい時は、</span><span class="nb">手を</span><span class="nb">軽く</span><span class="nb">上げてください。</span><span class="nb">すぐに</span><span class="nb">弱めます。</span></p><div class="choose" id="choose" role="group" aria-label="押す強さを選ぶ"><button type="button" aria-pressed="true"><span class="nb">触れる</span><span class="nb">くらい</span></button><button type="button" aria-pressed="false"><span class="nb">軽く</span><span class="nb">押す</span></button><button type="button" aria-pressed="false"><span class="nb">少し</span><span class="nb">しっかり</span></button></div><p class="pt" id="pt" aria-live="polite"><span class="nb">手の</span><span class="nb">ひらを</span><span class="nb">置いて、</span><span class="nb">そのまま</span><span class="nb">待ちます。</span><span class="nb">人に</span><span class="nb">触られるのが</span><span class="nb">久しぶりの方は、</span><span class="nb">ここから</span><span class="nb">始めてください。</span></p></div></div></section>
 
-    <section class="breath">
-      <div class="wrap">
-        <div>
-          <h2><span class="nb">強く押さない。</span><span class="nb">鳴らさない。</span></h2>
-          <p class="lead">慢性的な肩こり・腰の重だるさ・寝ても抜けない疲れに。強い力で押したりボキボキ鳴らしたりせず、お体の状態に合わせた優しい施術で自然な軽さを引き出します。</p>
-          <ul class="points"><li>丁寧な初回ヒアリング</li><li>強い刺激なし</li><li>セルフケア提案つき</li></ul>
-        </div>
-        <div class="sun" id="sun">
-          <div class="sun-in">
-            <p id="breathText" aria-live="polite">まずは、ひと呼吸。</p>
-            <button type="button" class="btn" id="breathBtn">一緒に深呼吸する</button>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="s hour" id="hour" data-k="0"><div class="wrap"><h2><span class="nb">初めての</span><span class="nb">60分</span></h2><p class="lead"><span class="nb">何を</span><span class="nb">されるか</span><span class="nb">分からないと、</span><span class="nb">体は</span><span class="nb">こわばります。</span><span class="nb">先に</span><span class="nb">全部</span><span class="nb">お見せします。</span></p>
+  <div class="hg"><div class="stage" id="stage"><img class="on" src="./images/komorebi/talk.webp" width="1200" height="800" alt="卓をはさんで、院長がお客さんの話を聞いている"><img src="./images/komorebi/check.webp" width="1200" height="800" alt="お客さんが両腕を上げ、院長が横で動きを見ている" loading="lazy"><img src="./images/komorebi/hands.webp" width="1200" height="800" alt="うつ伏せで休むお客さんの背中に、院長がそっと手を当てている" loading="lazy"><img src="./images/komorebi/seat.webp" width="1200" height="800" alt="いすに並んで座り、院長と一緒に姿勢を確かめるお客さん" loading="lazy"><img src="./images/komorebi/tea.webp" width="1200" height="800" alt="縁側でお茶を飲みながら、庭をながめるお客さん" loading="lazy"><p class="min" aria-hidden="true"><span id="mn">0</span><small>分</small></p></div>
+  <ol class="steps" id="steps"><li data-m="0"><time>はじめの10分</time><h3><span class="nb">お茶を</span><span class="nb">飲みながら話す</span></h3><p><span class="nb">いつから、</span><span class="nb">どんな</span><span class="nb">時に</span><span class="nb">つらいか。</span><span class="nb">されたくない</span><span class="nb">ことも</span><span class="nb">聞きます。</span></p></li><li data-m="10"><time>10分から</time><h3><span class="nb">動きを</span><span class="nb">見る</span></h3><p><span class="nb">腕を</span><span class="nb">上げる、</span><span class="nb">前にかが</span><span class="nb">む。</span><span class="nb">どこで</span><span class="nb">止まるかを、</span><span class="nb">一緒に</span><span class="nb">確かめます。</span><span class="nb">着替えは</span><span class="nb">上下とも</span><span class="nb">貸します。</span></p></li><li data-m="20"><time>20分から</time><h3><span class="nb">手を</span><span class="nb">当てる</span></h3><p><span class="nb">服の</span><span class="nb">上から、</span><span class="nb">決めた</span><span class="nb">強さで。</span><span class="nb">眠っても</span><span class="nb">大丈夫です。</span></p></li><li data-m="50"><time>50分から</time><h3><span class="nb">座り方を</span><span class="nb">ひとつ</span><span class="nb">覚える</span></h3><p><span class="nb">たくさん</span><span class="nb">教えても</span><span class="nb">続きません。</span><span class="nb">今日の</span><span class="nb">体に</span><span class="nb">合う</span><span class="nb">ものを、</span><span class="nb">ひとつだけ。</span></p></li><li data-m="60"><time>60分</time><h3><span class="nb">お茶を</span><span class="nb">飲んで</span><span class="nb">帰る</span></h3><p><span class="nb">次の</span><span class="nb">予約は、</span><span class="nb">その場で</span><span class="nb">おすすめしません。</span><span class="nb">体の</span><span class="nb">様子を</span><span class="nb">見て、</span><span class="nb">ご自分で</span><span class="nb">決めてください。</span></p></li></ol></div></div></section>
 
-    <section class="check dark" id="worries">
-      <div class="wrap">
-        <div class="check-head">
-          <h2>こんなお悩み、<span class="nb">ありませんか？</span></h2>
-          <p>当てはまるところに触れて、灯りをともしてください。おすすめの目安コースをご案内します。</p>
-        </div>
-        <div class="shoji" id="shoji" role="group" aria-label="お悩みを選ぶ（複数選べます）">
-          <button type="button" class="pane" aria-pressed="false"><span><span class="nb">慢性的な肩こり・</span><span class="nb">首の重だるさ</span></span></button>
-          <button type="button" class="pane" aria-pressed="false"><span><span class="nb">デスクワークによる</span><span class="nb">腰の違和感</span></span></button>
-          <button type="button" class="pane" aria-pressed="false"><span><span class="nb">しっかり寝ても</span><span class="nb">疲れが抜けにくい</span></span></button>
-          <button type="button" class="pane" aria-pressed="false"><span><span class="nb">猫背や立ち姿勢の</span><span class="nb">バランスが気になる</span></span></button>
-          <button type="button" class="pane" aria-pressed="false"><span><span class="nb">目の疲れや</span><span class="nb">頭の重さを</span><span class="nb">感じやすい</span></span></button>
-          <button type="button" class="pane" aria-pressed="false"><span><span class="nb">呼吸が浅く、</span><span class="nb">リラックスしにくい</span></span></button>
-        </div>
-        <div class="advice">
-          <div role="status">
-            <strong id="worryCount">選択中：0件</strong>
-            <p id="worryAdvice">気になる項目を1つ以上選ぶと、コースの目安をご提案します。</p>
-          </div>
-          <button type="button" class="btn btn-lamp" id="worryCta" data-book="初回お試し整体（60分）">この内容で相談する</button>
-        </div>
-      </div>
-    </section>
+<section class="s who"><div class="wrap"><figure><img src="./images/komorebi/person.webp" width="1000" height="1250" alt="和室に座る、藍色の作務衣の院長" loading="lazy"></figure><div><h2><span class="nb">お話から見送りまで、</span><span class="nb">同じ人がみます。</span></h2><p class="lead"><span class="nb">私も、</span><span class="nb">強く</span><span class="nb">押される</span><span class="nb">整体が</span><span class="nb">苦手でした。</span><span class="nb">翌日まで</span><span class="nb">痛くて、</span><span class="nb">休みが</span><span class="nb">つぶれてしまう。</span><span class="nb">そうならない</span><span class="nb">店を</span><span class="nb">作りたくて、</span><span class="nb">始めました。</span></p><dl class="facts"><div><dt>人数</dt><dd><span class="nb">1日に</span><span class="nb">5人まで。</span><span class="nb">ほかの</span><span class="nb">お客さまとは</span><span class="nb">会いません</span></dd></div><div><dt>あいだ</dt><dd><span class="nb">次の</span><span class="nb">方まで</span><span class="nb">30分</span><span class="nb">あけ、</span><span class="nb">布を</span><span class="nb">全部</span><span class="nb">取りかえます</span></dd></div><div><dt>みる人</dt><dd><span class="nb">院長ひとり。</span><span class="nb">途中で</span><span class="nb">代わりません</span></dd></div></dl></div></div></section>
 
-    <section class="why" id="features">
-      <div class="wrap"><h2><span class="nb">こもれび整体院が</span><span class="nb">選ばれる理由</span></h2></div>
-      <div class="reason">
-        <figure><img src="./images/komorebi-hands.jpg" width="1800" height="1200" alt="白い服の施術者が、座った人の肩にそっと手を添えている様子" loading="lazy" /></figure>
-        <div>
-          <h3><span class="nb">強い力をかけない、</span><span class="nb">お体に優しい調整</span></h3>
-          <p>ぐいぐい強く揉みほぐすと、かえって体が防御反応を起こして緊張しやすくなります。当院では呼吸と動きに合わせた穏やかなアプローチで、無理なく全身のバランスを整えていきます。</p>
-          <p>強い刺激が苦手な方や、整体が初めての方にも安心して受けていただけます。</p>
-        </div>
-      </div>
-      <div class="reason flip">
-        <figure><img src="./images/komorebi-talk.jpg" width="1152" height="864" alt="丸い卓に急須と湯のみが置かれた、庭の見える和室" loading="lazy" /></figure>
-        <div>
-          <h3><span class="nb">丁寧なヒアリングと、</span><span class="nb">落ち着く完全個室</span></h3>
-          <p>つらい場所だけでなく、普段の姿勢や仕事中の過ごし方、睡眠環境まで一緒に確認します。周囲を気にせず過ごせる完全個室のため、小さな違和感もお気軽にご相談ください。</p>
-          <p>施術後には、ご自宅で1〜2分でできる簡単なセルフケアもお伝えします。</p>
-        </div>
-      </div>
-    </section>
+<section class="s price" id="price"><div class="wrap"><h2>料金</h2><p class="lead"><span class="nb">税込です。</span><span class="nb">この</span><span class="nb">ほかに</span><span class="nb">かかる</span><span class="nb">お金は</span><span class="nb">ありません。</span><span class="nb">回数券も、</span><span class="nb">会員の</span><span class="nb">契約も</span><span class="nb">ありません。</span></p><div class="plans"><div class="plan"><div><h3>初めての60分</h3><p><span class="nb">迷ったら</span><span class="nb">こちらを。</span><span class="nb">一か</span><span class="nb">所か</span><span class="nb">二か所を</span><span class="nb">見ます。</span></p></div><p class="p">4,980<small>円</small></p><a class="btn" href="#book" data-c="0">60分で予約する</a></div><div class="plan"><div><h3>初めての90分</h3><p><span class="nb">つらい</span><span class="nb">所が</span><span class="nb">三つ以上</span><span class="nb">ある方に。</span></p></div><p class="p">6,980<small>円</small></p><a class="btn" href="#book" data-c="1">90分で予約する</a></div><div class="plan"><div><h3>2回目からの60分</h3><p><span class="nb">来るのは、</span><span class="nb">つらくなった</span><span class="nb">時だけでかまいません。</span></p></div><p class="p">7,700<small>円</small></p></div></div></div></section>
 
-    <section class="flow" id="flow">
-      <div class="wrap">
-        <div class="flow-top"><h2><span class="nb">ご来店から</span><span class="nb">施術までの流れ</span></h2></div>
-        <ol class="mats">
-          <li class="mat mat-h"><span class="n">一</span><h3>ヒアリング・確認</h3><p>現在気になる不調や生活習慣をお伺いし、立ち姿勢や関節の動きやすさを一緒に確認します。</p></li>
-          <li class="mat mat-v"><span class="n">二</span><h3>オーダーメイド施術</h3><p>その日の体調に合わせて力加減を細かく調整しながら、全身の緊張を穏やかにゆるめます。</p></li>
-          <li class="mat mat-h"><span class="n">三</span><h3>変化の確認・ケア提案</h3><p>動きやすさや呼吸の深さを確認し、日常で無理なく続けられるストレッチや座り方をご案内します。</p></li>
-          <li class="mat mat-v"><span class="n">四</span><h3>お会計・ご案内</h3><p>次回のおすすめ目安はお伝えしますが、無理な回数券の勧誘や押し売りは一切いたしません。</p></li>
-          <li class="half"><span>初回お試し</span><b>60分</b></li>
-        </ol>
-      </div>
-    </section>
+<section class="s ask" id="ask"><div class="wrap"><div><h2>よくある質問</h2><div class="faq"><details><summary><span><span class="nb">何を</span><span class="nb">着て</span><span class="nb">行けばいいですか？</span></span></summary><p><span class="nb">仕事帰りの</span><span class="nb">服のままで</span><span class="nb">どうぞ。</span><span class="nb">上下の</span><span class="nb">着替えを</span><span class="nb">無料で</span><span class="nb">貸します。</span></p></details><details><summary><span><span class="nb">次の</span><span class="nb">日に</span><span class="nb">痛くなりませんか？</span></span></summary><p><span class="nb">体が</span><span class="nb">だるくなる方は</span><span class="nb">います。</span><span class="nb">強さを</span><span class="nb">上げすぎない</span><span class="nb">ことで、</span><span class="nb">減らすように</span><span class="nb">しています。</span><span class="nb">気に</span><span class="nb">なる</span><span class="nb">時は、</span><span class="nb">電話で</span><span class="nb">ご相談ください。</span></p></details><details><summary><span><span class="nb">どの</span><span class="nb">くらい</span><span class="nb">通えば</span><span class="nb">いいですか？</span></span></summary><p><span class="nb">こちらから</span><span class="nb">回数は</span><span class="nb">決めません。</span><span class="nb">1回受けてみて、</span><span class="nb">楽に</span><span class="nb">過ごせた</span><span class="nb">日数を</span><span class="nb">次の</span><span class="nb">目安に</span><span class="nb">してください。</span></p></details><details><summary><span><span class="nb">予約の</span><span class="nb">変更は</span><span class="nb">できますか？</span></span></summary><p><span class="nb">前の</span><span class="nb">日の</span><span class="nb">18時まで、</span><span class="nb">無料で</span><span class="nb">変えられます。</span><span class="nb">当日の</span><span class="nb">急な</span><span class="nb">体調不良も、</span><span class="nb">無料です。</span></p></details><details><summary><span><span class="nb">支払いは</span><span class="nb">何が</span><span class="nb">使えますか？</span></span></summary><p><span class="nb">現金、</span><span class="nb">カード、</span><span class="nb">スマホ決済が</span><span class="nb">使えます。</span></p></details></div></div>
+  <div class="stop"><h2><span class="nb">先に、病院へ</span><span class="nb">行ってほしい時</span></h2><ul><li><span class="nb">手や</span><span class="nb">足が</span><span class="nb">しびれる、</span><span class="nb">力が</span><span class="nb">入らない</span></li><li><span class="nb">熱が</span><span class="nb">ある</span></li><li><span class="nb">急に</span><span class="nb">強く</span><span class="nb">痛みだした</span></li><li><span class="nb">事故やけがの</span><span class="nb">すぐ</span><span class="nb">後</span></li></ul><p><span class="nb">整体は、</span><span class="nb">病気やけがを</span><span class="nb">治すものでは</span><span class="nb">ありません。</span><span class="nb">当てはまる</span><span class="nb">時は、</span><span class="nb">先に</span><span class="nb">医師に</span><span class="nb">みて</span><span class="nb">もらってください。</span></p></div></div></section>
 
-    <section class="price" id="pricing">
-      <div class="wrap">
-        <div class="price-head">
-          <h2>料金プラン<span class="nb">（税込・サンプル）</span></h2>
-          <div class="tabs" role="tablist" aria-label="料金の種類">
-            <button type="button" role="tab" id="tabFirst" aria-controls="plansFirst" aria-selected="true">初回の方</button>
-            <button type="button" role="tab" id="tabRegular" aria-controls="plansRegular" aria-selected="false" tabindex="-1">2回目以降・回数券</button>
-          </div>
-        </div>
-        <div class="plans" id="plansFirst" role="tabpanel" aria-labelledby="tabFirst">
-          <div class="plan">
-            <p class="meta">基本のコース　約60分</p>
-            <h3><span class="nb">初回お試し整体</span><span class="nb">（60分）</span></h3>
-            <p>丁寧なヒアリングと全身の調整で、初めての方におすすめの基本コースです。</p>
-            <p class="yen">¥4,980<small>通常 <s>¥7,700</s></small></p>
-            <button type="button" class="btn" data-book="初回お試し整体（60分）">このコースを予約する</button>
-          </div>
-          <div class="plan">
-            <p class="meta">じっくり整える　約90分</p>
-            <h3><span class="nb">初回じっくり整体</span><span class="nb">（90分）</span></h3>
-            <p>慢性的な不調が複数ある方向け。全身調整に加え、頭・首まわりのケアも含みます。</p>
-            <p class="yen">¥6,980<small>通常 <s>¥11,000</s></small></p>
-            <button type="button" class="btn btn-line" data-book="初回じっくり整体（90分）">このコースを予約する</button>
-          </div>
-        </div>
-        <div class="plans" id="plansRegular" role="tabpanel" aria-labelledby="tabRegular" hidden>
-          <div class="plan">
-            <p class="meta">都度払い　約50分</p>
-            <h3>通常メンテナンス整体</h3>
-            <p>定期的なお体のケアや、疲れがたまったときの単発利用に。</p>
-            <p class="yen">¥7,700<small>1回あたり</small></p>
-            <button type="button" class="btn btn-line" data-book="通常メンテナンス整体（50分）">このコースを予約する</button>
-          </div>
-          <div class="plan">
-            <p class="meta">継続ケア向け　有効期限6ヶ月</p>
-            <h3>5回メンテナンス券</h3>
-            <p>月1〜2回のペースでじっくりコンディションを整えたい方向けの回数券です。</p>
-            <p class="yen">¥35,000<small>1回あたり ¥7,000</small></p>
-            <button type="button" class="btn" data-book="5回メンテナンス券のご相談">相談・予約する</button>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="s book dark" id="book"><div class="wrap"><h2><span class="nb">空いている時間を</span><span class="nb">選ぶ</span></h2><p class="lead"><span class="nb">日と</span><span class="nb">時間を</span><span class="nb">押して、</span><span class="nb">お名前と</span><span class="nb">連絡先を</span><span class="nb">入れると</span><span class="nb">終わりです。</span></p>
+  <noscript><style>.bk { display: none !important; }</style><p class="lead">予約の見本は、JavaScriptを使える状態で動きます。</p></noscript>
+  <div class="bk"><div class="pick"><fieldset><legend>コース</legend><div class="two" id="cs"><button type="button" class="opt" aria-pressed="true">60分<small>4,980円</small></button><button type="button" class="opt" aria-pressed="false">90分<small>6,980円</small></button></div></fieldset><fieldset><legend>日にち</legend><div class="days" id="days"></div></fieldset><fieldset><legend id="tl">始まる時間</legend><div class="times" id="times"></div></fieldset></div>
+  <div class="sum"><form id="form" novalidate><h3>予約の内容</h3><dl class="facts"><div><dt>日時</dt><dd id="sD">日と時間を選んでください</dd></div><div><dt>コース</dt><dd id="sC">60分　4,980円</dd></div><div><dt>つらい所</dt><dd id="sW">当日お聞きします</dd></div><div><dt>強さ</dt><dd id="sP">触れるくらい</dd></div></dl><label for="fN">お名前</label><input type="text" id="fN" maxlength="40" autocomplete="off" aria-describedby="eN"><p class="err" id="eN" hidden>お名前を入力してください。</p><label for="fT">電話番号</label><input type="tel" id="fT" maxlength="20" autocomplete="off" inputmode="tel" aria-describedby="eT"><p class="err" id="eT" hidden>数字で10桁か11桁を入力してください。</p><p class="err" id="eD" hidden>日と時間を選んでください。</p><button class="btn" id="go">この内容で予約する</button><p class="fine"><span class="nb">見本の</span><span class="nb">ため、</span><span class="nb">送信も</span><span class="nb">予約も</span><span class="nb">されません。</span></p></form>
+  <div class="done" id="done" tabindex="-1" hidden><h3><span class="nb">お待ちして</span><span class="nb">います。</span></h3><p><span class="nb">本物の</span><span class="nb">サイトでは、</span><span class="nb">ここで</span><span class="nb">確認の</span><span class="nb">メッセージが</span><span class="nb">届きます。</span><span class="nb">これは</span><span class="nb">見本の</span><span class="nb">ため、</span><span class="nb">送信も</span><span class="nb">予約も</span><span class="nb">されていません。</span></p><dl class="facts" id="dL" style="margin-top:18px"></dl><button type="button" class="btn" id="again">選び直す</button></div></div></div></div></section>
 
-    <section class="faq" id="faq">
-      <div class="wrap">
-        <h2>よくあるご質問</h2>
-        <div>
-          <details><summary><span><span class="nb">どのような服装で</span><span class="nb">行けばよいですか？</span></span></summary><p>動きやすい服装でお越しください。お仕事帰りなどでスーツやスカートのままご来店される場合は、無料のお着替えをご用意していますのでお気軽にお申し付けください。</p></details>
-          <details><summary>施術は痛くないですか？</summary><p>関節を強く鳴らしたり、我慢が必要なほど押したりすることはありません。その都度お伺いしながら心地よい強さで調整します。</p></details>
-          <details><summary>支払い方法は何が使えますか？</summary><p>現金のほか、各種クレジットカード・電子マネー・QRコード決済に対応しております。</p></details>
-          <details><summary><span><span class="nb">予約の変更やキャンセルは</span><span class="nb">いつまで可能ですか？</span></span></summary><p>ご予約日の前日18時までにご連絡いただければ無料で変更・キャンセルを承っております。体調不良などやむを得ない場合もお早めにご相談ください。</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="access dark" id="access">
-      <div class="wrap">
-        <div>
-          <h2>まずはお気軽に<span class="nb">ご相談ください</span></h2>
-          <p>「自分の状態に合うかわからない」という段階でも、予約フォームからメッセージいただけます。</p>
-          <button type="button" class="btn btn-lamp" data-book="初回お試し整体（60分）">Web予約フォームを開く</button>
-        </div>
-        <dl>
-          <div><dt>住所</dt><dd>〒000-0000 ○○県○○市緑が丘1-2-3 <span class="nb">木漏れ日ビル 2F</span><span class="nb">（架空の住所です）</span></dd></div>
-          <div><dt>営業時間</dt><dd>10:00〜20:00（最終受付 19:00）</dd></div>
-          <div><dt>定休日</dt><dd>水曜日・第3日曜日</dd></div>
-          <div><dt>駐車場</dt><dd>店舗裏に専用駐車場 2台分あり</dd></div>
-        </dl>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot"><span class="nb">こもれび整体院｜</span><span class="nb">ポートフォリオ用架空サンプルサイト</span><br /><span class="nb">施術の写真はイメージです</span><span class="nb">（撮影：<a href="https://www.pexels.com/photo/5793694/" target="_blank" rel="noopener noreferrer">Yan Krukau / Pexels</a>）</span></footer>
-
-  <dialog id="bookingModal" aria-labelledby="bookTitle">
-    <form class="dlg" id="bookingForm" novalidate>
-      <h2 id="bookTitle"><span class="nb">ご予約・</span><span class="nb">無料相談フォーム</span></h2>
-      <p class="sub">※ サンプルページのため、入力内容はどこにも送信されません。</p>
-      <div class="field">
-        <label for="courseSelect">ご希望のコース</label>
-        <select class="control" id="courseSelect" name="course">
-          <option>初回お試し整体（60分）</option>
-          <option>初回じっくり整体（90分）</option>
-          <option>通常メンテナンス整体（50分）</option>
-          <option>5回メンテナンス券のご相談</option>
-        </select>
-      </div>
-      <div class="two">
-        <div class="field">
-          <label for="visitorName">お名前<span class="req">必須</span></label>
-          <input class="control" type="text" id="visitorName" name="name" maxlength="40" placeholder="山田 花子" autocomplete="off" required aria-describedby="err-name" />
-          <p class="error" id="err-name" hidden></p>
-        </div>
-        <div class="field">
-          <label for="visitorEmail">メールアドレス<span class="req">必須</span></label>
-          <input class="control" type="email" id="visitorEmail" name="email" maxlength="100" placeholder="example@mail.com" autocomplete="off" required aria-describedby="err-email" />
-          <p class="error" id="err-email" hidden></p>
-        </div>
-        <div class="field">
-          <label for="visitDate">ご希望日<span class="req">必須</span></label>
-          <input class="control" type="date" id="visitDate" name="date" required aria-describedby="err-date" />
-          <p class="error" id="err-date" hidden></p>
-        </div>
-        <div class="field">
-          <label for="visitTime">ご希望時間帯</label>
-          <select class="control" id="visitTime" name="time">
-            <option>10:00〜12:00</option>
-            <option>13:00〜16:00</option>
-            <option>16:00〜19:00</option>
-          </select>
-        </div>
-      </div>
-      <div class="field">
-        <label for="visitorMemo">気になるお悩み・ご要望（任意）</label>
-        <textarea class="control" id="visitorMemo" name="memo" rows="3" maxlength="400" placeholder="例：デスクワークによる肩こりが気になっています。"></textarea>
-      </div>
-      <div class="dlg-act">
-        <button type="submit" class="btn"><span>予約リクエストを<span class="nb">送信する（デモ）</span></span></button>
-        <button type="button" class="btn btn-line" data-close>閉じる</button>
-      </div>
-    </form>
-    <div class="dlg done" id="bookingDone" hidden>
-      <h2 id="doneTitle" tabindex="-1"></h2>
-      <p class="sub">これはデモ画面です。実際には送信も予約もされていません。</p>
-      <dl id="doneList"></dl>
-      <div class="dlg-act"><button type="button" class="btn" data-close>閉じる</button></div>
-    </div>
-  </dialog>
-
-  <script>
-    const $ = (id) => document.getElementById(id);
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* ---------- 葉の影（枝と葉を計算で描く） ---------- */
-    (() => {
-      let seed = 7;
-      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      const NS = 'http://www.w3.org/2000/svg';
-      const make = (tag, attrs, parent) => {
-        const node = document.createElementNS(NS, tag);
-        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-        parent.append(node);
-        return node;
-      };
-      for (let layer = 0; layer < 3; layer++) {
-        const svg = make('svg', { viewBox: '0 0 760 560' }, $('shade'));
-        for (let b = 0; b < 5; b++) {
-          let x = 760, y = b * 34, angle = 158 + b * 13 + rnd() * 10;
-          let line = `M${x} ${y}`;
-          for (let i = 0; i < 13; i++) {
-            const rad = angle * Math.PI / 180;
-            x += Math.cos(rad) * 46;
-            y += Math.sin(rad) * -46 + 30;
-            angle += rnd() * 18 - 8;
-            line += ` L${x.toFixed(0)} ${y.toFixed(0)}`;
-            for (let n = 0; n < 4; n++) {
-              const size = 0.8 + rnd() * 1.1;
-              make('path', {
-                d: 'M0 0Q16 -13 42 0Q16 13 0 0', 'stroke-width': 0,
-                transform: `translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(rnd() * 360).toFixed(0)}) scale(${size.toFixed(2)})`
-              }, svg);
-            }
-          }
-          make('path', { d: line, fill: 'none', 'stroke-width': 4 }, svg);
-        }
-      }
-    })();
-
-    /* ---------- 障子の開け閉め ---------- */
-    function setDoor(closed) {
-      $('hero').classList.toggle('is-closed', closed);
-      $('doorBtn').textContent = closed ? '障子を開ける' : '障子を閉める';
-    }
-    setTimeout(() => { setDoor(false); $('doorBtn').hidden = false; }, calm ? 0 : 1100);
-    $('doorBtn').addEventListener('click', () => setDoor(!$('hero').classList.contains('is-closed')));
-
-    /* ---------- メニュー ---------- */
-    function setMenu(open) {
-      $('nav').classList.toggle('is-open', open);
-      $('menuBtn').setAttribute('aria-expanded', String(open));
-      $('menuBtn').textContent = open ? '閉じる' : 'メニュー';
-    }
-    $('menuBtn').addEventListener('click', () => setMenu(!$('nav').classList.contains('is-open')));
-    $('nav').addEventListener('click', (e) => { if (e.target.closest('a, button')) setMenu(false); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && $('nav').classList.contains('is-open')) { setMenu(false); $('menuBtn').focus(); }
-    });
-
-    /* ---------- ひと呼吸（吸う4秒・吐く6秒を3回） ---------- */
-    let breathTimer = null;
-    function breathe(text, scale, seconds) {
-      $('breathText').textContent = text;
-      $('sun').style.setProperty('--t', `${seconds}s`);
-      $('sun').style.setProperty('--s', scale);
-    }
-    function stopBreath(text) {
-      clearTimeout(breathTimer);
-      breathTimer = null;
-      breathe(text, 0.62, 1.5);
-      $('breathBtn').textContent = 'もう一度';
-    }
-    function runBreath(step) {
-      if (step === 6) return stopBreath('おつかれさまでした。');
-      const inhale = step % 2 === 0;
-      breathe(inhale ? '吸って' : 'ゆっくり吐いて', inhale ? 1 : 0.62, inhale ? 4 : 6);
-      breathTimer = setTimeout(() => runBreath(step + 1), inhale ? 4000 : 6000);
-    }
-    $('breathBtn').addEventListener('click', () => {
-      if (breathTimer) return stopBreath('まずは、ひと呼吸。');
-      $('breathBtn').textContent = 'やめる';
-      runBreath(0);
-    });
-
-    /* ---------- お悩みチェック ---------- */
-    const panes = [...document.querySelectorAll('.pane')];
-    const chosen = () => panes.filter((p) => p.getAttribute('aria-pressed') === 'true').map((p) => p.textContent.trim());
-    $('shoji').addEventListener('click', (e) => {
-      const pane = e.target.closest('.pane');
-      if (!pane) return;
-      pane.setAttribute('aria-pressed', String(pane.getAttribute('aria-pressed') !== 'true'));
-      const count = chosen().length;
-      $('shoji').style.setProperty('--lit', count);
-      $('worryCount').textContent = `選択中：${count}件`;
-      $('worryCta').dataset.book = count > 2 ? '初回じっくり整体（90分）' : '初回お試し整体（60分）';
-      // コース名の途中で改行されないよう、名前だけをひとまとまりにする
-      const course = document.createElement('span');
-      course.className = 'nb';
-      course.textContent = `「${$('worryCta').dataset.book}」`;
-      $('worryAdvice').replaceChildren(...(count === 0
-        ? ['気になる項目を1つ以上選ぶと、コースの目安をご提案します。']
-        : count <= 2
-          ? ['まずは', course, 'でお体全体のバランス確認から始めるのがおすすめです。']
-          : ['気になる箇所が複数あるため、頭・首まわりまでケアできる', course, 'がおすすめです。']));
-    });
-
-    /* ---------- 料金の切り替え ---------- */
-    const tabs = [$('tabFirst'), $('tabRegular')];
-    function selectTab(tab) {
-      tabs.forEach((t) => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        $(t.getAttribute('aria-controls')).hidden = !on;
-      });
-    }
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => selectTab(tab));
-      tab.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        selectTab(tabs[1 - i]);
-        tabs[1 - i].focus();
-      });
-    });
-
-    /* ---------- 予約フォーム ---------- */
-    // 日付は端末の年月日から組み立てる（世界標準時にすると日本の朝に1日ずれるため）
-    const toYmd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    function dayFromToday(n) {
-      const d = new Date();
-      return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-    }
-    // 定休日：水曜日と第3日曜日
-    const isClosedDay = (d) => d.getDay() === 3 || (d.getDay() === 0 && Math.ceil(d.getDate() / 7) === 3);
-    function firstOpenDay() {
-      let n = 1;
-      while (isClosedDay(dayFromToday(n))) n += 1;
-      return toYmd(dayFromToday(n));
-    }
-    const modal = $('bookingModal');
-    const form = $('bookingForm');
-    let autoMemo = '';
-
-    function showError(name, message) {
-      const p = $(`err-${name}`);
-      p.textContent = message;
-      p.hidden = !message;
-      if (message) form.elements[name].setAttribute('aria-invalid', 'true');
-      else form.elements[name].removeAttribute('aria-invalid');
-    }
-    function openBooking(course, withWorries) {
-      form.hidden = false;
-      $('bookingDone').hidden = true;
-      modal.setAttribute('aria-labelledby', 'bookTitle');
-      ['name', 'email', 'date'].forEach((n) => showError(n, ''));
-      form.elements.course.value = course;
-      form.elements.date.min = toYmd(dayFromToday(1));
-      if (!form.elements.date.value) form.elements.date.value = firstOpenDay();
-      // 自分で書いた内容は消さず、選んだお悩みだけを自動で入れ替える
-      if (withWorries && (form.elements.memo.value === '' || form.elements.memo.value === autoMemo)) {
-        autoMemo = chosen().map((t) => `・${t}`).join('\n');
-        form.elements.memo.value = autoMemo;
-      }
-      modal.showModal();
-      modal.scrollTop = 0;
-    }
-    document.querySelectorAll('[data-book]').forEach((btn) => {
-      btn.addEventListener('click', () => openBooking(btn.dataset.book, btn.id === 'worryCta'));
-    });
-    document.querySelectorAll('[data-close]').forEach((btn) => btn.addEventListener('click', () => modal.close()));
-    modal.addEventListener('click', (e) => { if (e.target === modal && form.hidden) modal.close(); });
-    form.addEventListener('input', (e) => { if ($(`err-${e.target.name}`)) showError(e.target.name, ''); });
-
-    function checkDate(value) {
-      if (!value) return 'ご希望日を、年・月・日まですべて入力してください。';
-      if (value < toYmd(dayFromToday(1))) return '明日以降の日付を選んでください。';
-      const [y, m, d] = value.split('-').map(Number);
-      return isClosedDay(new Date(y, m - 1, d)) ? 'この日は定休日（水曜日・第3日曜日）です。別の日を選んでください。' : '';
-    }
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const f = form.elements;
-      const name = f.name.value.trim();
-      const email = f.email.value.trim();
-      const errors = {
-        name: name ? '' : 'お名前を入力してください。',
-        email: !email ? 'メールアドレスを入力してください。'
-          : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'メールアドレスの形を確認してください。例：example@mail.com',
-        date: checkDate(f.date.value)
-      };
-      Object.entries(errors).forEach(([key, message]) => showError(key, message));
-      const first = Object.keys(errors).find((key) => errors[key]);
-      if (first) return f[first].focus();
-
-      // 入力された文字は textContent で入れ、HTMLとしては扱わない
-      $('doneTitle').textContent = `${name} 様、入力ありがとうございました`;
-      $('doneList').replaceChildren(...[
-        ['コース', f.course.value], ['ご希望日', f.date.value.replace(/-/g, '/')], ['時間帯', f.time.value], ['ご要望', f.memo.value.trim() || 'なし']
-      ].map(([label, value]) => {
-        const row = document.createElement('div');
-        const dt = document.createElement('dt');
-        const dd = document.createElement('dd');
-        dt.textContent = label;
-        dd.textContent = value;
-        dd.style.whiteSpace = 'pre-line';
-        row.append(dt, dd);
-        return row;
-      }));
-      form.reset();
-      autoMemo = '';
-      form.hidden = true;
-      $('bookingDone').hidden = false;
-      modal.setAttribute('aria-labelledby', 'doneTitle');
-      modal.scrollTop = 0;
-      $('doneTitle').focus();
-    });
-  </script>
+<section class="s acc"><div class="wrap"><figure><img src="./images/komorebi/door.webp" width="1200" height="800" alt="夕暮れに灯りがもれる、格子戸の玄関" loading="lazy"></figure><div><h2><span class="nb">藍色ののれんが、</span><span class="nb">目印です。</span></h2><dl class="facts"><div><dt>場所</dt><dd><span class="nb">○○県○○市木もれ</span><span class="nb">1-</span><span class="nb">2-</span><span class="nb">3</span><span class="nb">（架</span><span class="nb">空）</span></dd></div><div><dt>行き方</dt><dd><span class="nb">○○駅の</span><span class="nb">東口から</span><span class="nb">歩いて</span><span class="nb">4分。</span><span class="nb">駐車場は</span><span class="nb">2台分</span></dd></div><div><dt>時間</dt><dd><span class="nb">10時から</span><span class="nb">20時まで。</span><span class="nb">最後の</span><span class="nb">受付は</span><span class="nb">18時</span></dd></div><div><dt>休み</dt><dd><span class="nb">水曜、</span><span class="nb">第</span><span class="nb">3日曜、</span><span class="nb">年末年始</span></dd></div></dl></div></div></section>
+</main>
+<footer class="dark"><div class="wrap"><p><span class="nb">こもれび整体院</span><span class="nb">｜</span><span class="nb">ポートフォリオ用の</span><span class="nb">架空の</span><span class="nb">LP</span></p><p><span class="nb">店の</span><span class="nb">名前、</span><span class="nb">場所、</span><span class="nb">料金、</span><span class="nb">人の</span><span class="nb">話は、</span><span class="nb">すべて</span><span class="nb">架空です。</span></p><p><span class="nb">写真は、</span><span class="nb">画像生成</span><span class="nb">AIで</span><span class="nb">作りました。</span><span class="nb">写っている</span><span class="nb">人は</span><span class="nb">実在しません。</span></p></div></footer>
+<div class="bar" id="bar"><p>初めての60分<b>4,980円</b></p><a class="btn" href="#book">空いている時間を見る</a></div>
+<script>
+const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const press = (list, k) => list.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+{ // 葉の影：枝と葉を計算で描く
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; let h = '';
+  for (let v = 0; v < 2; v++) { let g = ''; for (let b = 0; b < 5; b++) { let x = 760, y = b * 34, a = 158 + b * 13 + rnd() * 10, l = `M${x} ${y}`; for (let i = 0; i < 13; i++) { const r = a * Math.PI / 180; x += Math.cos(r) * 46; y += Math.sin(r) * -46 + 30; a += rnd() * 18 - 8; l += `L${x | 0} ${y | 0}`; for (let n = 0; n < 4; n++) g += `<path stroke-width="0" d="M0 0Q16-13 42 0Q16 13 0 0" transform="translate(${x | 0} ${y | 0}) rotate(${rnd() * 360 | 0}) scale(${(.8 + rnd() * 1.1).toFixed(2)})"/>`; } g += `<path d="${l}" fill="none" stroke-width="4"/>`; } h += `<svg viewBox="0 0 760 560">${g}</svg>`; }
+  $('shade').innerHTML = h;
+}
+// つらい所
+const W = [['首と肩が|重い', ['首', '肩', '腕の上がり方']], ['腰が|つらい', ['腰', '股関節', '座り方']], ['寝ても|疲れが残る', ['背中', '息をした時の胸の動き']], ['目の奥が|疲れる', ['首の後ろ', '頭のまわり']], ['背中が|丸くなる', ['胸の前', '肩甲骨', '座り方']], ['足が|だるい', ['ふくらはぎ', '足首', '股関節']]];
+$('shoji').innerHTML = W.map(([t]) => `<button type="button" class="pane" aria-pressed="false"><span>${t.split('|').map((x) => `<span class="nb">${x}</span>`).join('')}</span></button>`).join('');
+const panes = [...document.querySelectorAll('.pane')], S = { c: 0, d: -1, t: '', p: 0 };
+const picked = () => W.filter((_, i) => panes[i].getAttribute('aria-pressed') === 'true'), plain = (w) => w[0].replace('|', '');
+const COURSE = ['60分　4,980円', '90分　6,980円'], POWER = ['触れるくらい', '軽く押す', '少ししっかり'];
+const parts = (el, list, sep) => el.replaceChildren(...list.map((x, i) => { const s = document.createElement('span'); s.className = 'nb'; s.textContent = x + (i < list.length - 1 ? sep : ''); return s; }));
+$('shoji').addEventListener('click', (e) => {
+  const b = e.target.closest('.pane'); if (!b) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  const w = picked(), all = [...new Set(w.flatMap((x) => x[1]))]; $('shoji').style.setProperty('--lit', w.length);
+  if (w.length) parts($('lk'), all.slice(0, 5), '、'); else parts($('lk'), ['つらい所を選ぶと、', 'ここに出ます。'], '');
+  parts($('lp'), !w.length ? ['首と肩だけ、のように', '一か所でもかまいません。'] : w.length > 2 ? ['三つ以上あるので、', '90分のコースが合います。'] : ['60分のコースで見られます。'], ''); setCourse(w.length > 2 ? 1 : 0);
+});
+// 押す強さ
+const PT = [['手のひらを置いて、', 'そのまま待ちます。', '人に触られるのが久しぶりの方は、', 'ここから始めてください。'], ['食パンが少しへこむくらい。', '服の上から、', 'ゆっくり押して、ゆっくり離します。'], ['手のひらに少し体重をのせます。', '「気持ちいい」を通りこす前に', '止めます。']];
+const ch = [...document.querySelectorAll('#choose button')];
+ch.forEach((b, i) => b.addEventListener('click', () => { S.p = i; press(ch, i); parts($('pt'), PT[i], ''); document.querySelectorAll('#ph img').forEach((x, k) => x.classList.toggle('on', k === i)); $('gauge').style.setProperty('--p', [.15, .32, .49][i]); sum(); }));
+// 60分
+{ const li = [...document.querySelectorAll('#steps li')], im = [...document.querySelectorAll('#stage img')]; let k = 0, shown = 0, tm = 0;
+  const go = (n) => { if (n === k) return; k = n; $('hour').dataset.k = n; im.forEach((x, i) => x.classList.toggle('on', i === n)); const to = +li[n].dataset.m; clearInterval(tm); if (calm) { shown = to; $('mn').textContent = to; return; } tm = setInterval(() => { shown += Math.sign(to - shown); $('mn').textContent = shown; if (shown === to) clearInterval(tm); }, 26); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) go(li.indexOf(e.target)); }), { rootMargin: innerWidth < 900 ? '-72% 0px -27% 0px' : '-50% 0px -49% 0px' }); li.forEach((x) => io.observe(x)); }
+// 予約：日本の日付で、明日から営業日を並べる
+const J = '日月火水木金土', HOURS = ['10:00', '12:00', '14:00', '16:00', '18:00'];
+const rest = (d) => { const m = d.getMonth() + 1, n = d.getDate(); return d.getDay() === 3 || (d.getDay() === 0 && Math.ceil(n / 7) === 3) || (m === 12 && n >= 30) || (m === 1 && n <= 3); };
+const now = new Date(Date.now() + (540 + new Date().getTimezoneOffset()) * 6e4), D = Array.from({ length: 8 }, (_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1 + i));
+const free = (d) => { const s = d.getDate() * 7 + d.getMonth() * 3; return rest(d) ? [] : HOURS.filter((_, i) => (s + i * i * 3 + i) % 5 < 2 || i === s % 5); }; // 見本用の空き
+const label = (d) => `${d.getMonth() + 1}月${d.getDate()}日（${J[d.getDay()]}）`;
+$('days').innerHTML = D.map((d, i) => { const n = free(d).length; return `<button type="button" class="opt" data-i="${i}" aria-pressed="false" ${n ? '' : 'disabled'}>${d.getMonth() + 1}/${d.getDate()}（${J[d.getDay()]}）<small>${n ? `空き${n}` : '休み'}</small></button>`; }).join('');
+function times() { const f = S.d < 0 ? [] : free(D[S.d]); $('times').innerHTML = HOURS.map((h) => `<button type="button" class="opt" data-h="${h}" aria-pressed="${h === S.t}" ${f.includes(h) ? '' : 'disabled'}>${h}<small>${f.includes(h) ? '空き' : '満席'}</small></button>`).join(''); }
+function sum() { const w = picked().map(plain); $('sD').textContent = S.t ? `${label(D[S.d])} ${S.t}から` : S.d < 0 ? '日と時間を選んでください' : `${label(D[S.d])} 時間を選んでください`; $('sC').textContent = COURSE[S.c]; $('sW').textContent = w.join('、') || '当日お聞きします'; $('sP').textContent = POWER[S.p]; if (S.t) $('eD').hidden = true; }
+const cs = [...document.querySelectorAll('#cs button')]; function setCourse(k) { S.c = k; press(cs, k); sum(); }
+cs.forEach((b, i) => b.addEventListener('click', () => setCourse(i))); document.querySelectorAll('[data-c]').forEach((a) => a.addEventListener('click', () => setCourse(+a.dataset.c)));
+$('days').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.d = +b.dataset.i; if (!free(D[S.d]).includes(S.t)) S.t = ''; document.querySelectorAll('#days button').forEach((x, i) => x.setAttribute('aria-pressed', i === S.d)); times(); sum(); });
+$('times').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.t = b.dataset.h; document.querySelectorAll('#times button').forEach((x) => x.setAttribute('aria-pressed', x === b)); sum(); });
+S.d = D.findIndex((d) => free(d).length); document.querySelectorAll('#days button')[S.d].setAttribute('aria-pressed', 'true'); times(); sum();
+const digits = () => $('fT').value.normalize('NFKC').replace(/[-\s()ー−]/g, ''), bad = { N: () => !$('fN').value.trim(), T: () => !/^0\d{9,10}$/.test(digits()) }, mark = (k) => { const b = bad[k](); $('e' + k).hidden = !b; $('f' + k).setAttribute('aria-invalid', b); return b; };
+Object.keys(bad).forEach((k) => $('f' + k).addEventListener('input', () => { if (!$('e' + k).hidden) mark(k); }));
+$('form').addEventListener('submit', (e) => { e.preventDefault(); const ng = Object.keys(bad).filter(mark); $('eD').hidden = !!S.t; if (!S.t) { $('times').querySelector('button:not(:disabled)').focus(); return; } if (ng.length) { $('f' + ng[0]).focus(); return; }
+  $('dL').replaceChildren(...[['お名前', $('fN').value.trim() + ' 様'], ['日時', $('sD').textContent], ['コース', $('sC').textContent], ['つらい所', $('sW').textContent], ['強さ', $('sP').textContent]].map(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), x = document.createElement('dd'); t.textContent = a; x.textContent = b; d.append(t, x); return d; })); $('form').hidden = true; $('done').hidden = false; $('done').focus(); });
+$('again').addEventListener('click', () => { $('done').hidden = true; $('form').hidden = false; $('fN').focus(); });
+// スマホの下の予約ボタン：最初の画面と予約の所では隠す
+{ const seen = new Set(), io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); $('bar').classList.toggle('on', !seen.size); }); io.observe($('hero')); io.observe($('book')); }
+</script>
 </body>
 </html>
