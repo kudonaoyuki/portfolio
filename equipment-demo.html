@@ -202,7 +202,7 @@
     .field > label, .field > .label, .field > legend { display: block; margin-bottom: 5px; }
     fieldset { min-width: 0; border: 0; }
     legend { padding: 0; }
-    .req { margin-left: 6px; padding: 1px 6px; border-radius: 3px; background: var(--red-pale); color: var(--red); font-size: 11px; font-weight: 700; }
+    .req { margin-left: 6px; padding: 1px 6px; border-radius: 3px; background: var(--red-pale); color: var(--red); font-size: 12px; font-weight: 700; }
     .hint { margin-top: 6px; font-size: 13px; color: var(--soft); }
     .error { margin-top: 6px; color: var(--red); font-size: 13px; font-weight: 700; }
     .reason { margin-top: 8px; padding: 10px 14px; border-radius: 6px; background: var(--red-pale); color: #8F1020; font-size: 13px; }
@@ -228,6 +228,12 @@
       background: var(--ink); color: #FFFFFF; font-size: 14px; overflow-wrap: anywhere;
     }
     .toast:empty { display: none; }
+    .toast:has(button) { display: flex; align-items: center; gap: 8px 18px; padding: 6px 12px 6px 18px; }
+    .toast button { flex: none; min-height: 44px; padding: 4px 10px; border: 0; background: none; color: var(--tape); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .toast button:focus-visible { outline-color: var(--tape); }
+    .loan-who { display: flex; align-items: center; justify-content: space-between; gap: 0 12px; }
+    .loan-who .link-btn { flex: none; min-height: 40px; margin: -8px 0; padding: 0 4px; font-size: 13px; }
+    .history li .btn { margin-top: 10px; }
 
     /* 一覧（タブレット・スマホ：カード） */
     @media (max-width: 1119px) {
@@ -251,6 +257,8 @@
       .c-loan { grid-column: 1 / -1; grid-row: 4; }
       .c-loan:empty { display: none !important; }
       .c-act { grid-column: 1 / -1; grid-row: 5; align-self: end; margin-top: 8px; }
+      .loan-who { justify-content: flex-start; }
+      .loan-who .link-btn { min-height: 44px; }
       .actions .btn { flex: 1 1 auto; min-height: 44px; }
       .actions .btn-main { flex-grow: 3; }
     }
@@ -302,7 +310,7 @@
     <div class="tools" role="search">
       <div class="grow">
         <label for="searchInput">検索</label>
-        <input class="control" id="searchInput" type="search" placeholder="管理番号・備品名・借りた人" autocomplete="off" />
+        <input class="control" id="searchInput" type="search" placeholder="番号・備品名・人・保管場所" autocomplete="off" />
       </div>
       <div class="type">
         <label for="typeFilter">種類</label>
@@ -349,8 +357,9 @@
       </div>
       <div class="two">
         <div class="field">
-          <label for="itemType">種類</label>
-          <select class="control" id="itemType" name="type"></select>
+          <label for="itemType">種類<span class="req">必須</span></label>
+          <select class="control" id="itemType" name="type" required aria-describedby="err-type"></select>
+          <p class="error" id="err-type" hidden></p>
         </div>
         <div class="field">
           <label for="itemPlace">保管場所</label>
@@ -385,7 +394,7 @@
   <!-- 貸出 -->
   <dialog id="lendDialog" aria-labelledby="lendTitle">
     <form class="dlg" id="lendForm" novalidate>
-      <h2 id="lendTitle">備品を貸し出す</h2>
+      <h2 id="lendTitle"></h2>
       <p class="dlg-target" id="lendTarget"></p>
       <div class="field">
         <label for="lendBorrower">借りた人<span class="req">必須</span></label>
@@ -407,7 +416,7 @@
       <p class="reason" id="err-lendForm" role="alert" hidden></p>
       <div class="dlg-actions">
         <button type="button" class="btn" data-close>キャンセル</button>
-        <button type="submit" class="btn btn-main">貸し出す</button>
+        <button type="submit" class="btn btn-main" id="lendSubmit"></button>
       </div>
     </form>
   </dialog>
@@ -447,7 +456,7 @@
       <h2 id="confirmTitle"></h2>
       <p class="dlg-target" id="confirmText"></p>
       <div class="dlg-actions">
-        <button type="button" class="btn" data-close autofocus>やめる</button>
+        <button type="button" class="btn" data-close autofocus id="confirmCancel">やめる</button>
         <button type="button" class="btn btn-danger" id="confirmOk"></button>
       </div>
     </div>
@@ -498,6 +507,8 @@
     /* ---------- 備品の状態 ----------
        「貸出中」は未返却の記録があるかどうか、「期限切れ」は日付から毎回求める。 */
     const openLoan = (item) => item.loans.find((l) => l.returnedOn === null) || null;
+    const lastReturn = (item) => item.loans.reduce((last, l) =>
+      (l.returnedOn && (!last || l.returnedOn >= last.returnedOn) ? l : last), null);
     const statusOf = (item) => (openLoan(item) ? 'lent' : item.repair ? 'repair' : 'available');
     function overdueDays(item) {
       const loan = openLoan(item);
@@ -604,23 +615,41 @@
       return '';
     }
     /* それぞれ、問題がなければ null、あれば { 欄の名前: メッセージ } を返す */
-    function lend(no, input) {
+    /* editing：true なら、貸出中の記録の内容を直す */
+    function checkLoan(no, input, editing) {
       const item = findItem(no);
       if (!item) return { lendForm: GONE };
       const status = statusOf(item);
-      if (status !== 'available') return { lendForm: `この備品は「${STATUS_LABEL[status]}」のため貸し出せません。` };
+      if (editing && status !== 'lent') return { lendForm: 'この備品は、すでに返却されています。' };
+      if (!editing && status !== 'available') return { lendForm: `この備品は「${STATUS_LABEL[status]}」のため貸し出せません。` };
       const errors = {};
-      const borrower = input.borrower.trim();
-      if (!borrower) errors.borrower = '借りた人の名前を入力してください。';
+      if (!input.borrower.trim()) errors.borrower = '借りた人の名前を入力してください。';
+      const last = lastReturn(item);
       const lentError = checkDate(input.lentOn, '貸出日') ||
-        (input.lentOn > today() ? `貸出日は、今日（${fullDate(today())}）までの日付にしてください。` : '');
+        (input.lentOn > today() ? `貸出日は、今日（${fullDate(today())}）までの日付にしてください。` : '') ||
+        (last && input.lentOn < last.returnedOn ? `${fullDate(last.returnedOn)}まで ${last.borrower} さんが借りていました。貸出日は、その日以降にしてください。` : '');
       if (lentError) errors.lentOn = lentError;
       const dueError = checkDate(input.dueOn, '返却予定日') ||
         (!lentError && input.dueOn < input.lentOn ? `返却予定日は、貸出日（${fullDate(input.lentOn)}）以降の日付にしてください。` : '');
       if (dueError) errors.dueOn = dueError;
-      if (Object.keys(errors).length) return errors;
-      item.loans.push({ borrower, lentOn: input.lentOn, dueOn: input.dueOn, returnedOn: null });
+      return Object.keys(errors).length ? errors : null;
+    }
+    function saveLoan(no, input, editing) {
+      const errors = checkLoan(no, input, editing);
+      if (errors) return errors;
+      const item = findItem(no);
+      const values = { borrower: input.borrower.trim(), lentOn: input.lentOn, dueOn: input.dueOn };
+      if (editing) Object.assign(openLoan(item), values);
+      else item.loans.push({ ...values, returnedOn: null });
       return null;
+    }
+    /* いちばん新しい返却を取り消し、貸出中に戻す */
+    function undoReturn(no) {
+      const item = findItem(no);
+      const loan = item && lastReturn(item);
+      if (!loan || statusOf(item) !== 'available') return false;
+      loan.returnedOn = null;
+      return true;
     }
     function giveBack(no, returnedOn) {
       const item = findItem(no);
@@ -640,6 +669,7 @@
       if (no !== null && !item) return { status: GONE };
       const name = input.name.trim();
       if (!name) return { name: '備品名を入力してください。例：ノートPC 14インチ' };
+      if (!TYPES.includes(input.type)) return { type: '種類を選んでください。' };
       if (item && openLoan(item) && input.status === 'repair') {
         return { status: '貸出中のため「修理中」に変更できません。先に返却を記録してください。' };
       }
@@ -681,15 +711,20 @@
       if (filter === 'overdue') return overdueDays(item) > 0;
       return statusOf(item) === filter;
     }
+    /* 「EQ-3」「eq003」のように、0やハイフンを省いた管理番号でも探せるようにする */
+    function matchesNo(item, word) {
+      const m = /^eq[-‐‑–—−ー]?(\d+)$/.exec(word);
+      return !!m && Number(m[1]) === item.no;
+    }
     function visibleItems() {
       const words = normalize(view.text).split(/\s+/).filter(Boolean);
       return state.items.filter((item) => {
         if (!matchesFilter(item, view.filter)) return false;
         if (view.type && item.type !== view.type) return false;
         const loan = openLoan(item);
-        const target = normalize([formatNo(item.no), item.name, loan ? loan.borrower : ''].join('\n'));
-        return words.every((w) => target.includes(w));
-      });
+        const target = normalize([formatNo(item.no), item.name, item.place, item.memo, loan ? loan.borrower : ''].join('\n'));
+        return words.every((w) => target.includes(w) || matchesNo(item, w));
+      }).sort((a, b) => overdueDays(b) - overdueDays(a) || a.no - b.no);
     }
     function statusBadges(item) {
       const status = statusOf(item);
@@ -719,7 +754,9 @@
 
       const loanCell = cell('c-loan');
       if (loan) {
-        loanCell.append(el('div', { text: `${loan.borrower} さん` }), dueLine(loan));
+        loanCell.append(el('div', { class: 'loan-who' }, el('span', { text: `${loan.borrower} さん` }),
+          button('変更', 'loan', 'link-btn', () => openLend(item.no, true))), dueLine(loan));
+        loanCell.querySelector('button').setAttribute('aria-label', `貸し出しの内容を変更：${item.name}`);
       } else if (status === 'repair') {
         loanCell.append(el('div', { class: 'loan-due' }, keep('修理が終わるまで'), keep('貸し出せません')));
       }
@@ -755,7 +792,7 @@
       const filterName = FILTERS.find(([key]) => key === view.filter)[1];
       $('resultText').textContent = filtering
         ? `${view.filter === 'all' ? '' : `「${filterName}」で絞り込み中　`}${state.items.length}件中 ${items.length}件を表示`
-        : `全${state.items.length}件を表示`;
+        : `全${state.items.length}件を表示${items.some((it) => overdueDays(it) > 0) ? '（返却期限切れが先頭）' : ''}`;
       $('clearBtn').hidden = !filtering || items.length === 0;
       renderedOn = today();
     }
@@ -774,10 +811,13 @@
       render();
     }
     let toastTimer;
-    function toast(text) {
-      $('toast').textContent = text;
+    function toast(text, actionLabel, action) {
+      $('toast').textContent = '';
+      if (action) {
+        $('toast').append(el('span', { text }), el('button', { type: 'button', text: actionLabel, onclick: () => { $('toast').textContent = ''; action(); } }));
+      } else $('toast').textContent = text;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 5000);
+      toastTimer = setTimeout(() => { $('toast').textContent = ''; }, action ? 10000 : 5000);
     }
     /* 一覧を作り直した後も、キーボード操作の位置を元の備品に戻す */
     function focusRow(no, action = 'main') {
@@ -814,11 +854,22 @@
       const dialog = $(dialogId);
       dialog.showModal();
       dialog.scrollTop = 0;
+      const form = dialog.querySelector('form');
+      if (form) before = contents(form);
+    }
+    /* 開いたときから入力が変わっていたら、閉じる前に確かめる */
+    let before = '';
+    const contents = (form) => JSON.stringify([...form.elements].map((f) => (f.type === 'radio' ? f.checked : f.value)));
+    function closeDialog(dialog) {
+      const form = dialog.querySelector('form');
+      if (!form || contents(form) === before) return dialog.close();
+      confirmAction('保存せずに閉じますか？', '入力した内容は消えます。', '保存せず閉じる', () => dialog.close(), '入力に戻る');
     }
 
     function openItem(no) {
       const item = no === null ? null : findItem(no);
       const form = $('itemForm');
+      $('itemTypeEmpty').hidden = $('itemTypeEmpty').disabled = !!item;
       const status = item ? statusOf(item) : 'available';
       const lent = status === 'lent';
       current = no;
@@ -841,16 +892,25 @@
       $('deleteReason').hidden = !lent;
       open('itemDialog');
     }
-    function openLend(no) {
+    let editingLoan = false;
+    function openLend(no, editing = false) {
       const item = findItem(no);
+      const loan = openLoan(item);
+      const last = lastReturn(item);
       const form = $('lendForm');
       current = no;
+      editingLoan = editing;
       form.reset();
       clearErrors(form);
+      $('lendTitle').textContent = editing ? '貸し出しの内容を変更' : '備品を貸し出す';
+      $('lendSubmit').textContent = editing ? '保存する' : '貸し出す';
       targetLine($('lendTarget'), item);
-      form.elements.lentOn.value = today();
+      form.elements.borrower.value = editing ? loan.borrower : '';
+      form.elements.lentOn.value = editing ? loan.lentOn : today();
+      form.elements.lentOn.min = last ? last.returnedOn : '';
       form.elements.lentOn.max = today();
-      form.elements.dueOn.min = today();
+      form.elements.dueOn.value = editing ? loan.dueOn : '';
+      form.elements.dueOn.min = form.elements.lentOn.value;
       open('lendDialog');
     }
     function openReturn(no) {
@@ -874,6 +934,7 @@
       targetLine($('historyTarget'), item);
       const loans = [...item.loans].reverse().sort((a, b) => (a.lentOn < b.lentOn ? 1 : a.lentOn > b.lentOn ? -1 : 0));
       const pair = (label, value) => el('div', {}, el('dt', { text: label }), el('dd', { text: value }));
+      const undoable = statusOf(item) === 'available' ? lastReturn(item) : null;
       const row = (loan) => {
         const late = daysBetween(loan.dueOn, loan.returnedOn || today());
         const badge = !loan.returnedOn
@@ -882,22 +943,33 @@
         return el('li', {},
           el('div', { class: 'history-who' }, el('span', { text: `${loan.borrower} さん` }), badge),
           el('dl', {}, pair('貸出日', fullDate(loan.lentOn)), pair('返却予定日', fullDate(loan.dueOn)),
-            pair('返却日', loan.returnedOn ? fullDate(loan.returnedOn) : '未返却')));
+            pair('返却日', loan.returnedOn ? fullDate(loan.returnedOn) : '未返却')),
+          loan === undoable && el('button', { type: 'button', class: 'btn', text: 'この返却を取り消す', onclick: () => { $('historyDialog').close(); cancelReturn(no); } }));
       };
       $('historyBody').replaceChildren(loans.length
         ? el('ul', { class: 'history' }, ...loans.map(row))
         : el('p', { class: 'field', text: 'まだ貸し出しの記録はありません。' }));
       open('historyDialog');
     }
-    function finishRepair(no) {
-      const item = findItem(no);
-      item.repair = false;
+    function cancelReturn(no) {
+      const done = undoReturn(no);
       update();
-      toast(`「${item.name}」を在庫ありに戻しました`);
+      toast(done ? `「${findItem(no).name}」を貸出中に戻しました` : '別の操作がされたため、返却を取り消せませんでした');
       focusRow(no);
     }
+    function finishRepair(no) {
+      const item = findItem(no);
+      confirmAction('修理が終わりましたか？', `${formatNo(no)}「${item.name}」を在庫ありに戻し、貸し出せるようにします。`, '在庫ありに戻す', () => {
+        const target = findItem(no);
+        if (target) target.repair = false;
+        update();
+        toast(target ? `「${target.name}」を在庫ありに戻しました` : GONE);
+        focusRow(no);
+      });
+    }
     let onConfirm = null;
-    function confirmAction(title, text, okLabel, action) {
+    function confirmAction(title, text, okLabel, action, cancelLabel = 'やめる') {
+      $('confirmCancel').textContent = cancelLabel;
       $('confirmTitle').textContent = title;
       $('confirmText').textContent = text;
       $('confirmOk').textContent = okLabel;
@@ -946,31 +1018,58 @@
     });
     $('lendForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const f = e.target.elements;
-      const errors = lend(current, { borrower: f.borrower.value, lentOn: f.lentOn.value, dueOn: f.dueOn.value });
-      if (errors) return showErrors(e.target, errors);
-      $('lendDialog').close();
-      update();
-      const item = findItem(current);
-      toast(`「${item.name}」を ${openLoan(item).borrower} さんに貸し出しました`);
-      focusRow(current);
+      const form = e.target;
+      const f = form.elements;
+      const no = current;
+      const editing = editingLoan;
+      const input = { borrower: f.borrower.value, lentOn: f.lentOn.value, dueOn: f.dueOn.value };
+      const finish = () => {
+        const errors = saveLoan(no, input, editing);
+        if (errors) return showErrors(form, errors);
+        $('lendDialog').close();
+        update();
+        const item = findItem(no);
+        toast(editing ? `「${item.name}」の貸し出しの内容を変更しました` : `「${item.name}」を ${openLoan(item).borrower} さんに貸し出しました`);
+        focusRow(no, editing ? 'loan' : 'main');
+      };
+      const errors = checkLoan(no, input, editing);
+      if (errors) return showErrors(form, errors);
+      /* 年の打ちまちがいに気づけるように、1年より先の日付は確かめる */
+      if (daysBetween(today(), input.dueOn) > 366) {
+        return confirmAction('この日付でよいですか？', `返却予定日が ${fullDate(input.dueOn)} で、1年以上先です。`, 'この日付で保存', finish, '入力に戻る');
+      }
+      finish();
     });
     $('lendDate').addEventListener('change', (e) => { $('lendDue').min = e.target.value; });
     $('returnForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const errors = giveBack(current, e.target.elements.returnedOn.value);
+      const no = current;
+      const errors = giveBack(no, e.target.elements.returnedOn.value);
       if (errors) return showErrors(e.target, errors);
       $('returnDialog').close();
       update();
-      toast(`「${findItem(current).name}」の返却を記録しました`);
-      focusRow(current);
+      toast(`「${findItem(no).name}」の返却を記録しました`, '取り消す', () => cancelReturn(no));
+      focusRow(no);
     });
     $('confirmOk').addEventListener('click', () => {
       $('confirmDialog').close();
       onConfirm();
     });
     document.querySelectorAll('[data-close]').forEach((btn) => {
-      btn.addEventListener('click', () => btn.closest('dialog').close());
+      btn.addEventListener('click', () => closeDialog(btn.closest('dialog')));
+    });
+    document.querySelectorAll('dialog:has(form)').forEach((dialog) => {
+      dialog.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || e.isComposing) return;
+        e.preventDefault();
+        closeDialog(dialog);
+      });
+      /* スマホの「戻る」などで閉じるとき */
+      dialog.addEventListener('cancel', (e) => {
+        if (e.target !== dialog) return;
+        e.preventDefault();
+        closeDialog(dialog);
+      });
     });
     /* 入力し直した欄のエラーは消す */
     document.querySelectorAll('dialog form').forEach((form) => {
@@ -1018,7 +1117,7 @@
       el('span', { class: 'count-num' }, el('b'), el('small', { text: '件' })))));
     const options = () => TYPES.map((t) => el('option', { value: t, text: t }));
     $('typeFilter').append(el('option', { value: '', text: 'すべての種類' }), ...options());
-    $('itemType').append(...options());
+    $('itemType').append(el('option', { value: '', id: 'itemTypeEmpty', text: '選んでください' }), ...options());
     load();
     render();
   })();
