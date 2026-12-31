@@ -21,6 +21,8 @@
     }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.7 "Inter", "Noto Sans JP", sans-serif; }
+    body { line-break: strict; text-wrap: pretty; }
+    h1, h2, h3 { text-wrap: balance; } p, li, dd, td, th, label, small, summary, output, button { text-wrap: pretty; }
     h1, h2, p, ol, ul { margin: 0; }
     ol, ul { padding: 0; list-style: none; }
     [hidden] { display: none !important; }
