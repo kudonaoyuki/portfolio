@@ -4,115 +4,113 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>業務アプリ・自動化・LP制作のポートフォリオ</title>
-<meta name="description" content="小さな業務アプリ、スプレッドシートの自動化、LP制作。通話なし、文章だけでご相談いただけます。動く見本を触って確かめられます。">
+<meta name="description" content="小さな業務アプリ、スプレッドシートの自動化、お店や会社の紹介ページを作っています。通話なし、文章だけでご相談いただけます。動く見本を触って確かめられます。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kudonaoyuki.github.io/portfolio/">
 <meta property="og:title" content="業務アプリ・自動化・LP制作のポートフォリオ">
-<meta property="og:description" content="小さな業務アプリ、スプレッドシートの自動化、LP制作。通話なし、文章だけでご相談いただけます。動く見本を触って確かめられます。">
+<meta property="og:description" content="小さな業務アプリ、スプレッドシートの自動化、お店や会社の紹介ページ。動く見本を触って確かめられます。">
+<meta property="og:image" content="https://kudonaoyuki.github.io/portfolio/images/ogp.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 4h22a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H15l-7 6v-6H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z' fill='%231E5B4C'/%3E%3Cpath d='M9 11h14M9 17h9' stroke='%23FFFFFF' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root { --base: #FFFFFF; --leaf: #EFF5EE; --peach: #FCE6DA; --plum: #3A2230; --green: #1E5B4C; --line: #B98F86; --soft: #6B4F5B; --round: "Zen Maru Gothic", sans-serif; }
+:root { --leaf: #EFF5EE; --peach: #FCE6DA; --plum: #3A2230; --green: #1E5B4C; --soft: #6B4F5B; --hair: #DCE6DB; --round: "Zen Maru Gothic", sans-serif; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 20px; }
-body { margin: 0; overflow-x: clip; background: var(--base); color: var(--plum); font-family: "Noto Sans JP", sans-serif; font-size: 16px; line-height: 1.95; line-break: strict; text-wrap: pretty; }
-h1, h2, h3, p, ul, ol, figure, fieldset, legend { margin: 0; padding: 0; }
+body { margin: 0; overflow-x: clip; background: #fff; color: var(--plum); font-family: "Noto Sans JP", sans-serif; font-size: 16px; line-height: 1.9; line-break: strict; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; }
 ul, ol { list-style: none; } fieldset { min-width: 0; border: 0; }
-img { display: block; max-width: 100%; height: auto; }
+img { display: block; width: 100%; height: auto; }
 a { color: inherit; } button, input, select, textarea { font: inherit; color: inherit; }
-h1, h2, h3, .logo { font-family: var(--round); font-weight: 700; line-height: 1.6; }
-h2 { font-size: clamp(26px, 3vw, 40px); }
+h1, h2, h3, .logo, .big { font-family: var(--round); font-weight: 700; line-height: 1.55; }
+h2 { font-size: clamp(26px, 3vw, 38px); }
 .nb { display: inline-block; }
 .wrap { width: min(1160px, 100% - 64px); margin: 0 auto; }
 :focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 8px 28px; border: 2px solid var(--plum); border-radius: 27px; background: var(--plum); color: #fff; font-weight: 700; font-size: 16px; line-height: 1.5; text-decoration: none; cursor: pointer; }
-.btn:hover { background: var(--green); border-color: var(--green); }
-.btn.line { background: transparent; color: var(--plum); } .btn.line:hover { background: var(--plum); color: #fff; border-color: var(--plum); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 8px 28px; border: 2px solid var(--plum); border-radius: 27px; background: var(--plum); color: #fff; font-weight: 700; line-height: 1.5; text-decoration: none; cursor: pointer; }
+@media (hover: hover) { .btn:hover { background: var(--green); border-color: var(--green); } }
+.link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+.link:hover { text-decoration-thickness: 2px; }
+.sub { margin-top: 10px; color: var(--soft); }
 
-/* 吹き出し：左＝作り手、右＝ご相談者 */
-.say { width: fit-content; max-width: 100%; padding: 13px 22px; border-radius: 24px; line-height: 1.8; }
-.say.maker { background: var(--green); color: #fff; border-bottom-left-radius: 6px; }
-.say.guest { background: #fff; border-bottom-right-radius: 6px; }
-
-header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 80px; position: relative; }
+header .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 80px; }
 .logo { font-size: 18px; text-decoration: none; }
-nav { display: flex; align-items: center; gap: 30px; font-size: 15px; } nav a { text-decoration: none; padding: 8px 0; } nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+nav { display: flex; gap: 30px; font-size: 15px; } nav a { padding: 8px 0; text-decoration: none; } nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .menu-btn { display: none; min-height: 44px; padding: 4px 20px; border: 2px solid var(--plum); border-radius: 22px; background: transparent; font-size: 14px; font-weight: 700; cursor: pointer; }
 
-.hero .wrap { display: grid; grid-template-columns: 6fr 7fr; gap: 56px; align-items: center; min-height: min(720px, calc(100svh - 80px)); padding: 12px 0 64px; }
-h1 { font-size: clamp(31px, 3.7vw, 50px); }
-.lead { margin: 22px 0 32px; max-width: 26em; }
-.acts { display: flex; flex-wrap: wrap; gap: 12px; }
-.talk { display: grid; gap: 12px; }
-.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-left: 40px; }
-.choices button { min-height: 62px; padding: 8px 18px; border: 2px solid transparent; border-radius: 22px 22px 6px 22px; background: var(--peach); font-size: 15px; line-height: 1.6; text-align: left; cursor: pointer; }
-.choices button:hover { border-color: var(--line); }
-.choices button[aria-pressed="true"] { background: #fff; border-color: var(--plum); font-weight: 700; }
-.reply { width: min(100%, 540px); padding: 16px 16px 14px; border-radius: 24px 24px 24px 6px; background: var(--green); color: #fff; }
-.reply p { padding: 0 8px 12px; line-height: 1.8; }
-.reply img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; border-radius: 14px; background: #fff; }
-.reply a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin-top: 6px; font-weight: 700; text-underline-offset: 6px; }
-.reply :focus-visible, .can :focus-visible { outline-color: #fff; }
-.reply.in { animation: pop .45s cubic-bezier(.2,.8,.3,1) both; } @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "say demo" "acts demo"; column-gap: 72px; align-content: center; padding: 48px 0 96px; }
+.hero .say { grid-area: say; align-self: end; } .hero .acts { grid-area: acts; align-self: start; } .try { grid-area: demo; align-self: center; }
+h1 { font-size: clamp(30px, 3.9vw, 50px); }
+.lead { margin: 20px 0 30px; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
 
-.works { padding: 104px 0 120px; border-radius: 64px 64px 0 0; background: var(--leaf); }
-.sub { margin-top: 10px; max-width: 40em; color: var(--soft); }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px 56px; margin-top: 52px; }
-.grid figure a { display: block; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px #EBCDBF; } .grid figure img { transition: transform .5s; } .grid figure a:hover img { transform: scale(1.025); }
-.grid h3 { margin: 20px 0 4px; font-size: 24px; }
-.links { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 8px; }
-.links a, .links button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+/* 押すと動く小さな表 */
+.try { padding: 26px 28px 22px; border-radius: 28px; background: var(--leaf); }
+.try > p:first-child { font-weight: 700; }
+.try table { width: 100%; margin: 14px 0 16px; border-collapse: separate; border-spacing: 0 6px; font-size: 15px; line-height: 1.5; }
+.try th { padding: 0 14px; color: var(--soft); font-size: 13px; font-weight: 500; text-align: left; }
+.try td { height: 54px; padding: 6px 14px; background: #fff; transition: background-color .2s; }
+.try td:first-child { border-radius: 12px 0 0 12px; white-space: nowrap; } .try td:last-child { border-radius: 0 12px 12px 0; }
+.try .yen { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.try tr.look td { background: #D5E7DB; } .try tr.ng td { background: var(--peach); }
+.try small { display: block; color: #A3262F; font-size: 13px; font-weight: 700; }
+.try .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
+.try .btn { background: var(--green); border-color: var(--green); } @media (hover: hover) { .try .btn:hover { background: var(--plum); border-color: var(--plum); } }
+.try output { min-height: 1.9em; font-size: 15px; } .try output.hit { font-weight: 700; }
 
-.flow { padding: 100px 0 110px; background: var(--leaf); }
-.flow ol { margin-top: 44px; }
-.flow li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; padding: 30px 0; border-top: 2px solid #CFDFD0; }
-.flow li:last-child { border-bottom: 2px solid #CFDFD0; }
-.flow h3 { font-size: 22px; }
-.flow .pair { display: grid; gap: 12px; max-width: 780px; }
-.flow .guest { justify-self: end; }
+.works { padding: 40px 0 110px; }
+.work { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: center; margin-top: 64px; }
+.work figure { position: relative; } .work figure a { display: block; overflow: hidden; border: 1px solid #D9D2D5; border-radius: 20px; }
+.work figure img { transition: transform .5s; } .work figure a:hover img { transform: scale(1.02); }
+.worry { width: fit-content; padding: 8px 18px; border-radius: 20px 20px 20px 5px; background: var(--peach); font-size: 15px; line-height: 1.7; }
+.work h3 { margin: 16px 0 8px; font-size: 26px; }
+.work .care { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 15px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin-top: 18px; } .links .btn { min-height: 48px; padding: 6px 24px; font-size: 15px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 88px; }
+.pair .work { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 24px; align-items: start; margin-top: 0; } .pair h3 { font-size: 24px; }
 
-.can { padding: 100px 0; background: var(--green); color: #fff; }
-.can .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 88px; }
-.can li { margin-top: 30px; } .can h3 { font-size: 20px; }
-.can .me p { margin-top: 18px; } .can small { display: block; margin-top: 24px; font-size: 14px; line-height: 1.9; }
+.me { padding: 100px 0; background: var(--green); color: #fff; }
+.me :focus-visible { outline-color: #fff; }
+.me .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: 80px; }
+.big { margin: 22px 0 18px; font-size: 21px; line-height: 1.8; }
+.me .who p + p { margin-top: 14px; } .me .tech { margin-top: 24px; font-size: 14px; }
+.me li { padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.35); } .me li:first-child { padding-top: 0; } .me li h3 { font-size: 20px; }
+.me .no { margin-top: 20px; font-size: 15px; }
 
-.ask { padding: 110px 0 120px; }
-.ask-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 44px; }
-.f + .f { margin-top: 28px; } .f > label:not(.radio), legend { display: block; margin-bottom: 8px; font-weight: 700; } .opt { margin-left: 8px; font-size: 14px; font-weight: 400; }
-.radio { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 18px; border-radius: 16px; background: var(--peach); line-height: 1.6; cursor: pointer; } .radio + .radio { margin-top: 8px; }
-.radio input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--green); } .radio:has(:checked) { background: #fff; box-shadow: inset 0 0 0 2px var(--plum); font-weight: 700; }
+.flow { padding: 100px 0 110px; }
+.flow ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 44px; counter-reset: s; }
+.flow li { counter-increment: s; }
+.flow li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 22px 22px 22px 6px; background: var(--green); color: #fff; font-family: var(--round); font-size: 20px; font-weight: 700; line-height: 1; }
+.flow h3 { margin-bottom: 8px; font-size: 21px; }
+.flow .fine { margin-top: 12px; color: var(--soft); font-size: 14px; line-height: 1.8; }
+
+.ask { padding: 100px 0 110px; background: var(--leaf); }
+.ask-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 40px; }
+.f + .f { margin-top: 26px; } .f > label, legend { display: block; margin-bottom: 8px; font-weight: 700; } .opt { margin-left: 8px; font-size: 14px; font-weight: 400; }
+.f > .radio { display: flex; gap: 12px; align-items: center; min-height: 48px; margin: 0; padding: 8px 18px; border-radius: 16px; background: #fff; font-weight: 400; line-height: 1.6; cursor: pointer; } .radio + .radio { margin-top: 8px !important; }
+.radio input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--green); } .f > .radio:has(:checked) { box-shadow: inset 0 0 0 2px var(--plum); font-weight: 700; }
 .ctl { display: block; width: 100%; min-width: 0; min-height: 52px; padding: 10px 16px; border: 1px solid #8A6A70; border-radius: 14px; background: #fff; font-size: 16px; line-height: 1.7; } textarea.ctl { min-height: 104px; resize: vertical; } .ctl::placeholder { color: #75606A; opacity: 1; }
-.letter { position: sticky; top: 24px; } .letter pre { margin: 0 0 18px; padding: 28px 30px; border-radius: 26px 26px 6px 26px; background: var(--peach); font-family: inherit; font-size: 15px; line-height: 1.95; white-space: pre-wrap; overflow-wrap: anywhere; }
-.letter .btn { width: 100%; } .letter p { margin-top: 14px; font-size: 14px; } #copied { min-height: 1.95em; font-weight: 700; color: var(--green); }
-.more-link { display: inline-flex; align-items: center; min-height: 54px; padding: 0 10px; font-weight: 700; text-underline-offset: 6px; }
-.calm { margin-top: 18px; font-size: 15px; }
-.next { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
-.fix { padding: 110px 0 120px; } .fix .wrap { display: grid; grid-template-columns: 6fr 6fr; gap: 72px; align-items: center; }
-.fix dl { margin: 30px 0 0; } .fix dt { font-family: var(--round); font-weight: 700; font-size: 19px; } .fix dd { margin: 2px 0 20px; }
-.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .shots img { border-radius: 20px; box-shadow: 0 0 0 2px var(--plum); } .shots figcaption { margin-bottom: 10px; font-weight: 700; font-size: 15px; }
-.limit { margin-top: 40px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.4); }
-.after { margin-top: 6px; }
-.promise { padding: 100px 0 110px; background: var(--leaf); }
-.promise dl { margin: 44px 0 0; } .promise dl > div { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; padding: 24px 0; border-top: 2px solid #CFDFD0; } .promise dl > div:last-child { border-bottom: 2px solid #CFDFD0; }
-.promise dt { font-family: var(--round); font-weight: 700; font-size: 20px; line-height: 1.6; } .promise dd { margin: 0; max-width: 44em; }
-.say .doc { display: flex; align-items: center; width: fit-content; min-height: 44px; font-weight: 700; text-underline-offset: 6px; } .say :focus-visible { outline-color: #fff; }
-footer { padding: 40px 0 30px; background: var(--plum); color: #fff; font-size: 14px; } footer p { max-width: 62em; } footer p + p { margin-top: 12px; }
+.letter { position: sticky; top: 24px; } .letter pre { margin: 0 0 18px; padding: 26px 30px; border-radius: 26px 26px 6px 26px; background: #fff; font-family: inherit; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.letter .btn { width: 100%; } .letter p { margin-top: 12px; font-size: 14px; } #copied { font-weight: 700; color: var(--green); } #copied:empty { display: none; }
+footer { padding: 40px 0 30px; background: var(--plum); color: #fff; font-size: 14px; } footer p + p { margin-top: 12px; }
 
-dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 28px; background: #fff; color: var(--plum); overflow: hidden auto; overscroll-behavior: contain; } dialog::backdrop { background: rgba(40, 20, 32, .65); }
-.dlg { padding: 36px; } .dlg h3 { font-size: 24px; } .dlg > p { margin-top: 10px; } .dlg li { margin-top: 16px; } .dlg strong { display: block; color: var(--green); } .dlg .acts { margin-top: 28px; }
-
-@media (max-width: 960px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 20px 0 72px; } .can .wrap, .ask-grid, .fix .wrap { grid-template-columns: minmax(0, 1fr); gap: 56px; } .ask-grid { gap: 40px; } .letter { position: static; }
+@media (max-width: 1000px) { .flow ol { grid-template-columns: 1fr 1fr; } .hero .wrap { column-gap: 40px; } .work { gap: 36px; } .me .wrap { gap: 48px; } }
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "demo" "acts"; padding: 14px 0 64px; } .lead { margin: 12px 0 20px; } .hero .acts { margin-top: 24px; }
+  .work, .me .wrap, .ask-grid { grid-template-columns: minmax(0, 1fr); } .work { gap: 20px; } .me .wrap { gap: 56px; } .ask-grid { gap: 36px; } .letter { position: static; }
 }
 @media (max-width: 760px) {
-  body { font-size: 15px; } .wrap { width: calc(100% - 40px); } header .wrap { min-height: 66px; }
-  .menu-btn { display: block; } nav { display: none; position: absolute; z-index: 5; top: 62px; right: 0; left: 0; padding: 14px 24px; border-radius: 24px; background: #fff; box-shadow: 0 16px 40px rgba(90, 40, 40, .22); } nav.open { display: grid; gap: 0; } nav a { padding: 11px 0; }
-  .choices { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-left: 32px; } .choices button { min-height: 48px; } .say { padding: 12px 18px; } .hero .acts .btn { flex: 1 1 100%; }
-  .works { padding: 68px 0 76px; border-radius: 36px 36px 0 0; } .grid { grid-template-columns: minmax(0, 1fr); gap: 52px; margin-top: 34px; } .grid h3 { font-size: 22px; }
-  .fix { padding: 72px 0; } .fix .wrap { gap: 36px; } .shots { gap: 12px; } .hero .acts .more-link { flex: 1 1 100%; justify-content: center; }
-  .promise { padding: 68px 0 72px; } .promise dl { margin-top: 30px; } .promise dl > div { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 20px 0; } .promise dt { font-size: 18px; }
-  .flow { padding: 68px 0 72px; } .flow ol { margin-top: 30px; } .flow li { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 0; } .can { padding: 72px 0; } .ask { padding: 72px 0 80px; } .letter pre { padding: 22px 20px; } .dlg { padding: 28px 22px; }
+  body { font-size: 15px; } .wrap { width: calc(100% - 40px); } header .wrap { min-height: 64px; }
+  .menu-btn { display: block; } nav { display: none; position: absolute; z-index: 5; top: 60px; right: 0; left: 0; padding: 14px 24px; border-radius: 24px; background: #fff; box-shadow: 0 16px 40px rgba(58, 34, 48, .22); } nav.open { display: grid; gap: 0; } nav a { padding: 10px 0; }
+  .try { margin: 0 -8px; padding: 18px 16px 16px; border-radius: 24px; } .try table { margin: 8px 0 10px; } .try td { padding: 5px 12px; } .try th { padding: 0 12px; } .try .btn { width: 100%; }
+  .hero .acts .btn { width: 100%; }
+  .works { padding: 16px 0 72px; } .work { margin-top: 40px; } .pair { grid-template-columns: minmax(0, 1fr); gap: 56px; margin-top: 56px; } .work h3, .pair h3 { font-size: 22px; }
+  .me { padding: 68px 0; } .big { font-size: 19px; } .flow { padding: 68px 0 72px; } .flow ol { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 30px; }
+  .flow li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; } .flow li::before { grid-row: 1 / span 9; } .flow li > * { grid-column: 2; }
+  .ask { padding: 68px 0 72px; } .letter pre { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -121,173 +119,136 @@ dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
 <header><div class="wrap">
   <a class="logo" href="#top">PORTFOLIO</a>
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">メニュー</button>
-  <nav id="nav"><a href="#works">制作見本</a><a href="#flow">ご依頼の流れ</a><a href="#can">お願いできること</a><a href="#promise">お約束</a><a href="#ask">相談文をつくる</a></nav>
+  <nav id="nav"><a href="#works">制作見本</a><a href="#me">できることと経歴</a><a href="#flow">ご依頼の流れ</a><a href="#ask">相談文をつくる</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
-  <div>
-    <h1><span class="nb">うまく説明</span><span class="nb">できなくても、</span><br><span class="nb">ご相談ください。</span></h1>
-    <p class="lead">「この作業が面倒」のひとことで十分です。小さな業務アプリ、スプレッドシートの自動化、お店や会社の紹介ページを作っています。</p>
-    <div class="acts"><a class="btn" href="#ask">相談文をつくる</a><a class="more-link" href="#works">先に制作見本を見る</a></div><p class="calm"><span class="nb">頼むかどうかは、</span><span class="nb">見積もりを見てから決めてください。</span></p>
+  <div class="say">
+    <h1><span class="nb">毎日の</span><span class="nb">めんどうを、</span><span class="nb">小さな</span><span class="nb">仕組みで</span><span class="nb">軽くします。</span></h1>
+    <p class="lead"><span class="nb">業務アプリ、</span><span class="nb">スプレッドシートの</span><span class="nb">自動化、</span><span class="nb">お店や</span><span class="nb">会社の</span><span class="nb">紹介ページを</span><span class="nb">作っています。</span><span class="nb">うまく説明できなくても、</span><span class="nb">ご相談ください。</span></p>
   </div>
-  <div class="talk">
-    <p class="say maker" id="askLabel"><span class="nb">どんなことでお困りですか？</span><span class="nb">近いものを選んでください。</span></p>
-    <div class="choices" id="choices" role="group" aria-labelledby="askLabel"></div>
-    <div class="reply" id="reply" aria-live="polite"><p id="replyText"></p><img id="replyImg" width="1280" height="800" alt=""><a id="replyLink" target="_blank" rel="noopener noreferrer"></a></div>
+  <div class="try" id="try">
+    <p><span class="nb">この</span><span class="nb">売上表、</span><span class="nb">まちがいが</span><span class="nb">2つあります。</span></p>
+    <table><thead><tr><th scope="col">日付</th><th scope="col">内容</th><th scope="col" class="yen">金額</th></tr></thead><tbody id="tryBody">
+      <tr><td>12/1</td><td>店頭売上</td><td class="yen">12,400円</td></tr>
+      <tr><td>12/2</td><td>ネット注文</td><td class="yen">8,600円</td></tr>
+      <tr><td>12/2</td><td>ネット注文</td><td class="yen">8,600円</td></tr>
+      <tr><td>12/3</td><td>店頭売上</td><td class="yen"></td></tr>
+    </tbody></table>
+    <div class="foot"><button type="button" class="btn" id="tryBtn">ボタンひとつで見つける</button><output id="tryOut">押すと、その場で調べます</output></div>
   </div>
+  <div class="acts"><a class="btn" href="#works">制作見本を見る</a><a class="link" href="#ask">相談文をつくる</a></div>
 </div></section>
 
 <section class="works" id="works"><div class="wrap">
-  <h2><span class="nb">作ったものを、</span><span class="nb">触ってみてください</span></h2>
-  <p class="sub">どれも自作の見本です。登録も申し込みもいりません。中のデータは架空なので、自由に押して試せます。</p>
-  <div class="grid" id="grid"></div>
+  <h2><span class="nb">作った</span><span class="nb">ものを、</span><span class="nb">触ってみてください</span></h2>
+  <p class="sub"><span class="nb">どれも</span><span class="nb">自作の</span><span class="nb">見本です。</span><span class="nb">登録は</span><span class="nb">いりません。</span><span class="nb">お店や</span><span class="nb">人物の</span><span class="nb">データは</span><span class="nb">架空なので、</span><span class="nb">自由に</span><span class="nb">押して試せます。</span></p>
+  <article class="work"><figure><a href="./equipment-demo.html" target="_blank" rel="noopener noreferrer" aria-label="備品・貸出管理アプリを開く"><picture><source media="(max-width: 760px)" srcset="./images/equipment-sp.jpg" width="780" height="976"><img src="./images/equipment.jpg" width="1280" height="800" alt="備品・貸出管理アプリの画面" loading="lazy"></picture></a></figure>
+    <div><p class="worry"><span class="nb">備品を</span><span class="nb">誰が</span><span class="nb">借りているか、</span><span class="nb">分からなくなる</span></p><h3><span class="nb">備品・</span><span class="nb">貸出管理アプリ</span></h3><p><span class="nb">どこに</span><span class="nb">あるか、</span><span class="nb">誰が</span><span class="nb">借りているか、</span><span class="nb">いつ返るかを、</span><span class="nb">ひとつの画面で</span><span class="nb">管理します。</span><span class="nb">返却期限切れの</span><span class="nb">件数を</span><span class="nb">押すと、</span><span class="nb">その備品だけが</span><span class="nb">出ます。</span></p><p class="care"><span class="nb">貸出中や</span><span class="nb">修理中の</span><span class="nb">備品は、</span><span class="nb">貸し出せません。</span><span class="nb">入力まちがいは、</span><span class="nb">欄の</span><span class="nb">すぐ下に</span><span class="nb">直し方を</span><span class="nb">出します。</span></p>
+    <div class="links"><a class="btn" href="./equipment-demo.html" target="_blank" rel="noopener noreferrer">デモを触る</a><a class="link" href="./equipment-manual.pdf" target="_blank" rel="noopener noreferrer" aria-label="備品・貸出管理アプリの手順書を見る（PDF）">手順書（PDF）</a><a class="link" href="#ask" data-ask="0" aria-label="備品・貸出管理アプリに近いことを相談する">近いことを相談する</a></div></div></article><article class="work"><figure><a href="./sheets-gas-demo.html" target="_blank" rel="noopener noreferrer" aria-label="スプレッドシートの自動化を開く"><picture><source media="(max-width: 760px)" srcset="./images/sheets-gas-sp.jpg" width="780" height="976"><img src="./images/sheets-gas.jpg" width="1280" height="800" alt="スプレッドシートの自動化の画面" loading="lazy"></picture></a></figure>
+    <div><p class="worry"><span class="nb">入力もれや</span><span class="nb">二重登録を、</span><span class="nb">目で</span><span class="nb">探している</span></p><h3><span class="nb">スプレッドシートの</span><span class="nb">自動化</span></h3><p><span class="nb">売上・経費の</span><span class="nb">表から</span><span class="nb">重複や</span><span class="nb">入力もれを</span><span class="nb">見つけ、</span><span class="nb">その場で</span><span class="nb">直して、</span><span class="nb">月ごとに</span><span class="nb">集計します。</span></p><p class="care"><span class="nb">どこが</span><span class="nb">まちがいか、</span><span class="nb">理由も</span><span class="nb">一緒に</span><span class="nb">出します。</span><span class="nb">スプレッドシートに</span><span class="nb">貼る</span><span class="nb">コードも、</span><span class="nb">画面の中で</span><span class="nb">読めます。</span></p>
+    <div class="links"><a class="btn" href="./sheets-gas-demo.html" target="_blank" rel="noopener noreferrer">デモを触る</a><a class="link" href="./sheets-gas-manual.pdf" target="_blank" rel="noopener noreferrer" aria-label="スプレッドシートの自動化の手順書を見る（PDF）">手順書（PDF）</a><a class="link" href="#ask" data-ask="1" aria-label="スプレッドシートの自動化に近いことを相談する">近いことを相談する</a></div></div></article>
+  <div class="pair"><article class="work"><figure><a href="./komorebi-seitai-lp.html" target="_blank" rel="noopener noreferrer" aria-label="ホームページ・LP制作を開く"><picture><source media="(max-width: 760px)" srcset="./images/komorebi-seitai-sp.jpg" width="780" height="976"><img src="./images/komorebi-seitai.jpg" width="1280" height="800" alt="ホームページ・LP制作の画面" loading="lazy"></picture></a></figure>
+    <div><p class="worry"><span class="nb">お店の</span><span class="nb">雰囲気が</span><span class="nb">伝わる</span><span class="nb">ページがほしい</span></p><h3><span class="nb">ホームページ・</span><span class="nb">LP制作</span></h3><p><span class="nb">架空の</span><span class="nb">お店</span><span class="nb">「こもれび整体院」の</span><span class="nb">紹介ページです。</span><span class="nb">障子が</span><span class="nb">開いて</span><span class="nb">和室が</span><span class="nb">現れ、</span><span class="nb">選んだ</span><span class="nb">お悩みに</span><span class="nb">合う</span><span class="nb">コースを</span><span class="nb">提案します。</span></p><p class="care"><span class="nb">選んだ</span><span class="nb">お悩みは、</span><span class="nb">予約フォームに</span><span class="nb">引き継がれます。</span></p>
+    <div class="links"><a class="btn" href="./komorebi-seitai-lp.html" target="_blank" rel="noopener noreferrer">ページを開く</a><a class="link" href="#ask" data-ask="2" aria-label="ホームページ・LP制作に近いことを相談する">近いことを相談する</a></div></div></article><article class="work"><figure><a href="https://kudonaoyuki.github.io/kouryaku-site/" target="_blank" rel="noopener noreferrer" aria-label="ITのしくみを開く"><picture><source media="(max-width: 760px)" srcset="./images/it-no-shikumi-sp.jpg" width="780" height="976"><img src="./images/it-no-shikumi.jpg" width="1280" height="800" alt="ITのしくみの画面" loading="lazy"></picture></a></figure>
+    <div><p class="worry"><span class="nb">教材や</span><span class="nb">資料が</span><span class="nb">ばらばらで、</span><span class="nb">探しにくい</span></p><h3>ITのしくみ</h3><p><span class="nb">自分の</span><span class="nb">学習の</span><span class="nb">ために</span><span class="nb">作った、</span><span class="nb">全16巻の</span><span class="nb">IT学習アプリです。</span><span class="nb">4択</span><span class="nb">1,179問と</span><span class="nb">単語帳</span><span class="nb">1,208語を、</span><span class="nb">まとめて</span><span class="nb">検索できます。</span></p><p class="care"><span class="nb">進み具合は</span><span class="nb">端末に</span><span class="nb">保存され、</span><span class="nb">引き継ぎコードで</span><span class="nb">別の</span><span class="nb">端末にも</span><span class="nb">移せます。</span></p>
+    <div class="links"><a class="btn" href="https://kudonaoyuki.github.io/kouryaku-site/" target="_blank" rel="noopener noreferrer">アプリを開く</a><a class="link" href="#ask" data-ask="3" aria-label="ITのしくみに近いことを相談する">近いことを相談する</a></div></div></article></div>
 </div></section>
 
-<section class="fix" id="fix"><div class="wrap">
-  <div><h2><span class="nb">不具合を見つけたら、</span><span class="nb">原因から直します</span></h2>
-    <p class="sub">「こもれび整体院」の見本で、実際にあったことです。</p>
-    <dl><dt>気づいたこと</dt><dd>自分のiPhoneで予約フォームを開くと、画面が左右に動いてしまいました。</dd>
-    <dt>原因</dt><dd>日付の欄だけが、約30px右にはみ出していました。</dd>
-    <dt>直したこと</dt><dd>ほかの欄と幅をそろえ、4種類の画面幅で動かないことを確かめました。同じ作りだった備品・貸出管理アプリも、一緒に直しました。</dd></dl></div>
-  <div class="shots"><figure><figcaption>直す前（再現）</figcaption><img src="./images/form-before.jpg" width="250" height="330" alt="ご希望日の欄だけが、ほかの欄より右にはみ出している画面" loading="lazy"></figure><figure><figcaption>直した後</figcaption><img src="./images/form-after.jpg" width="250" height="330" alt="すべての欄が同じ幅に収まっている画面" loading="lazy"></figure></div>
+<section class="me" id="me"><div class="wrap">
+  <div class="who"><h2>作っている人</h2>
+    <p class="big"><span class="nb">CRM</span><span class="nb">（顧客管理システム）の</span><span class="nb">仕様検討と</span><span class="nb">開発に</span><span class="nb">携わってきました。</span><span class="nb">経理・事務、</span><span class="nb">IT運用、</span><span class="nb">手順書づくりの</span><span class="nb">経験もあります。</span></p>
+    <p><span class="nb">作る</span><span class="nb">側と</span><span class="nb">使う</span><span class="nb">側の</span><span class="nb">両方を</span><span class="nb">知っているので、</span><span class="nb">毎日の</span><span class="nb">仕事で</span><span class="nb">無理なく</span><span class="nb">使えるかを</span><span class="nb">大事に</span><span class="nb">しています。</span></p>
+    <p><span class="nb">AIも</span><span class="nb">使って</span><span class="nb">手早く</span><span class="nb">形にし、</span><span class="nb">実際に</span><span class="nb">操作して</span><span class="nb">確かめてから</span><span class="nb">お渡しします。</span></p>
+    <p class="tech">使っている技術：HTML / CSS / JavaScript、Google Apps Script、Excel・Google スプレッドシート、Git / GitHub</p>
+  </div>
+  <div><h2 style="margin-bottom:26px">お願いできること</h2><ul>
+    <li><h3><span class="nb">小さな</span><span class="nb">業務アプリ・</span><span class="nb">管理ツール</span></h3><p><span class="nb">入力・</span><span class="nb">一覧・</span><span class="nb">検索・</span><span class="nb">CSV出力など、</span><span class="nb">社内で</span><span class="nb">使う</span><span class="nb">画面を</span><span class="nb">作ります。</span></p></li>
+    <li><h3><span class="nb">スプレッドシートの</span><span class="nb">整備と自動化</span></h3><p><span class="nb">管理表を</span><span class="nb">整え、</span><span class="nb">集計や</span><span class="nb">データの</span><span class="nb">確認を</span><span class="nb">ボタンひとつにします。</span></p></li>
+    <li><h3><span class="nb">お店や</span><span class="nb">会社の</span><span class="nb">紹介ページ</span></h3><p><span class="nb">パソコンでも</span><span class="nb">スマホでも</span><span class="nb">見やすい</span><span class="nb">ページを</span><span class="nb">作ります。</span><span class="nb">1ページだけでも</span><span class="nb">大丈夫です。</span></p></li>
+    <li><h3><span class="nb">今ある</span><span class="nb">画面の</span><span class="nb">改善と</span><span class="nb">動作確認</span></h3><p><span class="nb">表示崩れや</span><span class="nb">不具合の</span><span class="nb">原因を</span><span class="nb">確かめて</span><span class="nb">直し、</span><span class="nb">直した</span><span class="nb">あとも</span><span class="nb">試します。</span></p></li>
+  </ul><p class="no"><span class="nb">通話や</span><span class="nb">対面での</span><span class="nb">打ち合わせが</span><span class="nb">必要な</span><span class="nb">ご依頼と、</span><span class="nb">大人数で</span><span class="nb">使う</span><span class="nb">大きな</span><span class="nb">システムの</span><span class="nb">開発は、</span><span class="nb">お受けしていません。</span></p></div>
 </div></section>
 
 <section class="flow" id="flow"><div class="wrap">
-  <h2><span class="nb">頼む前の「どうしよう」に、</span><span class="nb">先にお答えします</span></h2>
+  <h2><span class="nb">相談から</span><span class="nb">受け取りまで、</span><span class="nb">文章だけで</span><span class="nb">進みます</span></h2>
   <ol>
-    <li><h3>1. 相談する</h3><div class="pair"><p class="say guest">打ち合わせの時間が取れません。</p><p class="say maker">通話はなく、すべて文章で進みます。お手すきのときにお返事ください。</p></div></li>
-    <li><h3>2. 見積もり</h3><div class="pair"><p class="say guest">いくらかかるのか、分からないのが不安です。</p><p class="say maker">作り始める前に、対応する範囲と金額・納期を整理してお伝えします。</p></div></li>
-    <li><h3>3. 試作を触る</h3><div class="pair"><p class="say guest">思っていたものと違ったら、どうしよう。</p><p class="say maker">完成前に、動く状態でお見せします。<span class="nb">触ってみて、気になる所を教えてください。</span></p></div></li>
-    <li><h3>4. 受け取る</h3><div class="pair"><p class="say guest">受け取っても、使いこなせるでしょうか。</p><p class="say maker">動作確認を終えてから、簡単な手順書を添えてお渡しします。<a class="doc" href="./equipment-manual.pdf" target="_blank" rel="noopener noreferrer">手順書の見本を見る（PDF）</a></p></div></li>
+    <li><h3>相談する</h3><p><span class="nb">通話は</span><span class="nb">ありません。</span><span class="nb">お手すきの</span><span class="nb">ときに</span><span class="nb">お返事ください。</span><span class="nb">相談しただけで、</span><span class="nb">依頼が</span><span class="nb">決まる</span><span class="nb">ことは</span><span class="nb">ありません。</span></p></li>
+    <li><h3><span class="nb">見積もりを</span><span class="nb">見て</span><span class="nb">決める</span></h3><p><span class="nb">作る</span><span class="nb">範囲・</span><span class="nb">金額・</span><span class="nb">納期を</span><span class="nb">文章で</span><span class="nb">お伝えします。</span></p><p class="fine"><span class="nb">ご利用の</span><span class="nb">サービスで</span><span class="nb">契約と</span><span class="nb">前払い</span><span class="nb">（仮払いなど）の</span><span class="nb">手続きが</span><span class="nb">済んでから、</span><span class="nb">作り始めます。</span></p></li>
+    <li><h3>試作を触る</h3><p><span class="nb">完成前に、</span><span class="nb">動く</span><span class="nb">状態で</span><span class="nb">お見せします。</span><span class="nb">見積もりに</span><span class="nb">入っている</span><span class="nb">内容の</span><span class="nb">直しは、</span><span class="nb">2回まで</span><span class="nb">金額に</span><span class="nb">含みます。</span></p><p class="fine"><span class="nb">一度に</span><span class="nb">まとめて</span><span class="nb">いただいた</span><span class="nb">分を</span><span class="nb">1回と</span><span class="nb">数え、</span><span class="nb">私の</span><span class="nb">ミスの</span><span class="nb">直しは</span><span class="nb">数えません。</span><span class="nb">あとから</span><span class="nb">増えた</span><span class="nb">ご要望は、</span><span class="nb">追加の</span><span class="nb">金額と</span><span class="nb">納期を</span><span class="nb">お伝えし、</span><span class="nb">了承を</span><span class="nb">いただいてから</span><span class="nb">作ります。</span></p></li>
+    <li><h3>受け取る</h3><p><span class="nb">動作確認を</span><span class="nb">終えてから、</span><span class="nb">簡単な</span><span class="nb">手順書を</span><span class="nb">添えてお渡しします。</span><span class="nb">30日以内に</span><span class="nb">ご連絡いただいた</span><span class="nb">不具合は、</span><span class="nb">無料で</span><span class="nb">直します。</span></p><p class="fine"><span class="nb">お渡しから</span><span class="nb">7日以内に、</span><span class="nb">動作を</span><span class="nb">ご確認ください。</span><span class="nb">ご自身で</span><span class="nb">変更された</span><span class="nb">部分や、</span><span class="nb">外部</span><span class="nb">サービスの</span><span class="nb">仕様変更が</span><span class="nb">原因の</span><span class="nb">ものは、</span><span class="nb">別に</span><span class="nb">お見積もりします。</span></p></li>
   </ol>
-  <div class="next"><a class="btn" href="#ask">相談文をつくる</a><p>相談しただけで、依頼が決まることはありません。</p></div>
-</div></section>
-
-<section class="can" id="can"><div class="wrap">
-  <div><h2>お願いできること</h2><ul>
-    <li><h3><span class="nb">小さな業務アプリ・</span><span class="nb">管理ツール</span></h3><p>入力・一覧・検索・CSV出力など、社内で使う画面を作ります。</p></li>
-    <li><h3><span class="nb">スプレッドシートの</span><span class="nb">整備と自動化</span></h3><p>管理表を整え、集計やデータの確認をボタンひとつにします。</p></li>
-    <li><h3><span class="nb">お店や会社の</span><span class="nb">紹介ページ</span></h3><p>パソコンでもスマホでも崩れない、軽いページを作ります。1ページだけでも大丈夫です。</p></li>
-    <li><h3><span class="nb">今ある画面の</span><span class="nb">改善と動作確認</span></h3><p>表示崩れや不具合の原因を確かめて直し、直したあとも試します。</p></li>
-  </ul><div class="limit"><h3>お受けしていないこと</h3><p>通話や対面での打ち合わせが必要なご依頼と、大人数で使う大きなシステムの開発は、お受けしていません。</p></div></div>
-  <div class="me"><h2>作っている人</h2>
-    <p>CRM（顧客管理システム）の仕様検討と開発に携わってきました。経理・事務、IT運用、手順書づくりの経験もあります。</p>
-    <p>作る側と使う側の両方を知っているので、毎日の仕事で無理なく使えるかを大事にしています。</p>
-    <p>AIも使って手早く形にし、動作確認は人の目と手で行います。</p>
-    <small>使っている技術：HTML / CSS / JavaScript、Tailwind CSS、Google Apps Script、Excel・Google スプレッドシート、Git / GitHub</small>
-  </div>
-</div></section>
-
-<section class="promise" id="promise"><div class="wrap">
-  <h2><span class="nb">お互いに安心して</span><span class="nb">進めるための約束</span></h2>
-  <p class="sub"><span class="nb">ご依頼の前に、</span><span class="nb">知って</span><span class="nb">おいて</span><span class="nb">ほしい</span><span class="nb">ことです。</span><span class="nb">細かい条件は、</span><span class="nb">見積もりの</span><span class="nb">ときに</span><span class="nb">文章で</span><span class="nb">確認します。</span></p>
-  <dl>
-    <div><dt>作業を始める時期</dt><dd><span class="nb">作る範囲・</span><span class="nb">金額・</span><span class="nb">納期を</span><span class="nb">文章で決め、</span><span class="nb">ご利用の</span><span class="nb">サービスで</span><span class="nb">契約と</span><span class="nb">前払い</span><span class="nb">（仮払いなど）の</span><span class="nb">手続きが</span><span class="nb">済んでから</span><span class="nb">始めます。</span></dd></div>
-    <div><dt>直しと追加のご要望</dt><dd><span class="nb">見積もりに</span><span class="nb">入っている</span><span class="nb">内容の</span><span class="nb">直しは、</span><span class="nb">2回まで</span><span class="nb">金額に</span><span class="nb">含みます。</span><span class="nb">一度に</span><span class="nb">まとめて</span><span class="nb">いただいた分を</span><span class="nb">1回と</span><span class="nb">数え、</span><span class="nb">私の</span><span class="nb">ミスの</span><span class="nb">直しは</span><span class="nb">数えません。</span><span class="nb">あとから</span><span class="nb">増えた</span><span class="nb">ご要望は、</span><span class="nb">追加の</span><span class="nb">金額と</span><span class="nb">納期を</span><span class="nb">お伝えし、</span><span class="nb">了承を</span><span class="nb">いただいてから</span><span class="nb">作ります。</span></dd></div>
-    <div><dt>お渡し後の確認と不具合</dt><dd><span class="nb">お渡しから</span><span class="nb">7日以内に、</span><span class="nb">動作を</span><span class="nb">ご確認ください。</span><span class="nb">30日以内に</span><span class="nb">ご連絡</span><span class="nb">いただいた</span><span class="nb">不具合は、</span><span class="nb">無料で</span><span class="nb">直します。</span><span class="nb">ご自身で</span><span class="nb">変更された</span><span class="nb">部分や、</span><span class="nb">外部サービスの</span><span class="nb">仕様変更が</span><span class="nb">原因の</span><span class="nb">ものは、</span><span class="nb">別に</span><span class="nb">お見積もり</span><span class="nb">します。</span></dd></div>
-    <div><dt>送らないでほしい情報</dt><dd><span class="nb">パスワード、</span><span class="nb">カード番号、</span><span class="nb">お客さまの</span><span class="nb">名簿などは</span><span class="nb">送らないで</span><span class="nb">ください。</span></dd></div>
-  </dl>
 </div></section>
 
 <section class="ask" id="ask"><div class="wrap">
   <h2><span class="nb">選ぶだけで、</span><span class="nb">相談文ができます</span></h2>
-  <p>下の文章は、このままでも送れます。コピーして、クラウドワークス・ランサーズ・ココナラなどのメッセージ窓口に貼り付けてください。</p>
+  <p class="sub"><span class="nb">コピーして、</span><span class="nb">クラウドワークスなど、</span><span class="nb">ご利用中の</span><span class="nb">サービスの</span><span class="nb">メッセージで</span><span class="nb">送ってください。</span></p>
   <div class="ask-grid">
     <form id="form">
-      <fieldset class="f" id="radios"><legend>困っていること</legend></fieldset>
+      <fieldset class="f" id="radios"><legend>困っていること</legend><label class="radio"><input type="radio" name="worry" value="0"><span><span class="nb">備品を</span><span class="nb">誰が</span><span class="nb">借りているか、</span><span class="nb">分からなくなる</span></span></label>
+      <label class="radio"><input type="radio" name="worry" value="1"><span><span class="nb">入力もれや</span><span class="nb">二重登録を、</span><span class="nb">目で</span><span class="nb">探している</span></span></label>
+      <label class="radio"><input type="radio" name="worry" value="2"><span><span class="nb">お店の</span><span class="nb">雰囲気が</span><span class="nb">伝わる</span><span class="nb">ページがほしい</span></span></label>
+      <label class="radio"><input type="radio" name="worry" value="3"><span><span class="nb">教材や</span><span class="nb">資料が</span><span class="nb">ばらばらで、</span><span class="nb">探しにくい</span></span></label>
+      <label class="radio"><input type="radio" name="worry" value="4" checked><span><span class="nb">まだ</span><span class="nb">うまく</span><span class="nb">言葉に</span><span class="nb">できない</span></span></label></fieldset>
       <div class="f"><label for="more">もう少し詳しく<span class="opt">なくても大丈夫です</span></label><textarea class="ctl" id="more" maxlength="600" placeholder="例：10人で使っていて、Excelの表が3つに分かれています。"></textarea></div>
       <div class="f"><label for="when">希望の時期</label><select class="ctl" id="when"><option>急いでいません</option><option>1か月以内</option><option>3か月以内</option><option>相談して決めたい</option></select></div>
       <div class="f"><label for="budget">ご予算の目安<span class="opt">未定でも大丈夫です</span></label><input class="ctl" id="budget" maxlength="60" autocomplete="off" placeholder="例：3万円くらいまで"></div>
     </form>
-    <div class="letter"><pre id="letter"></pre><button type="button" class="btn" id="copyBtn">この相談文をコピー</button><p id="copied" role="status"></p><p><span class="nb">この画面からは</span><span class="nb">送信されません。</span><span class="nb">コピーして、</span><span class="nb">ご利用中の</span><span class="nb">サービスの</span><span class="nb">メッセージで</span><span class="nb">送ってください。</span></p></div>
+    <div class="letter"><pre id="letter"></pre><button type="button" class="btn" id="copyBtn">この相談文をコピー</button><p id="copied" role="status"></p><p><span class="nb">この</span><span class="nb">画面からは</span><span class="nb">送信されません。</span><span class="nb">パスワード、</span><span class="nb">カード番号、</span><span class="nb">お客さまの</span><span class="nb">名簿などは</span><span class="nb">送らないでください。</span></p></div>
   </div>
 </div></section>
 </main>
 <footer><div class="wrap">
-  <p><span class="nb">制作見本に</span><span class="nb">出てくる</span><span class="nb">お店・</span><span class="nb">人物・</span><span class="nb">データは</span><span class="nb">架空です。</span><span class="nb">文章や</span><span class="nb">画面を、</span><span class="nb">無断で</span><span class="nb">転載しないで</span><span class="nb">ください。</span></p>
-  <p><span class="nb">このページでは、</span><span class="nb">アクセス解析を</span><span class="nb">使っていません。</span><span class="nb">相談文に</span><span class="nb">入力した</span><span class="nb">内容は、</span><span class="nb">この画面からは</span><span class="nb">送信されません。</span><span class="nb">サイトの</span><span class="nb">公開に</span><span class="nb">GitHub Pages、</span><span class="nb">文字の</span><span class="nb">表示に</span><span class="nb">Google Fontsを</span><span class="nb">使っているため、</span><span class="nb">ページを</span><span class="nb">開くと</span><span class="nb">IPアドレスなどが</span><span class="nb">それぞれの</span><span class="nb">会社に</span><span class="nb">送られます。</span></p>
+  <p><span class="nb">制作見本に</span><span class="nb">出てくる</span><span class="nb">お店・</span><span class="nb">人物・</span><span class="nb">データは</span><span class="nb">架空です。</span><span class="nb">文章や</span><span class="nb">画面を、</span><span class="nb">無断で</span><span class="nb">転載しないでください。</span></p>
+  <p><span class="nb">この</span><span class="nb">ページでは、</span><span class="nb">アクセス解析を</span><span class="nb">使っていません。</span><span class="nb">サイトの</span><span class="nb">公開に</span><span class="nb">GitHub Pages、</span><span class="nb">文字の</span><span class="nb">表示に</span><span class="nb">Google Fontsを</span><span class="nb">使っている</span><span class="nb">ため、</span><span class="nb">ページを</span><span class="nb">開くと</span><span class="nb">IPアドレスなどが</span><span class="nb">それぞれの</span><span class="nb">会社に</span><span class="nb">送られます。</span></p>
   <p>© 2026 PORTFOLIO</p>
 </div></footer>
 
-<dialog id="detail" aria-labelledby="dTitle"><div class="dlg"><h3 id="dTitle"></h3><p id="dDesc"></p><ul id="dList"></ul><div class="acts"><a class="btn" id="dLink" target="_blank" rel="noopener noreferrer"></a><button type="button" class="btn line" id="dClose">閉じる</button></div></div></dialog>
-
 <script>
 const $ = (id) => document.getElementById(id);
-const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const works = [
-  { name: '備品・貸出管理アプリ', img: './images/equipment.jpg', href: './equipment-demo.html', cta: 'デモを触る', manual: './equipment-manual.pdf',
-    worry: '備品を誰が借りているか、|分からなくなる', reply: '貸出中と返却期限が、ひと目で分かる画面を作れます。',
-    text: '備品の登録・検索と、貸出・返却の記録ができます。返却期限切れの件数を押すと、その備品だけに絞り込めます。',
-    desc: '「どこにあるか・誰が借りているか・いつ返るか」を1画面で管理するデモです。架空の備品20件が入っています。',
-    points: [['できること', '備品の登録・編集・削除、検索・絞り込み、貸出・返却の記録、備品ごとの貸出履歴、返却期限切れの表示'], ['ミスを防ぐ工夫', '貸出中・修理中の備品は貸し出せない制御、日付の前後チェック、入力欄のすぐ下に直し方を表示'], ['画面とデータ', 'スマホではカード表示に切り替え。入力内容は利用者のブラウザ内だけに保存']] },
-  { name: 'スプレッドシートの自動化', img: './images/sheets-gas.jpg', href: './sheets-gas-demo.html', cta: 'デモを触る', manual: './sheets-gas-manual.pdf',
-    worry: '入力もれや二重登録を、|目で探している', reply: 'ボタンを押すと、確認が必要な行に色が付く仕組みを作れます。',
-    text: '売上・経費の表から重複や入力もれを見つけ、その場で直して、月ごとに集計します。',
-    desc: '入力もれや伝票IDの重複を見つけて理由を示し、正しい行だけを月次の集計とグラフにまとめるデモです。',
-    points: [['できること', '入力チェックと理由の表示、行の修正・追加・削除、月次集計とグラフ、CSVの書き出し'], ['仕組みの公開', 'Googleスプレッドシートに貼れるコード（Google Apps Script）を、画面の中で読んでコピーできます']] },
-  { name: 'こもれび整体院', img: './images/komorebi-seitai.jpg', href: './komorebi-seitai-lp.html', cta: 'ページを開く',
-    worry: 'お店の雰囲気が|伝わるページがほしい', reply: 'お悩みを選ぶところから、予約まで案内するページを作れます。',
-    text: '架空の整体院の紹介ページです。障子が開いて和室が現れ、選んだお悩みに合うコースを提案します。',
-    desc: '院の名前「こもれび」から発想し、障子・畳・葉の影を画面のしくみに使いました。選んだお悩みは、予約フォームに引き継がれます。',
-    points: [['できること', 'お悩みに合わせたコース提案、料金の切り替え、よくある質問、深呼吸ガイド、定休日と入力もれを確認するデモ予約フォーム'], ['デザイン', '障子紙の白と畳の縁の藍色を基調に、見出しは縦書き。施術の流れは四畳半の畳の敷き方で配置']] },
-  { name: 'ITのしくみ', img: './images/it-no-shikumi.jpg', href: 'https://kudonaoyuki.github.io/kouryaku-site/', cta: 'アプリを開く',
-    worry: '教材や資料がばらばらで、|探しにくい', reply: 'まとめて検索できて、続きから使える画面を作れます。',
-    text: '全16巻のIT学習アプリです。4択1,179問と単語帳1,208語を収録し、全巻をまとめて検索できます。',
-    desc: '自分のIT学習のために制作し、公開しているアプリです。検索・問題集・単語帳・進み具合の保存まで、ひとつにまとめています。',
-    points: [['中身', 'IT基礎・ネットワーク・セキュリティ・AWS・高度試験・実践編の全16巻'], ['できること', '全巻の検索、4択問題集、単語帳、命令の入力練習（21種）、画面の明るさ切り替え'], ['学習の記録', '端末の中に保存。引き継ぎコードで別の端末にも移せます']] }
-];
-const parts = (t) => t.split('|').map((x) => el('span', { className: 'nb', textContent: x }));
-works.forEach((w) => { w.label = w.worry; w.worry = w.worry.replaceAll('|', ''); });
-const OTHER = 'まだうまく言葉にできない';
 
-works.forEach((w, i) => {
-  const b = el('button', { type: 'button' }, el('span', {}, ...parts(w.label))); b.addEventListener('click', () => choose(i, true)); $('choices').append(b);
-  const more = el('button', { type: 'button', textContent: '詳しく見る', ariaLabel: w.name + 'を詳しく見る' }); more.addEventListener('click', () => openDetail(w));
-  const link = (props, ...k) => el('a', { href: w.href, target: '_blank', rel: 'noopener noreferrer', ...props }, ...k);
-  $('grid').append(el('article', {}, el('figure', {}, link({ ariaLabel: w.name + 'を開く' }, el('img', { src: w.img, width: 1280, height: 800, alt: w.name + 'の画面', loading: 'lazy' }))), el('h3', { textContent: w.name }), el('p', { textContent: w.text }), el('div', { className: 'links' }, link({ textContent: w.cta }), ...(w.manual ? [el('a', { href: w.manual, target: '_blank', rel: 'noopener noreferrer', textContent: '手順書を見る（PDF）' })] : []), more)));
-});
-[...works.map((w) => w.label), OTHER].forEach((t, i) => {
-  const r = el('input', { type: 'radio', name: 'worry', value: String(i) });
-  r.addEventListener('change', () => { if (works[i]) choose(i, false); else write(); });
-  $('radios').append(el('label', { className: 'radio' }, r, el('span', {}, ...parts(t))));
+// 最初の画面の表：実際に行を調べて、同じ行と金額の空きを見つける
+const tryRows = [...$('tryBody').rows], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let found = false;
+function clearTry() { tryRows.forEach((r) => { r.className = ''; r.querySelector('small')?.remove(); }); $('tryOut').textContent = '押すと、その場で調べます'; $('tryOut').className = ''; $('tryBtn').textContent = 'ボタンひとつで見つける'; found = false; }
+$('tryBtn').addEventListener('click', async () => {
+  if ($('tryBtn').getAttribute('aria-disabled') === 'true') return;
+  if (found) return clearTry();
+  $('tryBtn').setAttribute('aria-disabled', 'true');
+  const seen = new Set(); let count = 0;
+  for (const r of tryRows) {
+    r.className = 'look'; if (!still) await wait(220);
+    const key = r.innerText, reason = seen.has(key) ? '上の行と同じ' : r.cells[2].textContent.trim() === '' ? '金額が空欄' : '';
+    seen.add(key); r.className = reason ? 'ng' : '';
+    if (reason) { count += 1; r.cells[1].append(Object.assign(document.createElement('small'), { textContent: reason })); }
+  }
+  found = true; $('tryBtn').removeAttribute('aria-disabled'); $('tryBtn').textContent = '元に戻す';
+  $('tryOut').textContent = `${tryRows.length}行から${count}つ見つけました`; $('tryOut').className = 'hit';
 });
 
-// 最初の画面で選んだ困りごとを、返事と相談文の両方に反映する
-function choose(i, animate) {
-  const w = works[i];
-  [...$('choices').children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
-  $('replyText').textContent = w.reply; $('replyImg').src = w.img; $('replyImg').alt = w.name + 'の画面';
-  $('replyLink').href = w.href; $('replyLink').textContent = 'この見本を触る';
-  if (animate) { $('reply').classList.remove('in'); void $('reply').offsetWidth; $('reply').classList.add('in'); }
-  document.querySelectorAll('[name="worry"]')[i].checked = true;
-  write();
-}
+// 相談文
+const works = [{"name":"備品・貸出管理アプリ","worry":"備品を誰が借りているか、分からなくなる"},{"name":"スプレッドシートの自動化","worry":"入力もれや二重登録を、目で探している"},{"name":"ホームページ・LP制作（こもれび整体院）","worry":"お店の雰囲気が伝わるページがほしい"},{"name":"ITのしくみ","worry":"教材や資料がばらばらで、探しにくい"}];
+const picked = () => document.querySelector('[name="worry"]:checked');
 function write() {
-  const i = Number(document.querySelector('[name="worry"]:checked').value), more = $('more').value.trim(), w = works[i];
-  $('letter').textContent = ['はじめまして。ポートフォリオを拝見し、ご連絡しました。', '', '■ 困っていること', w ? w.worry : OTHER + 'のですが、相談しながら整理したいです。', ...(more ? [more] : []), '', ...(w ? ['■ 近いと思った見本', w.name, ''] : []), '■ 希望の時期', $('when').value, '', '■ ご予算の目安', $('budget').value.trim() || '未定です。相談して決めたいです。', '', 'できることと、金額の目安を教えていただけますか。'].join('\n');
+  const w = works[Number(picked().value)], more = $('more').value.trim();
+  $('letter').textContent = ['はじめまして。ポートフォリオを拝見し、ご連絡しました。', '', '■ 困っていること', w ? w.worry : 'まだうまく言葉にできないのですが、相談しながら整理したいです。', ...(more ? [more] : []), '', ...(w ? ['■ 近いと思った見本', w.name, ''] : []), '■ 希望の時期', $('when').value, '', '■ ご予算の目安', $('budget').value.trim() || '未定です。相談して決めたいです。', '', 'できることと、金額の目安を教えていただけますか。'].join('\n');
   $('copied').textContent = '';
 }
 $('form').addEventListener('input', write); $('form').addEventListener('submit', (e) => e.preventDefault());
-
+document.querySelectorAll('[data-ask]').forEach((a) => a.addEventListener('click', () => { document.querySelectorAll('[name="worry"]')[Number(a.dataset.ask)].checked = true; write(); }));
 $('copyBtn').addEventListener('click', async () => {
   const text = $('letter').textContent; let ok = false;
   try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {
-    const ta = el('textarea', { value: text }); ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); $('copyBtn').focus();
+    const ta = Object.assign(document.createElement('textarea'), { value: text }); ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); $('copyBtn').focus();
   }
-  $('copied').textContent = ok ? 'コピーしました。あとはメッセージ窓口に貼り付けて、送るだけです。' : 'コピーできませんでした。上の文章を長押しして選び、コピーしてください。';
+  $('copied').textContent = ok ? 'コピーしました。メッセージに貼り付けて送ってください。' : 'コピーできませんでした。上の文章を長押しして選び、コピーしてください。';
 });
-
-function openDetail(w) {
-  $('dTitle').textContent = w.name; $('dDesc').textContent = w.desc; $('dLink').href = w.href; $('dLink').textContent = w.cta;
-  $('dList').replaceChildren(...w.points.map(([a, b]) => el('li', {}, el('strong', { textContent: a }), b)));
-  $('detail').showModal(); $('detail').scrollTop = 0;
-}
-$('dClose').addEventListener('click', () => $('detail').close()); $('detail').addEventListener('click', (e) => { if (e.target === $('detail')) $('detail').close(); });
 
 function menu(open) { $('nav').classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', String(open)); $('menuBtn').textContent = open ? '閉じる' : 'メニュー'; }
 $('menuBtn').addEventListener('click', () => menu(!$('nav').classList.contains('open'))); $('nav').addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('nav').classList.contains('open')) { menu(false); $('menuBtn').focus(); } });
-choose(0, false);
+write();
 </script>
 </body>
 </html>
