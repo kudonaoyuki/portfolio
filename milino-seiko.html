@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミリノ精工｜図面一枚から、部品にします（架空の会社サイト）</title>
+<meta name="description" content="ポートフォリオ用に作った、架空の金属加工会社のサイトです。立体の部品を指で回し、素材を変え、つくれる大きさを確かめられます。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Murecho:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root { --metal: #b4bdc4; --deep: #6d7880; --ink: #14171a; --sub: #4d555c; --bg: #eef0f1; }
+* { box-sizing: border-box; min-width: 0; } html { scroll-behavior: smooth; scroll-padding-top: 70px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.8 "Murecho", "Hiragino Sans", "Yu Gothic", sans-serif; line-break: strict; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; } ul, ol { list-style: none; } .nb { display: inline-block; } a { color: inherit; } button, input, select, textarea { font: inherit; color: inherit; } button { cursor: pointer; }
+h1, h2 { font-weight: 900; line-height: 1.22; } h1 { font-size: clamp(38px, 7.4vw, 100px); } h2 { font-size: clamp(28px, 4.6vw, 58px); } h3 { font-size: 20px; line-height: 1.5; font-weight: 900; }
+:focus-visible { outline: 3px solid #0057ff; outline-offset: 3px; } .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.note { background: var(--ink); color: #fff; font-size: 13px; } .note .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 20px; } .note a { min-height: 44px; display: inline-flex; align-items: center; } .note span { padding: 6px 0; }
+header { position: sticky; top: 0; z-index: 5; background: var(--ink); color: #fff; } header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 58px; gap: 16px; } header a { text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; white-space: nowrap; font-weight: 600; } .logo { font-weight: 900; font-size: 20px; } nav { display: flex; gap: clamp(14px, 3vw, 34px); font-size: 15px; }
+.hero { background: linear-gradient(160deg, #fff, var(--metal) 78%); transition: background .4s; overflow: clip; } .hero .wrap { position: relative; padding-block: clamp(28px, 4vw, 56px) 34px; }
+.hero h1 { position: relative; z-index: 1; pointer-events: none; } .hero .lead { position: relative; z-index: 1; max-width: 25em; margin-top: 16px; font-weight: 600; pointer-events: none; }
+.stage { position: relative; height: min(92vw, 520px); margin-top: -8px; } .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } .stage canvas:active { cursor: grabbing; } .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .35s; } .plan .stage svg { opacity: 1; } .stage canvas { transition: opacity .35s; } .plan .stage canvas { opacity: .1; } .noweb .stage svg { opacity: 1; } .noweb .stage canvas { display: none; }
+.panel { position: relative; z-index: 1; display: grid; gap: 14px; } .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .row > span { width: 3.4em; font-weight: 900; }
+.opt { min-height: 46px; padding: 0 16px; border: 2px solid var(--ink); background: transparent; font-weight: 600; } .opt[aria-pressed=true] { background: var(--ink); color: #fff; } .opt i { display: inline-block; width: 15px; height: 15px; border-radius: 50%; margin-right: 8px; vertical-align: -2px; border: 1px solid rgba(0,0,0,.3); }
+section.s { padding: clamp(70px, 10vw, 130px) 0; } .lead2 { margin-top: 14px; max-width: 38em; color: var(--sub); }
+.calc { display: grid; gap: 34px; margin-top: 38px; } .calc label { display: grid; gap: 6px; font-weight: 900; } .in { display: grid; gap: 24px; } input[type=range] { width: 100%; height: 44px; accent-color: var(--ink); } select, input[type=text], input[type=email], textarea { width: 100%; min-height: 52px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 0; background: #fff; font-size: 16px; } .val { font-size: 30px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.out { background: var(--metal); padding: clamp(24px, 4vw, 48px); transition: background .4s; align-self: stretch; display: grid; align-content: center; gap: 18px; min-height: 330px; } .out strong { font-weight: 900; font-size: clamp(30px, 4vw, 50px); line-height: 1.25; } .out dl { display: grid; gap: 8px; } .out dl div { display: flex; gap: 16px; border-top: 2px solid var(--ink); padding-top: 8px; } .out dt { flex: none; width: 5em; font-weight: 900; }
+.dark { background: var(--ink); color: #fff; } .dark .lead2 { color: #bcc4ca; } .do { margin-top: 44px; display: grid; } .do li { display: grid; gap: 4px 40px; padding: 24px 0; border-top: 1px solid #4a5157; } .do b { font-size: clamp(26px, 4vw, 46px); font-weight: 900; line-height: 1.2; color: var(--metal); transition: color .4s; } .do span { font-variant-numeric: tabular-nums; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; margin-top: 30px; } th, td { text-align: left; padding: 15px 10px 15px 0; border-bottom: 1px solid #aab2b8; vertical-align: top; } th { font-weight: 900; }
+.steps { display: grid; gap: 26px; margin-top: 40px; counter-reset: n; } .steps li { counter-increment: n; border-top: 4px solid var(--ink); padding-top: 14px; } .steps h3::before { content: counter(n) "　"; }
+.ask { background: var(--metal); transition: background .4s; } .ask .wrap { display: grid; gap: 34px; } form { display: grid; gap: 18px; } form label { display: grid; gap: 6px; font-weight: 900; } .file { border: 2px dashed var(--ink); padding: 18px; background: rgba(255,255,255,.5); cursor: pointer; min-height: 88px; align-content: center; } .file input { position: absolute; opacity: 0; width: 1px; height: 1px; } .file:focus-within { outline: 3px solid #0057ff; } .file small { font-weight: 400; font-size: 14px; }
+.btn { min-height: 58px; border: 0; background: var(--ink); color: #fff; font-weight: 900; font-size: 18px; padding: 0 30px; } .btn:active, .opt:active { transform: translateY(2px); } .err { color: #a30000; font-weight: 600; font-size: 14.5px; } form output { font-weight: 600; min-height: 1.8em; }
+footer { background: var(--ink); color: #c8cfd4; font-size: 14px; padding: 36px 0 48px; } footer .wrap { display: grid; gap: 8px; }
+@media (min-width: 900px) {
+  .hero .wrap { min-height: min(780px, calc(100svh - 58px)); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; align-items: start; } .hero h1 { grid-column: 1 / 3; } .hero .lead { grid-column: 1; } .stage { position: absolute; right: -40px; top: 40px; width: 64%; height: calc(100% - 60px); margin: 0; } .panel { grid-column: 1; align-self: end; max-width: 520px; margin-top: 30px; }
+  .calc { grid-template-columns: 1fr 1.1fr; gap: 60px; } .do li { grid-template-columns: 1.1fr 1.4fr 1fr; align-items: center; } .do span { text-align: right; } .steps { grid-template-columns: repeat(4, 1fr); } .ask .wrap { grid-template-columns: 1fr 1.1fr; gap: 70px; }
+}
+@media (max-width: 480px) { nav { gap: 14px; font-size: 14px; } .logo { font-size: 17px; } .row > span { width: 100%; } .row { gap: 6px; } .opt { padding: 0 8px; font-size: 14.5px; } .opt i { margin-right: 4px; width: 13px; height: 13px; } th, td { font-size: 14.5px; } td:nth-child(2), th:nth-child(2) { white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<div class="note"><div class="wrap"><span>見本用の、架空の会社です。発注はできません</span><a href="./index.html">← ポートフォリオに戻る</a></div></div>
+<header><div class="wrap"><a class="logo" href="#top">ミリノ精工</a><nav aria-label="ページ内の案内"><a href="#calc">つくれる？</a><a href="#do">加工と設備</a><a href="#ask">見積もり</a></nav></div></header>
+<main>
+<div class="hero noweb" id="hero"><div class="wrap">
+  <h1><span class="nb">図面一枚から、</span><br><span class="nb">部品にします。</span></h1>
+  <p class="lead"><span class="nb">金属を</span><span class="nb">削って、</span><span class="nb">機械の</span><span class="nb">部品を</span><span class="nb">つくる</span><span class="nb">会社です。</span><span class="nb">試作の</span><span class="nb">1個から、</span><span class="nb">くり返しの</span><span class="nb">500個まで。</span></p>
+  <div class="stage"><canvas id="gl" tabindex="0" role="img" aria-label="金属部品の立体。左右に動かすか、矢印キーで回せます"></canvas><svg id="plan" viewBox="0 0 600 520" aria-hidden="true"><circle cx="230" cy="250" r="160" fill="none" stroke="#14171a" stroke-width="2.4"></circle><circle cx="230" cy="250" r="80" fill="none" stroke="#14171a" stroke-width="2.4"></circle><circle cx="230" cy="250" r="45" fill="none" stroke="#14171a" stroke-width="2.4"></circle><circle cx="351" cy="250" r="16" fill="none" stroke="#14171a" stroke-width="2.4"></circle><circle cx="290.5" cy="354.78907385791706" r="16" fill="none" stroke="#14171a" stroke-width="2.4"></circle><circle cx="169.50000000000003" cy="354.78907385791706" r="16" fill="none" stroke="#14171a" stroke-width="2.4"></circle><circle cx="109" cy="250.00000000000003" r="16" fill="none" stroke="#14171a" stroke-width="2.4"></circle><circle cx="169.49999999999994" cy="145.21092614208294" r="16" fill="none" stroke="#14171a" stroke-width="2.4"></circle><circle cx="290.5" cy="145.21092614208294" r="16" fill="none" stroke="#14171a" stroke-width="2.4"></circle><path d="M50 250H410M230 70V430" stroke="#14171a" stroke-width="1" stroke-dasharray="16 4 3 4"></path><path d="M460 90h26v320h-26zM486 170h54v160h-54z" fill="none" stroke="#14171a" stroke-width="2.4"></path><path d="M460 205h80M460 295h80" stroke="#14171a" stroke-width="1.6" stroke-dasharray="8 5"></path><path d="M70 440H390M70 431v18M390 431v18" stroke="#14171a" stroke-width="1"></path><text x="230" y="464" font-size="17" font-weight="600" text-anchor="middle" fill="#14171a">直径 80</text><path d="M460 440H540M460 431v18M540 431v18" stroke="#14171a" stroke-width="1"></path><text x="500" y="464" font-size="17" font-weight="600" text-anchor="middle" fill="#14171a">20</text><text x="230" y="58" font-size="17" font-weight="600" text-anchor="middle" fill="#14171a">6か所 直径 8</text></svg></div>
+  <div class="panel"><div class="row" role="group" aria-label="部品を選ぶ"><span>部品</span><button type="button" class="opt" data-part="0" aria-pressed="true">フランジ</button><button type="button" class="opt" data-part="1" aria-pressed="false">歯車</button><button type="button" class="opt" data-part="2" aria-pressed="false">取り付け金具</button></div>
+  <div class="row" role="group" aria-label="素材を選ぶ" id="mats"><span>素材</span><button type="button" class="opt" data-mat="0" aria-pressed="true"><i style="background:#c3cbd1"></i>アルミ</button><button type="button" class="opt" data-mat="1" aria-pressed="false"><i style="background:#a2acb3"></i>ステンレス</button><button type="button" class="opt" data-mat="2" aria-pressed="false"><i style="background:#dcb65a"></i>真鍮</button><button type="button" class="opt" data-mat="3" aria-pressed="false"><i style="background:#dd9068"></i>銅</button></div>
+  <div class="row"><span>見え方</span><button type="button" class="opt" id="planBtn" aria-pressed="false">図面にする</button></div></div>
+</div></div>
+
+<section class="s" id="calc"><div class="wrap"><h2><span class="nb">つくれるか、</span><span class="nb">ここで確かめる</span></h2><p class="lead2"><span class="nb">大きさと</span><span class="nb">素材を</span><span class="nb">入れると、</span><span class="nb">使う</span><span class="nb">機械と</span><span class="nb">精度の</span><span class="nb">目安が</span><span class="nb">出ます。</span><span class="nb">くわしい</span><span class="nb">形は、</span><span class="nb">図面を</span><span class="nb">見てから</span><span class="nb">お答えします。</span></p>
+  <div class="calc"><div class="in"><label>素材<select id="cMat"><option value="0">アルミ（軽い。熱をよく伝える）</option><option value="1">ステンレス（さびにくく、強い）</option><option value="2">真鍮（削りやすく、金色）</option><option value="3">銅（電気をよく通す）</option></select></label><label>形<select id="cKind"><option value="0">丸い部品（軸、輪、ねじ）</option><option value="1">角ばった部品（板、箱、金具）</option></select></label><label>いちばん長い所<span class="val" id="cLenV"></span><input type="range" id="cLen" min="5" max="900" step="5" value="80"></label><label>個数<span class="val" id="cNumV"></span><input type="range" id="cNum" min="0" max="7" step="1" value="2"></label></div>
+  <div class="out" id="out" aria-live="polite"><strong id="oT"></strong><dl><div><dt>機械</dt><dd id="oM"></dd></div><div><dt>精度</dt><dd id="oP"></dd></div><div><dt>日数</dt><dd id="oD"></dd></div></dl></div></div></div></section>
+
+<section class="s dark" id="do"><div class="wrap"><h2><span class="nb">削る、磨く、</span><span class="nb">測る。</span></h2><p class="lead2"><span class="nb">ひとつの</span><span class="nb">工場の</span><span class="nb">中で、</span><span class="nb">削り出しから</span><span class="nb">検査まで</span><span class="nb">行います。</span></p>
+  <ul class="do"><li><b>旋盤</b><p><span class="nb">金属を</span><span class="nb">回しながら</span><span class="nb">削ります。</span><span class="nb">軸や</span><span class="nb">輪など、</span><span class="nb">丸い</span><span class="nb">部品が</span><span class="nb">得意です。</span></p><span>直径300mmまで</span></li><li><b>マシニング</b><p><span class="nb">刃物を</span><span class="nb">回して、</span><span class="nb">面や穴を</span><span class="nb">削ります。</span><span class="nb">角ばった</span><span class="nb">形や、</span><span class="nb">ななめの</span><span class="nb">面も</span><span class="nb">つくれます。</span></p><span>600×400mmまで</span></li><li><b>研削</b><p><span class="nb">砥石で</span><span class="nb">表面を</span><span class="nb">わずかに</span><span class="nb">削り、</span><span class="nb">なめらかに</span><span class="nb">仕上げます。</span></p><span>±0.005mm</span></li><li><b>検査</b><p><span class="nb">三次元測定機で</span><span class="nb">寸法を</span><span class="nb">測り、</span><span class="nb">結果の</span><span class="nb">表を</span><span class="nb">部品と</span><span class="nb">一緒に</span><span class="nb">お渡しします。</span></p><span>全数または抜き取り</span></li></ul></div></section>
+
+<section class="s"><div class="wrap"><h2>設備</h2><table><thead><tr><th scope="col">機械</th><th scope="col">台数</th><th scope="col">つくれる大きさ</th></tr></thead><tbody><tr><td>数値制御の旋盤</td><td>6台</td><td>直径300mm、長さ500mm</td></tr><tr><td><span class="nb">5軸の</span><span class="nb">マシニング</span></td><td>3台</td><td>600×400×350mm</td></tr><tr><td>平面研削盤</td><td>2台</td><td>500×200mm</td></tr><tr><td>三次元測定機</td><td>1台</td><td>700×600×500mm</td></tr></tbody></table>
+  <h2 style="margin-top:100px"><span class="nb">見積もりから</span><span class="nb">納品まで</span></h2><ol class="steps"><li><h3>図面を送る</h3><p><span class="nb">手描きの</span><span class="nb">絵や、</span><span class="nb">現物の</span><span class="nb">写真でもかまいません。</span></p></li><li><h3>見積もり</h3><p><span class="nb">金額と</span><span class="nb">日数を、</span><span class="nb">2営業日以内に</span><span class="nb">お返しします。</span></p></li><li><h3>試作</h3><p><span class="nb">まず</span><span class="nb">1個つくり、</span><span class="nb">寸法を</span><span class="nb">確かめて</span><span class="nb">いただきます。</span></p></li><li><h3>納品</h3><p><span class="nb">検査の</span><span class="nb">表を</span><span class="nb">付けて、</span><span class="nb">お届けします。</span></p></li></ol></div></section>
+
+<section class="s ask" id="ask"><div class="wrap"><div><h2><span class="nb">図面を、</span><span class="nb">見せてください。</span></h2><p style="margin-top:16px;max-width:28em"><span class="nb">「この</span><span class="nb">古い</span><span class="nb">部品と</span><span class="nb">同じ</span><span class="nb">ものが</span><span class="nb">ほしい」</span><span class="nb">と</span><span class="nb">いう</span><span class="nb">ご相談も、</span><span class="nb">お受けします。</span></p></div>
+  <form id="form" novalidate><label class="file"><input type="file" id="fFile" accept=".pdf,.dxf,.step,.stp,image/*"><span id="fName">図面や写真を選ぶ</span><small>PDF、DXF、STEP、写真。選んだファイルは、どこにも送られません</small></label><label>お名前<input type="text" id="fN" autocomplete="off" maxlength="40" aria-describedby="eN"></label><p class="err" id="eN" hidden>お名前を入力してください。</p><label>つくりたいもの<textarea id="fT" rows="3" maxlength="400" aria-describedby="eT"></textarea></label><p class="err" id="eT" hidden>つくりたいものを、ひとことで書いてください。</p><button class="btn">見積もりを頼む</button><output id="fO">見本のため、入力した内容は送信されません。</output></form></div></section>
+</main>
+<footer><div class="wrap"><p>ミリノ精工｜ポートフォリオ用の架空サイト</p><p><span class="nb">会社名、</span><span class="nb">設備、</span><span class="nb">精度、</span><span class="nb">日数は、</span><span class="nb">すべて</span><span class="nb">架空です。</span></p></div></footer>
+<script>
+const $ = (id) => document.getElementById(id), all = (q) => [...document.querySelectorAll(q)];
+const M = [['アルミ', '#c3cbd1', [.80, .83, .86], '軽い。熱をよく伝える', 1], ['ステンレス', '#a2acb3', [.60, .63, .66], 'さびにくく、強い', 1.4], ['真鍮', '#dcb65a', [.90, .68, .30], '削りやすく、金色', 1], ['銅', '#dd9068', [.88, .48, .32], '電気をよく通す', 1.3]];
+const small = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let part = 0, mat = 0;
+$('mats').innerHTML = '<span>素材</span>' + M.map((m, i) => `<button type="button" class="opt" data-mat="${i}" aria-pressed="${!i}"><i style="background:${m[1]}"></i>${m[0]}</button>`).join('');
+$('cMat').innerHTML = M.map((m, i) => `<option value="${i}">${m[0]}（${m[3]}）</option>`).join('');
+
+// 図面：立体と同じ寸法から線を引く
+function plan() {
+  const L = 'fill="none" stroke="#14171a" stroke-width="2.4"', T = 'stroke="#14171a" stroke-width="1"', C = 'stroke="#14171a" stroke-width="1" stroke-dasharray="16 4 3 4"', cx = 230, cy = 250;
+  const t = (x, y, s) => `<text x="${x}" y="${y}" font-size="17" font-weight="600" text-anchor="middle" fill="#14171a">${s}</text>`, dim = (x1, x2, y, s) => `<path d="M${x1} ${y}H${x2}M${x1} ${y - 9}v18M${x2} ${y - 9}v18" ${T}/>${t((x1 + x2) / 2, y + 24, s)}`, c = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" ${L}/>`, ring = (n, R, r) => Array.from({ length: n }, (_, i) => c(cx + R * Math.cos(i * 2 * Math.PI / n), cy + R * Math.sin(i * 2 * Math.PI / n), r)).join('');
+  const cross = `<path d="M${cx - 180} ${cy}H${cx + 180}M${cx} ${cy - 180}V${cy + 180}" ${C}/>`;
+  if (part === 0) return c(cx, cy, 160) + c(cx, cy, 80) + c(cx, cy, 45) + ring(6, 121, 16) + cross + `<path d="M460 90h26v320h-26zM486 170h54v160h-54z" ${L}/><path d="M460 205h80M460 295h80" stroke="#14171a" stroke-width="1.6" stroke-dasharray="8 5"/>` + dim(70, 390, 440, '直径 80') + dim(460, 540, 440, '20') + t(cx, cy - 192, '6か所 直径 8');
+  if (part === 1) { let d = ''; for (let i = 0; i < 20; i++) [[-.36, 138], [-.2, 163], [.2, 163], [.36, 138]].forEach(([o, r], k) => { const a = (i + o) * Math.PI / 10; d += `${i || k ? 'L' : 'M'}${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`; }); return `<path d="${d}Z" ${L}/>` + c(cx, cy, 38) + ring(5, 86, 24) + cross + `<path d="M470 87h52v326h-52z" ${L}/><path d="M470 212h52M470 288h52" stroke="#14171a" stroke-width="1.6" stroke-dasharray="8 5"/>` + dim(67, 393, 440, '直径 60') + dim(470, 522, 440, '10') + t(cx, cy - 192, '歯の数 20'); }
+  return `<path d="M80 110h280v280h-280z" ${L}/><path d="M80 354h280" ${L}/>` + c(150, 190, 22) + c(290, 190, 22) + `<path d="M205 110v244M235 110v244" stroke="#14171a" stroke-width="1.6" stroke-dasharray="8 5"/><path d="M430 110h32v244h108v36h-140z" ${L}/><path d="M462 230L545 354" ${L}/>` + dim(80, 360, 440, '70') + dim(430, 570, 440, '35') + t(220, 92, '2か所 直径 11');
+}
+
+// 立体：画面の1点ごとに、部品の表面までの距離を計算して描く（WebGL）
+const FS = `precision highp float; uniform vec2 R; uniform vec2 A; uniform vec3 K; uniform int P;
+float cyl(vec3 p, float r, float h){ vec2 d=abs(vec2(length(p.xy),p.z))-vec2(r,h); return min(max(d.x,d.y),0.)+length(max(d,0.))-.018; }
+float hole(vec3 p, float r){ return length(p.xy)-r; }
+float box(vec3 p, vec3 b){ vec3 q=abs(p)-b; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-.018; }
+vec3 rep(vec3 p, float n, float o){ float s=6.28318/n, a=atan(p.y,p.x); a=mod(a+s*.5+o,s)-s*.5; return vec3(length(p.xy)*vec2(cos(a),sin(a)),p.z); }
+float map(vec3 p){
+  if(P==0){ float d=min(cyl(p,.98,.08),cyl(p-vec3(0,0,.2),.5,.26)); d=max(d,-hole(p,.28)); vec3 q=rep(p,6.,0.); return max(d,-hole(q-vec3(.75,0,0),.1)); }
+  if(P==1){ vec3 q=rep(p,20.,0.); float r=length(p.xy); float t=max(abs(q.y)-mix(.105,.05,clamp((r-.84)/.16,0.,1.)),r-1.); float d=max(min(r-.85,t),abs(p.z)-.17)-.008; d=min(d,cyl(p,.42,.24)); d=max(d,-hole(p,.23)); d=max(d,-box(p-vec3(0,.24,0),vec3(.05,.06,1.))); q=rep(p,5.,0.); return max(d,-hole(q-vec3(.63,0,0),.13)); }
+  float d=min(box(p-vec3(0,.05,-.42),vec3(.86,.82,.09)),box(p-vec3(0,-.76,.05),vec3(.86,.1,.55)));
+  vec3 q=p-vec3(0,-.3,-.05); d=min(d,max(box(q,vec3(.08,.5,.5)),dot(q,normalize(vec3(0,.8,.85)))-.06));
+  q=vec3(abs(p.x)-.46,p.y-.38,p.z); d=max(d,-hole(q,.15)); q=vec3(abs(p.x)-.46,p.z-.2,p.y); return max(d,-hole(q,.12)); }
+vec3 nor(vec3 p){ vec2 e=vec2(.0012,-.0012); return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx)); }
+vec3 env(vec3 d){ float v=smoothstep(-.4,.9,d.y)*.55+.16; v+=smoothstep(.72,.8,d.y)*.9; v+=smoothstep(.06,.0,abs(d.x-.55)-.13)*smoothstep(-.3,.1,d.y)*.85; v+=smoothstep(.05,.0,abs(d.x+.75)-.08)*.5; v*=1.-.6*smoothstep(.12,.0,abs(d.y+.05)-.05); return vec3(v); }
+mat3 rot(){ float a=A.x,b=A.y; return mat3(cos(a),0,-sin(a),0,1,0,sin(a),0,cos(a))*mat3(1,0,0,0,cos(b),sin(b),0,-sin(b),cos(b)); }
+void main(){ vec2 u=(gl_FragCoord.xy*2.-R)/min(R.x,R.y); mat3 m=rot(); vec3 o=m*vec3(0,0,4.4), d=m*normalize(vec3(u*1.0,-3.5)); float t=2.9,h=1.; for(int i=0;i<90;i++){ h=map(o+d*t); if(h<.0008||t>6.2) break; t+=h*.86; }
+  if(h>.004){ gl_FragColor=vec4(0); return; } vec3 p=o+d*t,n=nor(p); vec3 r=reflect(d,n); vec3 wr=r*m, wn=n*m; float ao=clamp(map(p+n*.12)/.12,0.,1.)*.6+.4; float f=pow(1.-max(dot(-d,n),0.),4.);
+  float g=fract(sin(dot(floor(vec2(length(p.xy)*90.,p.z*60.)),vec2(12.98,78.2)))*43758.5)*.05; vec3 c=K*(env(wr)*1.15+.42+g+.24*max(wn.y,0.)+.2*max(dot(wn,normalize(vec3(-.4,.5,.8))),0.))*ao; c=mix(c,env(wr),f*.55); c=pow(clamp(c,0.,1.),vec3(.86)); gl_FragColor=vec4(c,1.); }`;
+const cv = $('gl'), gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false }); let U = null, yaw = -.62, pit = -.42, spin = 0, busy = false, last = 0;
+if (gl) {
+  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; }, pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+  if (gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0); U = (n) => gl.getUniformLocation(pr, n); }
+}
+$('hero').classList.toggle('noweb', !U);
+let scale = Math.min(devicePixelRatio || 1, 1.5), col = [...M[0][2]];
+function paint(now) {
+  busy = false; if (!U) return; const dt = Math.min((now - last) / 1000 || 0, .05); last = now;
+  if (!held && spin) { yaw += spin * dt; spin *= Math.exp(-2.2 * dt); if (Math.abs(spin) < .02) spin = 0; }
+  let far = 0; col = col.map((c, i) => { const g = M[mat][2][i], n = small ? g : c + (g - c) * Math.min(1, dt * 9 + .02); far = Math.max(far, Math.abs(g - n)); return n; });
+  const w = Math.round(cv.clientWidth * scale), h = Math.round(cv.clientHeight * scale); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
+  gl.uniform2f(U('R'), w, h); gl.uniform2f(U('A'), yaw, pit); gl.uniform3fv(U('K'), col); gl.uniform1i(U('P'), part); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (spin || far > .003) ask();
+}
+const ask = () => { if (!busy) { busy = true; requestAnimationFrame(paint); } };
+let held = null;
+cv.addEventListener('pointerdown', (e) => { held = { x: e.clientX, y: e.clientY, t: e.timeStamp }; spin = 0; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', (e) => { if (!held) return; const dx = (e.clientX - held.x) * .011, dt = Math.max(e.timeStamp - held.t, 1) / 1000; yaw -= dx; pit = Math.max(-1.3, Math.min(1.3, pit - (e.clientY - held.y) * .009)); spin = -dx / dt * .6; held = { x: e.clientX, y: e.clientY, t: e.timeStamp }; ask(); });
+const drop = (e) => { if (!held) return; if (e.timeStamp - held.t > 90 || small) spin = 0; spin = Math.max(-9, Math.min(9, spin)); held = null; ask(); }; cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
+cv.addEventListener('keydown', (e) => { const k = { ArrowLeft: [.2, 0], ArrowRight: [-.2, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15] }[e.key]; if (k) { e.preventDefault(); yaw += k[0]; pit = Math.max(-1.3, Math.min(1.3, pit + k[1])); ask(); } });
+new ResizeObserver(ask).observe(cv);
+function setMat(i) { mat = i; document.documentElement.style.setProperty('--metal', M[i][1]); all('[data-mat]').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('cMat').value = i; calc(); ask(); }
+document.addEventListener('click', (e) => { const p = e.target.closest('[data-part]'), m = e.target.closest('[data-mat]'); if (p) { part = +p.dataset.part; all('[data-part]').forEach((b, k) => b.setAttribute('aria-pressed', k === part)); $('plan').innerHTML = plan(); if (!small) spin = 2.4; ask(); } if (m) setMat(+m.dataset.mat); });
+$('planBtn').addEventListener('click', () => { const on = $('hero').classList.toggle('plan'); $('planBtn').setAttribute('aria-pressed', on); $('planBtn').textContent = on ? '立体に戻す' : '図面にする'; });
+
+const NUM = [1, 5, 10, 30, 50, 100, 300, 500];
+function calc() { // 機械の大きさの上限と、個数・素材から答えを出す
+  const len = +$('cLen').value, num = NUM[$('cNum').value], round = $('cKind').value === '0', m = M[$('cMat').value], max = round ? 300 : 600, ok = len <= max;
+  $('cLenV').textContent = `${len} mm`; $('cNumV').textContent = `${num} 個`;
+  $('oT').textContent = ok ? 'つくれます' : '分けてつくれば、できるかもしれません'; $('oM').textContent = ok ? (round ? '数値制御の旋盤' : '5軸のマシニング') : `1回で削れるのは${max}mmまでです`; $('oP').textContent = ok ? (len <= 100 ? '±0.01mm' : len <= 300 ? '±0.02mm' : '±0.05mm') : '形を見てお答えします'; const d = Math.ceil((4 + num * (len > 200 ? .12 : .05)) * m[4]); $('oD').textContent = ok ? `約${d}営業日（材料がある場合）` : '形を見てお答えします';
+}
+$('cMat').addEventListener('input', () => setMat(+$('cMat').value)); ['cKind', 'cLen', 'cNum'].forEach((i) => $(i).addEventListener('input', calc));
+$('fFile').addEventListener('change', () => { $('fName').textContent = $('fFile').files[0]?.name || '図面や写真を選ぶ'; });
+$('form').addEventListener('submit', (e) => { e.preventDefault(); const a = !$('fN').value.trim(), b = !$('fT').value.trim(); $('eN').hidden = !a; $('eT').hidden = !b; $('fN').setAttribute('aria-invalid', a); $('fT').setAttribute('aria-invalid', b); if (a || b) { $(a ? 'fN' : 'fT').focus(); $('fO').textContent = ''; } else $('fO').textContent = `${$('fN').value.trim()}さん、ありがとうございます。これは見本のため、送信はされていません。`; });
+$('plan').innerHTML = plan(); calc(); if (!small) spin = 1.6; ask();
+</script>
+</body>
+</html>
