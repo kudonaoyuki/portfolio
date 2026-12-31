@@ -12,243 +12,233 @@
 <meta property="og:image" content="https://kudonaoyuki.github.io/portfolio/images/ogp.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 4h22a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H15l-7 6v-6H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z' fill='%231E5B4C'/%3E%3Cpath d='M9 11h14M9 17h9' stroke='%23FFFFFF' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 4h22a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H15l-7 6v-6H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z' fill='%231D1D1F'/%3E%3Cpath d='M9 11h14M9 17h9' stroke='%23FFFFFF' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('move')</script>
 <style>
-:root { --leaf: #EFF5EE; --peach: #FCE6DA; --plum: #3A2230; --green: #1E5B4C; --soft: #6B4F5B; --hair: #DCE6DB; --round: "Zen Maru Gothic", sans-serif; }
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 20px; }
-body { margin: 0; overflow-x: clip; background: #fff; color: var(--plum); font-family: "Noto Sans JP", sans-serif; font-size: 16px; line-height: 1.9; line-break: strict; }
-h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; }
-ul, ol { list-style: none; } fieldset { min-width: 0; border: 0; }
-img { display: block; width: 100%; height: auto; }
-a { color: inherit; } button, input, select, textarea { font: inherit; color: inherit; }
-h1, h2, h3, .logo, .big { font-family: var(--round); font-weight: 700; line-height: 1.55; }
-h2 { font-size: clamp(26px, 3vw, 38px); }
-.nb { display: inline-block; }
-.wrap { width: min(1160px, 100% - 64px); margin: 0 auto; }
-:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 8px 28px; border: 2px solid var(--plum); border-radius: 27px; background: var(--plum); color: #fff; font-weight: 700; line-height: 1.5; text-decoration: none; cursor: pointer; }
-@media (hover: hover) { .btn:hover { background: var(--green); border-color: var(--green); } }
-.link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
-.link:hover { text-decoration-thickness: 2px; }
-.sub { margin-top: 10px; color: var(--soft); }
+:root { --ink: #1d1d1f; --sub: #5f5f65; --pale: #f5f5f7; --line: #d2d2d7; --bad: #ff6961; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 52px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: #fff; font: 400 17px/1.75 -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; font-feature-settings: "palt"; letter-spacing: .02em; line-break: strict; overflow-x: clip; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; padding: 0; } ol, ul { list-style: none; }
+h1, h2 { font-weight: 700; line-height: 1.18; letter-spacing: 0; }
+h1 { font-size: clamp(42px, min(8.6vw, 12.5svh), 112px); } h2 { font-size: clamp(33px, 5.4vw, 72px); }
+.nb { display: inline-block; } img { display: block; }
+.wrap { width: min(1120px, 100% - 44px); margin-inline: auto; }
+.sub { color: var(--sub); } .dark .sub { color: #a1a1a6; }
+.name { font-weight: 700; font-size: clamp(17px, 1.7vw, 22px); margin-bottom: 10px; }
+.btn, .link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; color: inherit; }
+.btn { padding: 0 26px; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; transition: transform .1s ease-out; }
+.btn:active { transform: scale(.96); } .dark .btn, .room .btn { background: #fff; color: var(--ink); }
+.link { text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 22px; }
+:focus-visible { outline: 3px solid #0071e3; outline-offset: 4px; border-radius: 8px; } .btn:focus-visible { border-radius: 99px; }
+header { position: sticky; top: 0; z-index: 9; background: rgba(255,255,255,.76); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+header.night { background: rgba(20,20,22,.76); color: #fff; } header { transition: background .3s, color .3s; }
+header .wrap { display: flex; justify-content: space-between; align-items: center; height: 52px; font-size: 14px; font-weight: 700; }
+header a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; } nav { display: flex; gap: clamp(18px, 3vw, 36px); }
+.phone { width: var(--w); aspect-ratio: 390 / 800; border-radius: calc(var(--w) * .15); padding: calc(var(--w) * .03); background: #0b0b0c; box-shadow: 0 0 0 1.5px #55555a, 0 40px 80px -30px rgba(0,0,0,.45); }
+.pc { width: var(--l); padding: calc(var(--l) * .014) calc(var(--l) * .014) calc(var(--l) * .02); border-radius: calc(var(--l) * .024) calc(var(--l) * .024) 0 0; background: #0b0b0c; box-shadow: 0 0 0 1.5px #55555a, 0 40px 80px -30px rgba(0,0,0,.4); position: relative; }
+.pc::after { content: ""; position: absolute; left: -6%; right: -6%; top: 100%; height: calc(var(--l) * .024); border-radius: 2px 2px 99px 99px; background: linear-gradient(#e3e3e6, #a5a5ab); }
+.pc div { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: calc(var(--l) * .008); background: #fff; } .pc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.duo { --d: min(680px, 100vw - 44px); --l: calc(var(--d) * .86); --w: calc(var(--d) * .25); position: relative; width: var(--d); height: calc(var(--d) * .66); }
+.duo .pc { margin-left: calc(var(--d) * .05); } .duo .phone { position: absolute; right: 0; bottom: 0; }
+.phone div { position: relative; height: 100%; border-radius: calc(var(--w) * .122); overflow: hidden; background: #fff; }
+.phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
-header .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 80px; }
-.logo { font-size: 18px; text-decoration: none; }
-nav { display: flex; gap: 30px; font-size: 15px; } nav a { padding: 8px 0; text-decoration: none; } nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
-.menu-btn { display: none; min-height: 44px; padding: 4px 20px; border: 2px solid var(--plum); border-radius: 22px; background: transparent; font-size: 14px; font-weight: 700; cursor: pointer; }
+.hero { min-height: calc(100svh - 52px); overflow: clip; display: flex; flex-direction: column; text-align: center; padding-top: clamp(28px, 5.5svh, 84px); }
+.hero .sub { margin: 20px auto 0; font-size: clamp(16px, 1.7vw, 21px); max-width: 34em; }
+.hero .links { justify-content: center; }
+.trio { --l: min(860px, 82vw, 92svh); --w: calc(var(--l) * .27); position: relative; flex: 1; min-height: calc(var(--l) * .5); margin-top: clamp(26px, 4.5svh, 56px); }
+.trio .pc { margin-inline: auto; transform: translateY(calc(var(--p, 0) * -5%)); }
+.trio .phone { position: absolute; top: calc(var(--l) * .13); left: calc(50% - var(--w) / 2); }
+.trio .l { transform: translate(calc(var(--l) * -.46 - var(--p, 0) * 30%), calc(var(--p, 0) * -14%)); } .trio .r { transform: translate(calc(var(--l) * .46 + var(--p, 0) * 30%), calc(var(--p, 0) * -14%)); }
+.move .trio { animation: rise 1.1s cubic-bezier(.16, 1, .3, 1) both; } @keyframes rise { from { transform: translateY(26%) scale(.94); } }
+.intro { padding: clamp(90px, 16vh, 170px) 0; text-align: center; } .intro .sub { margin-top: 18px; }
 
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "say demo" "acts demo"; column-gap: 72px; align-content: center; padding: 48px 0 96px; }
-.hero .say { grid-area: say; align-self: end; } .hero .acts { grid-area: acts; align-self: start; } .try { grid-area: demo; align-self: center; }
-h1 { font-size: clamp(30px, 3.9vw, 50px); }
-.lead { margin: 20px 0 30px; }
-.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.eq { background: var(--pale); } .eq .stick { padding: 80px 0; overflow: clip; }
+.eq .wrap { display: grid; gap: 34px; justify-items: center; }
+.eq .steps { display: grid; gap: 18px; margin-top: 18px; } .eq .steps b { display: block; font-size: 1.1em; }
+.eq .duo img + img { opacity: 0; }
+.sheet { background: #000; color: #f5f5f7; } .sheet .stick { padding: 90px 0; }
+.sheet .wrap { display: grid; gap: clamp(18px, 4.4svh, 54px); } .sheet .say p { margin-top: 14px; max-width: 33em; }
+.tbl { position: relative; font-size: clamp(16px, 2vw, 25px); font-variant-numeric: tabular-nums; }
+.tbl li { display: grid; grid-template-columns: 3.4em 1fr auto; align-items: center; height: clamp(44px, 8svh, 78px); padding: 0 clamp(12px, 2vw, 26px); border-bottom: 1px solid #333336; transition: color .3s, background .3s; }
+.tbl em { font-style: normal; font-size: .72em; font-weight: 700; margin-left: .9em; white-space: nowrap; transition: opacity .3s; }
+.tbl li.bad { color: var(--bad); background: rgba(255,105,97,.13); }
+.lens { position: absolute; inset: 0 0 auto; border: 2px solid #fff; border-radius: 14px; opacity: 0; transition: opacity .25s; }
+.tell { display: flex; flex-wrap: wrap; gap: 6px 30px; align-items: center; justify-content: space-between; } .tell .links { margin: 0; } .tell output { font-weight: 700; font-size: clamp(18px, 2vw, 25px); }
 
-/* 押すと動く小さな表 */
-.try { padding: 26px 28px 22px; border-radius: 28px; background: var(--leaf); }
-.try > p:first-child { font-weight: 700; }
-.try table { width: 100%; margin: 14px 0 16px; border-collapse: separate; border-spacing: 0 6px; font-size: 15px; line-height: 1.5; }
-.try th { padding: 0 14px; color: var(--soft); font-size: 13px; font-weight: 500; text-align: left; }
-.try td { height: 54px; padding: 6px 14px; background: #fff; transition: background-color .2s; }
-.try td:first-child { border-radius: 12px 0 0 12px; white-space: nowrap; } .try td:last-child { border-radius: 0 12px 12px 0; }
-.try .yen { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.try tr.look td { background: #D5E7DB; } .try tr.ng td { background: var(--peach); }
-.try small { display: block; color: #A3262F; font-size: 13px; font-weight: 700; }
-.try .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
-.try .btn { background: var(--green); border-color: var(--green); } @media (hover: hover) { .try .btn:hover { background: var(--plum); border-color: var(--plum); } }
-.try output { min-height: 1.9em; font-size: 15px; } .try output.hit { font-weight: 700; }
+.room { color: #fff; background: #1b1410; } .room .stick { position: relative; min-height: 100svh; overflow: clip; display: grid; }
+.room .photo { position: absolute; inset: 0; } .room .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; }
+.room .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,8,5,.86), rgba(12,8,5,.5) 40%, rgba(12,8,5,0) 70%); }
+.room .after { position: relative; align-self: end; padding: 60vh 0 clamp(34px, 7svh, 76px); } .room .after p { max-width: 32em; margin-top: 12px; }
+.door { display: none; } .before { display: none; }
 
-.works { padding: 40px 0 110px; }
-.work { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: center; margin-top: 64px; }
-.work figure { position: relative; } .work figure a { display: block; overflow: hidden; border: 1px solid #D9D2D5; border-radius: 20px; }
-.work figure img { transition: transform .5s; } .work figure a:hover img { transform: scale(1.02); }
-.worry { width: fit-content; padding: 8px 18px; border-radius: 20px 20px 20px 5px; background: var(--peach); font-size: 15px; line-height: 1.7; }
-.work h3 { margin: 16px 0 8px; font-size: 26px; }
-.work .care { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 15px; }
-.links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin-top: 18px; } .links .btn { min-height: 48px; padding: 6px 24px; font-size: 15px; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 88px; }
-.pair .work { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 24px; align-items: start; margin-top: 0; } .pair h3 { font-size: 24px; }
+.it .wrap { display: grid; gap: 50px; padding: clamp(100px, 18vh, 190px) 0; justify-items: center; }
+.it p.sub { margin-top: 18px; max-width: 30em; } .nums { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 30px; }
+.nums b { display: block; font-size: clamp(36px, 4.6vw, 62px); line-height: 1.1; } .nums li { color: var(--sub); font-size: 15px; } .nums b { color: var(--ink); }
 
-.me { padding: 100px 0; background: var(--green); color: #fff; }
-.me :focus-visible { outline-color: #fff; }
-.me .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: 80px; }
-.big { margin: 22px 0 18px; font-size: 21px; line-height: 1.8; }
-.me .who p + p { margin-top: 14px; } .me .tech { margin-top: 24px; font-size: 14px; }
-.me li { padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.35); } .me li:first-child { padding-top: 0; } .me li h3 { font-size: 20px; }
-.me .no { margin-top: 20px; font-size: 15px; }
+.any { padding: clamp(80px, 14vh, 150px) 0 clamp(100px, 18vh, 180px); text-align: center; } .any .sub { margin-top: 18px; }
+.any ul { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 20px; margin-top: 54px; } .any a { scroll-margin: 24px; display: grid; justify-items: center; gap: 16px; color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; transition: transform .1s ease-out; } .any a:active { transform: scale(.98); }
+.any .duo { --d: min(500px, 50vw - 34px); } .any .pc, .any .phone { box-shadow: 0 0 0 1px #55555a, 0 20px 40px -20px rgba(0,0,0,.4); } .any b { font-size: clamp(14.5px, 1.7vw, 20px); }
+.me { background: var(--pale); padding: clamp(100px, 18vh, 180px) 0; }
+.lit { font-size: clamp(27px, 4.3vw, 56px); font-weight: 700; line-height: 1.45; } .me .bio { margin-top: 34px; max-width: 40em; display: grid; gap: 12px; }
+.can { display: grid; gap: 14px; margin-top: 60px; } .can li { background: #fff; border-radius: 26px; padding: 28px 28px 30px; } .can h3 { font-size: 21px; line-height: 1.45; margin-bottom: 8px; } .can p, .no { color: var(--sub); font-size: 16px; } .no { margin-top: 24px; }
+.flow { padding: clamp(100px, 18vh, 180px) 0; } .flow ol { display: grid; gap: 44px; margin-top: 56px; }
+.flow li { position: relative; padding-top: 22px; border-top: 2px solid var(--line); } .flow li::before { content: ""; position: absolute; inset: -2px 0 auto; height: 2px; background: var(--ink); transform: scaleX(var(--p, 1)); transform-origin: left; }
+.flow h3 { font-size: 23px; line-height: 1.4; margin-bottom: 10px; } .flow h3 i { font-style: normal; margin-right: .5em; } .fine { color: var(--sub); font-size: 14.5px; margin-top: 12px; }
+footer { background: #000; color: #a1a1a6; font-size: 13.5px; padding: 44px 0 60px; } footer .wrap { display: grid; gap: 10px; }
 
-.flow { padding: 100px 0 110px; }
-.flow ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 44px; counter-reset: s; }
-.flow li { counter-increment: s; }
-.flow li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 22px 22px 22px 6px; background: var(--green); color: #fff; font-family: var(--round); font-size: 20px; font-weight: 700; line-height: 1; }
-.flow h3 { margin-bottom: 8px; font-size: 21px; }
-.flow .fine { margin-top: 12px; color: var(--soft); font-size: 14px; line-height: 1.8; }
-
-.ask { padding: 100px 0 110px; background: var(--leaf); }
-.ask-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 40px; }
-.f + .f { margin-top: 26px; } .f > label, legend { display: block; margin-bottom: 8px; font-weight: 700; } .opt { margin-left: 8px; font-size: 14px; font-weight: 400; }
-.f > .radio { display: flex; gap: 12px; align-items: center; min-height: 48px; margin: 0; padding: 8px 18px; border-radius: 16px; background: #fff; font-weight: 400; line-height: 1.6; cursor: pointer; } .radio + .radio { margin-top: 8px !important; }
-.radio input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--green); } .f > .radio:has(:checked) { box-shadow: inset 0 0 0 2px var(--plum); font-weight: 700; }
-.ctl { display: block; width: 100%; min-width: 0; min-height: 52px; padding: 10px 16px; border: 1px solid #8A6A70; border-radius: 14px; background: #fff; font-size: 16px; line-height: 1.7; } textarea.ctl { min-height: 104px; resize: vertical; } .ctl::placeholder { color: #75606A; opacity: 1; }
-.letter { position: sticky; top: 24px; } .letter pre { margin: 0 0 18px; padding: 26px 30px; border-radius: 26px 26px 6px 26px; background: #fff; font-family: inherit; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.letter .btn { width: 100%; } .letter p { margin-top: 12px; font-size: 14px; } #copied { font-weight: 700; color: var(--green); } #copied:empty { display: none; }
-footer { padding: 40px 0 30px; background: var(--plum); color: #fff; font-size: 14px; } footer p + p { margin-top: 12px; }
-
-@media (max-width: 1000px) { .flow ol { grid-template-columns: 1fr 1fr; } .hero .wrap { column-gap: 40px; } .work { gap: 36px; } .me .wrap { gap: 48px; } }
-@media (max-width: 820px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "demo" "acts"; padding: 14px 0 64px; } .lead { margin: 12px 0 20px; } .hero .acts { margin-top: 24px; }
-  .work, .me .wrap, .ask-grid { grid-template-columns: minmax(0, 1fr); } .work { gap: 20px; } .me .wrap { gap: 56px; } .ask-grid { gap: 36px; } .letter { position: static; }
+@media (min-width: 800px) {
+  .eq .wrap, .it .wrap { width: min(1280px, 100% - 64px); grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: clamp(28px, 4vw, 64px); } .eq .say { justify-self: start; } .eq h2, .it h2 { font-size: clamp(27px, 3.5vw, 47px); } .duo { --d: min(740px, 55vw); }
+  .it .wrap > div:first-child { order: 1; } .nums { gap: 14px 26px; } .nums b { font-size: clamp(26px, 3vw, 40px); } .can { grid-template-columns: 1fr 1fr; } .flow ol { grid-template-columns: repeat(4, 1fr); gap: 28px; } .can li { padding: 36px; }
 }
-@media (max-width: 760px) {
-  body { font-size: 15px; } .wrap { width: calc(100% - 40px); } header .wrap { min-height: 64px; }
-  .menu-btn { display: block; } nav { display: none; position: absolute; z-index: 5; top: 60px; right: 0; left: 0; padding: 14px 24px; border-radius: 24px; background: #fff; box-shadow: 0 16px 40px rgba(58, 34, 48, .22); } nav.open { display: grid; gap: 0; } nav a { padding: 10px 0; }
-  .try { margin: 0 -8px; padding: 18px 16px 16px; border-radius: 24px; } .try table { margin: 8px 0 10px; } .try td { padding: 5px 12px; } .try th { padding: 0 12px; } .try .btn { width: 100%; }
-  .hero .acts .btn { width: 100%; }
-  .works { padding: 16px 0 72px; } .work { margin-top: 40px; } .pair { grid-template-columns: minmax(0, 1fr); gap: 56px; margin-top: 56px; } .work h3, .pair h3 { font-size: 22px; }
-  .me { padding: 68px 0; } .big { font-size: 19px; } .flow { padding: 68px 0 72px; } .flow ol { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 30px; }
-  .flow li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; } .flow li::before { grid-row: 1 / span 9; } .flow li > * { grid-column: 2; }
-  .ask { padding: 68px 0 72px; } .letter pre { padding: 20px; }
+/* スクロールで進む場面：動きを減らす設定、JavaScriptなし、背の低い画面では、ふつうに並べて見せる */
+@media (min-height: 600px) {
+  .move .pin { height: var(--long); } .move .pin .stick { position: sticky; top: 0; height: 100svh; min-height: 0; }
+  .move .eq .stick, .move .sheet .stick { display: grid; align-items: center; padding: 64px 0 24px; }
+  .move .eq .steps > * { grid-area: 1 / 1; } .move .eq .steps { align-items: start; }
+  .move .eq .duo { transform: perspective(1600px) rotateY(calc(var(--turn, 1) * 5deg)); will-change: transform; }
+  .move .sheet li:not(.bad) em { opacity: 0; } .move .lens.on { opacity: 1; }
+  .move .room .after { padding-top: 0; opacity: var(--in, 0); transform: translateY(calc((1 - var(--in, 0)) * 34px)); }
+  .move .room .photo img { transform: scale(calc(1.16 - var(--p, 0) * .16)); }
+  .move .door { display: block; position: absolute; inset: 0 50% 0 0; border: solid #4a2f1d; border-width: 16px 9px 22px; transform: translateX(calc(var(--open, 0) * -101%)); will-change: transform;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 4px), #6b4529 calc(25% - 4px) 25%), repeating-linear-gradient(0deg, transparent 0 calc(12.5% - 4px), #6b4529 calc(12.5% - 4px) 12.5%), linear-gradient(115deg, #e9dfca, #fbf6ea 45%, #efe6d3); }
+  .move .door + .door { inset: 0 0 0 50%; transform: translateX(calc(var(--open, 0) * 101%)); }
+  .move .before { display: block; position: absolute; place-self: center; color: #2b1c12; background: #f8f2e4; padding: .7em .9em; text-align: center; opacity: calc(1 - var(--out, 0)); box-shadow: 0 0 0 4px #6b4529; width: max-content; max-width: calc(100% - 40px); }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (min-height: 600px) and (max-width: 799px) {
+  .move .sheet .stick { padding: 60px 0 14px; } .move .sheet .wrap { gap: clamp(10px, 2.6svh, 34px); } .move .sheet .say p.sub { font-size: 16px; line-height: 1.6; margin-top: 8px; } .move .sheet .name { margin-bottom: 6px; } .move .tbl li { height: clamp(42px, 7.4svh, 64px); } .move .tell { gap: 4px 20px; }
+  .move .eq .stick { align-items: start; padding: 74px 0 0; } .move .eq .wrap { gap: 22px; } .move .eq .duo { --w: calc(var(--d) * .36); height: calc(var(--d) * .84); } .move .eq .links { margin-top: 10px; } .move .eq .steps { margin-top: 12px; }
+}
+@media (max-width: 799px) { .trio { --l: 88vw; --w: 34vw; min-height: 88vw; } .trio .phone { top: 13vw; } .trio .l { transform: translate(calc(-29vw - var(--p, 0) * 30%), calc(var(--p, 0) * -14%)); } .trio .r { transform: translate(calc(29vw + var(--p, 0) * 30%), calc(var(--p, 0) * -14%)); } }
+@media (prefers-reduced-transparency: reduce) { header { background: #fff; } header.night { background: #141416; } header { backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body id="top">
-<header><div class="wrap">
-  <a class="logo" href="#top">PORTFOLIO</a>
-  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">メニュー</button>
-  <nav id="nav"><a href="#works">制作見本</a><a href="#me">できることと経歴</a><a href="#flow">ご依頼の流れ</a><a href="#ask">相談文をつくる</a></nav>
-</div></header>
+<header><div class="wrap"><a href="#top">PORTFOLIO</a><nav aria-label="ページ内の案内"><a href="#works">作品</a><a href="#me">できること</a><a href="#flow">流れ</a></nav></div></header>
 <main>
-<section class="hero"><div class="wrap">
-  <div class="say">
-    <h1><span class="nb">毎日の</span><span class="nb">めんどうを、</span><span class="nb">小さな</span><span class="nb">仕組みで</span><span class="nb">軽くします。</span></h1>
-    <p class="lead"><span class="nb">業務アプリ、</span><span class="nb">スプレッドシートの</span><span class="nb">自動化、</span><span class="nb">お店や</span><span class="nb">会社の</span><span class="nb">紹介ページを</span><span class="nb">作っています。</span><span class="nb">うまく説明できなくても、</span><span class="nb">ご相談ください。</span></p>
-  </div>
-  <div class="try" id="try">
-    <p><span class="nb">この</span><span class="nb">売上表、</span><span class="nb">まちがいが</span><span class="nb">2つあります。</span></p>
-    <table><thead><tr><th scope="col">日付</th><th scope="col">内容</th><th scope="col" class="yen">金額</th></tr></thead><tbody id="tryBody">
-      <tr><td>12/1</td><td>店頭売上</td><td class="yen">12,400円</td></tr>
-      <tr><td>12/2</td><td>ネット注文</td><td class="yen">8,600円</td></tr>
-      <tr><td>12/2</td><td>ネット注文</td><td class="yen">8,600円</td></tr>
-      <tr><td>12/3</td><td>店頭売上</td><td class="yen"></td></tr>
-    </tbody></table>
-    <div class="foot"><button type="button" class="btn" id="tryBtn">ボタンひとつで見つける</button><output id="tryOut">押すと、その場で調べます</output></div>
-  </div>
-  <div class="acts"><a class="btn" href="#works">制作見本を見る</a><a class="link" href="#ask">相談文をつくる</a></div>
+<section class="hero" id="hero">
+  <div class="wrap"><h1><span class="nb">毎日の</span><span class="nb">めんどうを、</span><br><span class="nb">軽くする。</span></h1>
+  <p class="sub"><span class="nb">業務アプリ、</span><span class="nb">スプレッドシートの</span><span class="nb">自動化、</span><span class="nb">お店や</span><span class="nb">会社の</span><span class="nb">紹介ページを</span><span class="nb">作っています。</span></p>
+  <div class="links"><a class="btn" href="#works">作品を見る</a><a class="link" href="#flow">ご依頼の流れ</a></div></div>
+  <div class="trio" aria-hidden="true"><div class="pc"><div><img src="./images/equipment-pc.jpg" width="1280" height="800" alt=""></div></div><div class="phone l"><div><img src="./images/komorebi-seitai-tall.jpg" width="780" height="1600" alt=""></div></div><div class="phone r"><div><img src="./images/sheets-gas-tall.jpg" width="780" height="1600" alt=""></div></div></div>
+</section>
+<section class="intro" id="works"><div class="wrap"><h2><span class="nb">ぜんぶ、</span><span class="nb">触って</span><span class="nb">試せます。</span></h2><p class="sub"><span class="nb">どれも</span><span class="nb">自作の</span><span class="nb">見本です。</span><span class="nb">スマホでも、</span><span class="nb">パソコンでも</span><span class="nb">動きます。</span><span class="nb">登録は</span><span class="nb">いりません。</span><span class="nb">お店や</span><span class="nb">人物の</span><span class="nb">データは</span><span class="nb">架空です。</span></p></div></section>
+
+<section class="eq pin" id="eq" style="--long:240vh"><div class="stick"><div class="wrap">
+  <div class="say"><p class="name">備品・貸出管理アプリ</p><h2><span class="nb">誰が借りているか、</span><span class="nb">すぐ分かる。</span></h2>
+    <div class="steps"><p><b>ひとつの画面で</b><span><span class="nb">どこに</span><span class="nb">あるか、</span><span class="nb">誰が</span><span class="nb">借りているか、</span><span class="nb">いつ返るかを、</span><span class="nb">まとめて</span><span class="nb">管理します。</span></span></p><p><b>返し忘れは、押すだけ</b><span><span class="nb">返却期限切れの</span><span class="nb">件数を</span><span class="nb">押すと、</span><span class="nb">その備品だけが</span><span class="nb">出ます。</span></span></p><p><b>まちがいは、その場で</b><span><span class="nb">入力まちがいは、</span><span class="nb">欄の</span><span class="nb">すぐ下に</span><span class="nb">直し方を</span><span class="nb">出します。</span></span></p></div>
+    <div class="links"><a class="btn" href="./equipment-demo.html" target="_blank" rel="noopener noreferrer">デモを触る</a><a class="link" href="./equipment-manual.pdf" target="_blank" rel="noopener noreferrer" aria-label="備品・貸出管理アプリの手順書を見る（PDF）">手順書（PDF）</a></div></div>
+  <div class="duo"><div class="pc"><div><img src="./images/equipment-pc.jpg" width="1280" height="800" alt="備品・貸出管理アプリ（パソコンの画面）" loading="lazy"><img src="./images/equipment-pc-late.jpg" width="1280" height="800" alt="" loading="lazy"><img src="./images/equipment-pc-form.jpg" width="1280" height="800" alt="" loading="lazy"></div></div><div class="phone"><div><img src="./images/equipment-tall.jpg" width="780" height="1600" alt="備品・貸出管理アプリ（スマホの画面）" loading="lazy"><img src="./images/equipment-late.jpg" width="780" height="1600" alt="" loading="lazy"><img src="./images/equipment-form.jpg" width="780" height="1600" alt="" loading="lazy"></div></div></div>
+</div></div></section>
+
+<section class="sheet dark pin" id="sheet" style="--long:230vh"><div class="stick"><div class="wrap">
+  <div class="say"><p class="name">スプレッドシートの自動化</p><h2><span class="nb">まちがい探しを、</span><span class="nb">まかせる。</span></h2><p class="sub"><span class="nb">売上表を</span><span class="nb">上から</span><span class="nb">1行ずつ</span><span class="nb">調べて、</span><span class="nb">重複や</span><span class="nb">入力もれを</span><span class="nb">見つけます。</span><span class="nb">直したら、</span><span class="nb">月ごとに</span><span class="nb">集計します。</span></p></div>
+  <div class="tbl"><ul id="rows"><li class="ok"><span>12/1</span><span>店頭売上</span><span>12,400円</span></li><li class="ok"><span>12/2</span><span>ネット注文</span><span>8,600円</span></li><li class="bad"><span>12/2</span><span>ネット注文<em>上と同じ</em></span><span>8,600円</span></li><li class="bad"><span>12/3</span><span>店頭売上<em>金額がない</em></span><span></span></li><li class="ok"><span>12/4</span><span>ネット注文</span><span>5,200円</span></li></ul><div class="lens" id="lens" aria-hidden="true"></div></div>
+  <div class="tell"><output id="tell">5行から、2つ見つけました</output><div class="links"><a class="btn" href="./sheets-gas-demo.html" target="_blank" rel="noopener noreferrer">デモを触る</a><a class="link" href="./sheets-gas-manual.pdf" target="_blank" rel="noopener noreferrer" aria-label="スプレッドシートの自動化の手順書を見る（PDF）">手順書（PDF）</a></div></div>
+</div></div></section>
+
+<section class="room pin" id="room" style="--long:220vh"><div class="stick">
+  <div class="photo"><img src="./images/komorebi-room.jpg" alt="障子の向こうに広がる、こもれび整体院の和室" loading="lazy"></div>
+  <div class="door" aria-hidden="true"></div><div class="door" aria-hidden="true"></div>
+  <h2 class="before" aria-hidden="true"><span class="nb">お店の空気まで、</span><br><span class="nb">伝える。</span></h2>
+  <div class="after"><div class="wrap"><p class="name">ホームページ・LP制作</p><h2><span class="nb">開いた瞬間に、</span><span class="nb">お店が伝わる。</span></h2><p><span class="nb">架空の</span><span class="nb">お店</span><span class="nb">「こもれび整体院」の</span><span class="nb">紹介ページです。</span><span class="nb">障子が</span><span class="nb">開いて</span><span class="nb">和室が</span><span class="nb">現れ、</span><span class="nb">選んだ</span><span class="nb">お悩みに</span><span class="nb">合う</span><span class="nb">コースを</span><span class="nb">提案します。</span></p><div class="links"><a class="btn" href="./komorebi-seitai-lp.html" target="_blank" rel="noopener noreferrer">ページを開く</a></div></div></div>
 </div></section>
 
-<section class="works" id="works"><div class="wrap">
-  <h2><span class="nb">作った</span><span class="nb">ものを、</span><span class="nb">触ってみてください</span></h2>
-  <p class="sub"><span class="nb">どれも</span><span class="nb">自作の</span><span class="nb">見本です。</span><span class="nb">登録は</span><span class="nb">いりません。</span><span class="nb">お店や</span><span class="nb">人物の</span><span class="nb">データは</span><span class="nb">架空なので、</span><span class="nb">自由に</span><span class="nb">押して試せます。</span></p>
-  <article class="work"><figure><a href="./equipment-demo.html" target="_blank" rel="noopener noreferrer" aria-label="備品・貸出管理アプリを開く"><picture><source media="(max-width: 760px)" srcset="./images/equipment-sp.jpg" width="780" height="976"><img src="./images/equipment.jpg" width="1280" height="800" alt="備品・貸出管理アプリの画面" loading="lazy"></picture></a></figure>
-    <div><p class="worry"><span class="nb">備品を</span><span class="nb">誰が</span><span class="nb">借りているか、</span><span class="nb">分からなくなる</span></p><h3><span class="nb">備品・</span><span class="nb">貸出管理アプリ</span></h3><p><span class="nb">どこに</span><span class="nb">あるか、</span><span class="nb">誰が</span><span class="nb">借りているか、</span><span class="nb">いつ返るかを、</span><span class="nb">ひとつの画面で</span><span class="nb">管理します。</span><span class="nb">返却期限切れの</span><span class="nb">件数を</span><span class="nb">押すと、</span><span class="nb">その備品だけが</span><span class="nb">出ます。</span></p><p class="care"><span class="nb">貸出中や</span><span class="nb">修理中の</span><span class="nb">備品は、</span><span class="nb">貸し出せません。</span><span class="nb">入力まちがいは、</span><span class="nb">欄の</span><span class="nb">すぐ下に</span><span class="nb">直し方を</span><span class="nb">出します。</span></p>
-    <div class="links"><a class="btn" href="./equipment-demo.html" target="_blank" rel="noopener noreferrer">デモを触る</a><a class="link" href="./equipment-manual.pdf" target="_blank" rel="noopener noreferrer" aria-label="備品・貸出管理アプリの手順書を見る（PDF）">手順書（PDF）</a><a class="link" href="#ask" data-ask="0" aria-label="備品・貸出管理アプリに近いことを相談する">近いことを相談する</a></div></div></article><article class="work"><figure><a href="./sheets-gas-demo.html" target="_blank" rel="noopener noreferrer" aria-label="スプレッドシートの自動化を開く"><picture><source media="(max-width: 760px)" srcset="./images/sheets-gas-sp.jpg" width="780" height="976"><img src="./images/sheets-gas.jpg" width="1280" height="800" alt="スプレッドシートの自動化の画面" loading="lazy"></picture></a></figure>
-    <div><p class="worry"><span class="nb">入力もれや</span><span class="nb">二重登録を、</span><span class="nb">目で</span><span class="nb">探している</span></p><h3><span class="nb">スプレッドシートの</span><span class="nb">自動化</span></h3><p><span class="nb">売上・経費の</span><span class="nb">表から</span><span class="nb">重複や</span><span class="nb">入力もれを</span><span class="nb">見つけ、</span><span class="nb">その場で</span><span class="nb">直して、</span><span class="nb">月ごとに</span><span class="nb">集計します。</span></p><p class="care"><span class="nb">どこが</span><span class="nb">まちがいか、</span><span class="nb">理由も</span><span class="nb">一緒に</span><span class="nb">出します。</span><span class="nb">スプレッドシートに</span><span class="nb">貼る</span><span class="nb">コードも、</span><span class="nb">画面の中で</span><span class="nb">読めます。</span></p>
-    <div class="links"><a class="btn" href="./sheets-gas-demo.html" target="_blank" rel="noopener noreferrer">デモを触る</a><a class="link" href="./sheets-gas-manual.pdf" target="_blank" rel="noopener noreferrer" aria-label="スプレッドシートの自動化の手順書を見る（PDF）">手順書（PDF）</a><a class="link" href="#ask" data-ask="1" aria-label="スプレッドシートの自動化に近いことを相談する">近いことを相談する</a></div></div></article>
-  <div class="pair"><article class="work"><figure><a href="./komorebi-seitai-lp.html" target="_blank" rel="noopener noreferrer" aria-label="ホームページ・LP制作を開く"><picture><source media="(max-width: 760px)" srcset="./images/komorebi-seitai-sp.jpg" width="780" height="976"><img src="./images/komorebi-seitai.jpg" width="1280" height="800" alt="ホームページ・LP制作の画面" loading="lazy"></picture></a></figure>
-    <div><p class="worry"><span class="nb">お店の</span><span class="nb">雰囲気が</span><span class="nb">伝わる</span><span class="nb">ページがほしい</span></p><h3><span class="nb">ホームページ・</span><span class="nb">LP制作</span></h3><p><span class="nb">架空の</span><span class="nb">お店</span><span class="nb">「こもれび整体院」の</span><span class="nb">紹介ページです。</span><span class="nb">障子が</span><span class="nb">開いて</span><span class="nb">和室が</span><span class="nb">現れ、</span><span class="nb">選んだ</span><span class="nb">お悩みに</span><span class="nb">合う</span><span class="nb">コースを</span><span class="nb">提案します。</span></p><p class="care"><span class="nb">選んだ</span><span class="nb">お悩みは、</span><span class="nb">予約フォームに</span><span class="nb">引き継がれます。</span></p>
-    <div class="links"><a class="btn" href="./komorebi-seitai-lp.html" target="_blank" rel="noopener noreferrer">ページを開く</a><a class="link" href="#ask" data-ask="2" aria-label="ホームページ・LP制作に近いことを相談する">近いことを相談する</a></div></div></article><article class="work"><figure><a href="https://kudonaoyuki.github.io/kouryaku-site/" target="_blank" rel="noopener noreferrer" aria-label="ITのしくみを開く"><picture><source media="(max-width: 760px)" srcset="./images/it-no-shikumi-sp.jpg" width="780" height="976"><img src="./images/it-no-shikumi.jpg" width="1280" height="800" alt="ITのしくみの画面" loading="lazy"></picture></a></figure>
-    <div><p class="worry"><span class="nb">教材や</span><span class="nb">資料が</span><span class="nb">ばらばらで、</span><span class="nb">探しにくい</span></p><h3>ITのしくみ</h3><p><span class="nb">自分の</span><span class="nb">学習の</span><span class="nb">ために</span><span class="nb">作った、</span><span class="nb">全16巻の</span><span class="nb">IT学習アプリです。</span><span class="nb">4択</span><span class="nb">1,179問と</span><span class="nb">単語帳</span><span class="nb">1,208語を、</span><span class="nb">まとめて</span><span class="nb">検索できます。</span></p><p class="care"><span class="nb">進み具合は</span><span class="nb">端末に</span><span class="nb">保存され、</span><span class="nb">引き継ぎコードで</span><span class="nb">別の</span><span class="nb">端末にも</span><span class="nb">移せます。</span></p>
-    <div class="links"><a class="btn" href="https://kudonaoyuki.github.io/kouryaku-site/" target="_blank" rel="noopener noreferrer">アプリを開く</a><a class="link" href="#ask" data-ask="3" aria-label="ITのしくみに近いことを相談する">近いことを相談する</a></div></div></article></div>
+<section class="it" id="it"><div class="wrap"><div class="duo"><div class="pc"><div><img src="./images/it-no-shikumi.jpg" width="1280" height="800" alt="ITのしくみ（パソコンの画面）" loading="lazy"></div></div><div class="phone"><div><img src="./images/it-no-shikumi-tall.jpg" width="780" height="1600" alt="ITのしくみ（スマホの画面）" loading="lazy"></div></div></div>
+  <div><p class="name">ITのしくみ</p><h2><span class="nb">学びを、</span><span class="nb">ひとつに</span><span class="nb">まとめる。</span></h2><p class="sub"><span class="nb">自分の</span><span class="nb">学習の</span><span class="nb">ために</span><span class="nb">作った、</span><span class="nb">IT学習アプリです。</span><span class="nb">問題も</span><span class="nb">単語も、</span><span class="nb">まとめて</span><span class="nb">検索できます。</span><span class="nb">進み具合は</span><span class="nb">端末に</span><span class="nb">保存されます。</span></p>
+  <ul class="nums"><li><b>16</b>巻</li><li><b>1,179</b>問の4択</li><li><b>1,208</b>語の単語帳</li></ul><div class="links"><a class="btn" href="https://kudonaoyuki.github.io/kouryaku-site/" target="_blank" rel="noopener noreferrer">アプリを開く</a></div></div>
 </div></section>
+
+<section class="any" id="any"><div class="wrap"><h2><span class="nb">iPhoneでも、</span><span class="nb">Androidでも、</span><span class="nb">パソコンでも。</span></h2><p class="sub"><span class="nb">4つとも、</span><span class="nb">ブラウザで</span><span class="nb">開くだけで</span><span class="nb">使えます。</span><span class="nb">アプリを</span><span class="nb">入れる</span><span class="nb">必要は</span><span class="nb">ありません。</span></p>
+  <ul><li><a href="./equipment-demo.html" target="_blank" rel="noopener noreferrer"><div class="duo"><div class="pc"><div><img src="./images/equipment-pc.jpg" width="1280" height="800" alt="" loading="lazy"></div></div><div class="phone"><div><img src="./images/equipment-tall.jpg" width="780" height="1600" alt="" loading="lazy"></div></div></div><b>備品・貸出管理</b></a></li><li><a href="./sheets-gas-demo.html" target="_blank" rel="noopener noreferrer"><div class="duo"><div class="pc"><div><img src="./images/sheets-gas-pc.jpg" width="1280" height="800" alt="" loading="lazy"></div></div><div class="phone"><div><img src="./images/sheets-gas-tall.jpg" width="780" height="1600" alt="" loading="lazy"></div></div></div><b>表の自動チェック</b></a></li><li><a href="./komorebi-seitai-lp.html" target="_blank" rel="noopener noreferrer"><div class="duo"><div class="pc"><div><img src="./images/komorebi-seitai.jpg" width="1280" height="800" alt="" loading="lazy"></div></div><div class="phone"><div><img src="./images/komorebi-seitai-tall.jpg" width="780" height="1600" alt="" loading="lazy"></div></div></div><b>お店のLP</b></a></li><li><a href="https://kudonaoyuki.github.io/kouryaku-site/" target="_blank" rel="noopener noreferrer"><div class="duo"><div class="pc"><div><img src="./images/it-no-shikumi.jpg" width="1280" height="800" alt="" loading="lazy"></div></div><div class="phone"><div><img src="./images/it-no-shikumi-tall.jpg" width="780" height="1600" alt="" loading="lazy"></div></div></div><b>ITのしくみ</b></a></li></ul></div></section>
 
 <section class="me" id="me"><div class="wrap">
-  <div class="who"><h2>作っている人</h2>
-    <p class="big"><span class="nb">CRM</span><span class="nb">（顧客管理システム）の</span><span class="nb">仕様検討と</span><span class="nb">開発に</span><span class="nb">携わってきました。</span><span class="nb">経理・事務、</span><span class="nb">IT運用、</span><span class="nb">手順書づくりの</span><span class="nb">経験もあります。</span></p>
-    <p><span class="nb">作る</span><span class="nb">側と</span><span class="nb">使う</span><span class="nb">側の</span><span class="nb">両方を</span><span class="nb">知っているので、</span><span class="nb">毎日の</span><span class="nb">仕事で</span><span class="nb">無理なく</span><span class="nb">使えるかを</span><span class="nb">大事に</span><span class="nb">しています。</span></p>
-    <p><span class="nb">AIも</span><span class="nb">使って</span><span class="nb">手早く</span><span class="nb">形にし、</span><span class="nb">実際に</span><span class="nb">操作して</span><span class="nb">確かめてから</span><span class="nb">お渡しします。</span></p>
-    <p class="tech">使っている技術：HTML / CSS / JavaScript、Google Apps Script、Excel・Google スプレッドシート、Git / GitHub</p>
-  </div>
-  <div><h2 style="margin-bottom:26px">お願いできること</h2><ul>
-    <li><h3><span class="nb">小さな</span><span class="nb">業務アプリ・</span><span class="nb">管理ツール</span></h3><p><span class="nb">入力・</span><span class="nb">一覧・</span><span class="nb">検索・</span><span class="nb">CSV出力など、</span><span class="nb">社内で</span><span class="nb">使う</span><span class="nb">画面を</span><span class="nb">作ります。</span></p></li>
-    <li><h3><span class="nb">スプレッドシートの</span><span class="nb">整備と自動化</span></h3><p><span class="nb">管理表を</span><span class="nb">整え、</span><span class="nb">集計や</span><span class="nb">データの</span><span class="nb">確認を</span><span class="nb">ボタンひとつにします。</span></p></li>
-    <li><h3><span class="nb">お店や</span><span class="nb">会社の</span><span class="nb">紹介ページ</span></h3><p><span class="nb">パソコンでも</span><span class="nb">スマホでも</span><span class="nb">見やすい</span><span class="nb">ページを</span><span class="nb">作ります。</span><span class="nb">1ページだけでも</span><span class="nb">大丈夫です。</span></p></li>
-    <li><h3><span class="nb">今ある</span><span class="nb">画面の</span><span class="nb">改善と</span><span class="nb">動作確認</span></h3><p><span class="nb">表示崩れや</span><span class="nb">不具合の</span><span class="nb">原因を</span><span class="nb">確かめて</span><span class="nb">直し、</span><span class="nb">直した</span><span class="nb">あとも</span><span class="nb">試します。</span></p></li>
-  </ul><p class="no"><span class="nb">通話や</span><span class="nb">対面での</span><span class="nb">打ち合わせが</span><span class="nb">必要な</span><span class="nb">ご依頼と、</span><span class="nb">大人数で</span><span class="nb">使う</span><span class="nb">大きな</span><span class="nb">システムの</span><span class="nb">開発は、</span><span class="nb">お受けしていません。</span></p></div>
+  <h2 class="lit" id="lit"><span class="nb">作る</span><span class="nb">側と</span><span class="nb">使う</span><span class="nb">側の</span><span class="nb">両方を</span><span class="nb">知っているので、</span><span class="nb">毎日の</span><span class="nb">仕事で</span><span class="nb">無理なく</span><span class="nb">使えるかを</span><span class="nb">大事に</span><span class="nb">しています。</span></h2>
+  <div class="bio"><p><span class="nb">CRM</span><span class="nb">（顧客管理システム）の</span><span class="nb">仕様検討と</span><span class="nb">開発に</span><span class="nb">携わってきました。</span><span class="nb">経理・事務、</span><span class="nb">IT運用、</span><span class="nb">手順書づくりの</span><span class="nb">経験もあります。</span></p><p><span class="nb">AIも</span><span class="nb">使って</span><span class="nb">手早く</span><span class="nb">形にし、</span><span class="nb">実際に</span><span class="nb">操作して</span><span class="nb">確かめてから</span><span class="nb">お渡しします。</span></p><p class="fine">使っている技術：HTML / CSS / JavaScript、Google Apps Script、Excel・Google スプレッドシート、Git / GitHub</p></div>
+  <ul class="can"><li><h3><span class="nb">小さな</span><span class="nb">業務アプリ・</span><span class="nb">管理ツール</span></h3><p><span class="nb">入力・</span><span class="nb">一覧・</span><span class="nb">検索・</span><span class="nb">CSV出力など、</span><span class="nb">社内で</span><span class="nb">使う</span><span class="nb">画面を</span><span class="nb">作ります。</span></p></li><li><h3><span class="nb">スプレッドシートの</span><span class="nb">整備と自動化</span></h3><p><span class="nb">管理表を</span><span class="nb">整え、</span><span class="nb">集計や</span><span class="nb">データの</span><span class="nb">確認を</span><span class="nb">ボタンひとつにします。</span></p></li><li><h3><span class="nb">お店や</span><span class="nb">会社の</span><span class="nb">紹介ページ</span></h3><p><span class="nb">パソコンでも</span><span class="nb">スマホでも</span><span class="nb">見やすい</span><span class="nb">ページを</span><span class="nb">作ります。</span><span class="nb">1ページだけでも</span><span class="nb">大丈夫です。</span></p></li><li><h3><span class="nb">今ある</span><span class="nb">画面の</span><span class="nb">改善と</span><span class="nb">動作確認</span></h3><p><span class="nb">表示崩れや</span><span class="nb">不具合の</span><span class="nb">原因を</span><span class="nb">確かめて</span><span class="nb">直し、</span><span class="nb">直した</span><span class="nb">あとも</span><span class="nb">試します。</span></p></li></ul>
+  <p class="no"><span class="nb">通話や</span><span class="nb">対面での</span><span class="nb">打ち合わせが</span><span class="nb">必要な</span><span class="nb">ご依頼と、</span><span class="nb">大人数で</span><span class="nb">使う</span><span class="nb">大きな</span><span class="nb">システムの</span><span class="nb">開発は、</span><span class="nb">お受けしていません。</span></p>
 </div></section>
-
 <section class="flow" id="flow"><div class="wrap">
-  <h2><span class="nb">相談から</span><span class="nb">受け取りまで、</span><span class="nb">文章だけで</span><span class="nb">進みます</span></h2>
+  <h2><span class="nb">やりとりは、</span><span class="nb">文章だけ。</span></h2><p class="sub" style="margin-top:18px"><span class="nb">相談から</span><span class="nb">受け取りまで、</span><span class="nb">通話なしで</span><span class="nb">進みます。</span></p>
   <ol>
-    <li><h3>相談する</h3><p><span class="nb">通話は</span><span class="nb">ありません。</span><span class="nb">お手すきの</span><span class="nb">ときに</span><span class="nb">お返事ください。</span><span class="nb">相談しただけで、</span><span class="nb">依頼が</span><span class="nb">決まる</span><span class="nb">ことは</span><span class="nb">ありません。</span></p></li>
-    <li><h3><span class="nb">見積もりを</span><span class="nb">見て</span><span class="nb">決める</span></h3><p><span class="nb">作る</span><span class="nb">範囲・</span><span class="nb">金額・</span><span class="nb">納期を</span><span class="nb">文章で</span><span class="nb">お伝えします。</span></p><p class="fine"><span class="nb">ご利用の</span><span class="nb">サービスで</span><span class="nb">契約と</span><span class="nb">前払い</span><span class="nb">（仮払いなど）の</span><span class="nb">手続きが</span><span class="nb">済んでから、</span><span class="nb">作り始めます。</span></p></li>
-    <li><h3>試作を触る</h3><p><span class="nb">完成前に、</span><span class="nb">動く</span><span class="nb">状態で</span><span class="nb">お見せします。</span><span class="nb">見積もりに</span><span class="nb">入っている</span><span class="nb">内容の</span><span class="nb">直しは、</span><span class="nb">2回まで</span><span class="nb">金額に</span><span class="nb">含みます。</span></p><p class="fine"><span class="nb">一度に</span><span class="nb">まとめて</span><span class="nb">いただいた</span><span class="nb">分を</span><span class="nb">1回と</span><span class="nb">数え、</span><span class="nb">私の</span><span class="nb">ミスの</span><span class="nb">直しは</span><span class="nb">数えません。</span><span class="nb">あとから</span><span class="nb">増えた</span><span class="nb">ご要望は、</span><span class="nb">追加の</span><span class="nb">金額と</span><span class="nb">納期を</span><span class="nb">お伝えし、</span><span class="nb">了承を</span><span class="nb">いただいてから</span><span class="nb">作ります。</span></p></li>
-    <li><h3>受け取る</h3><p><span class="nb">動作確認を</span><span class="nb">終えてから、</span><span class="nb">簡単な</span><span class="nb">手順書を</span><span class="nb">添えてお渡しします。</span><span class="nb">30日以内に</span><span class="nb">ご連絡いただいた</span><span class="nb">不具合は、</span><span class="nb">無料で</span><span class="nb">直します。</span></p><p class="fine"><span class="nb">お渡しから</span><span class="nb">7日以内に、</span><span class="nb">動作を</span><span class="nb">ご確認ください。</span><span class="nb">ご自身で</span><span class="nb">変更された</span><span class="nb">部分や、</span><span class="nb">外部</span><span class="nb">サービスの</span><span class="nb">仕様変更が</span><span class="nb">原因の</span><span class="nb">ものは、</span><span class="nb">別に</span><span class="nb">お見積もりします。</span></p></li>
+    <li><h3><i>1</i><span>相談する</span></h3><p><span class="nb">クラウドワークスなど、</span><span class="nb">ご利用中の</span><span class="nb">サービスの</span><span class="nb">メッセージで</span><span class="nb">ご連絡ください。</span><span class="nb">通話は</span><span class="nb">ありません。</span><span class="nb">相談しただけで、</span><span class="nb">依頼が</span><span class="nb">決まる</span><span class="nb">ことは</span><span class="nb">ありません。</span></p><p class="fine"><span class="nb">パスワード、</span><span class="nb">カード番号、</span><span class="nb">お客さまの</span><span class="nb">名簿などは</span><span class="nb">送らないでください。</span></p></li>
+    <li><h3><i>2</i><span><span class="nb">見積もりを</span><span class="nb">見て</span><span class="nb">決める</span></span></h3><p><span class="nb">作る</span><span class="nb">範囲・</span><span class="nb">金額・</span><span class="nb">納期を</span><span class="nb">文章で</span><span class="nb">お伝えします。</span></p><p class="fine"><span class="nb">ご利用の</span><span class="nb">サービスで</span><span class="nb">契約と</span><span class="nb">前払い</span><span class="nb">（仮払いなど）の</span><span class="nb">手続きが</span><span class="nb">済んでから、</span><span class="nb">作り始めます。</span></p></li>
+    <li><h3><i>3</i><span><span class="nb">試作を</span><span class="nb">触る</span></span></h3><p><span class="nb">完成前に、</span><span class="nb">動く</span><span class="nb">状態で</span><span class="nb">お見せします。</span><span class="nb">見積もりに</span><span class="nb">入っている</span><span class="nb">内容の</span><span class="nb">直しは、</span><span class="nb">2回まで</span><span class="nb">金額に</span><span class="nb">含みます。</span></p><p class="fine"><span class="nb">一度に</span><span class="nb">まとめて</span><span class="nb">いただいた</span><span class="nb">分を</span><span class="nb">1回と</span><span class="nb">数え、</span><span class="nb">私の</span><span class="nb">ミスの</span><span class="nb">直しは</span><span class="nb">数えません。</span><span class="nb">あとから</span><span class="nb">増えた</span><span class="nb">ご要望は、</span><span class="nb">追加の</span><span class="nb">金額と</span><span class="nb">納期を</span><span class="nb">お伝えし、</span><span class="nb">了承を</span><span class="nb">いただいてから</span><span class="nb">作ります。</span></p></li>
+    <li><h3><i>4</i><span>受け取る</span></h3><p><span class="nb">動作確認を</span><span class="nb">終えてから、</span><span class="nb">簡単な</span><span class="nb">手順書を</span><span class="nb">添えてお渡しします。</span><span class="nb">30日以内に</span><span class="nb">ご連絡いただいた</span><span class="nb">不具合は、</span><span class="nb">無料で</span><span class="nb">直します。</span></p><p class="fine"><span class="nb">お渡しから</span><span class="nb">7日以内に、</span><span class="nb">動作を</span><span class="nb">ご確認ください。</span><span class="nb">ご自身で</span><span class="nb">変更された</span><span class="nb">部分や、</span><span class="nb">外部</span><span class="nb">サービスの</span><span class="nb">仕様変更が</span><span class="nb">原因の</span><span class="nb">ものは、</span><span class="nb">別に</span><span class="nb">お見積もりします。</span></p></li>
   </ol>
 </div></section>
 
-<section class="ask" id="ask"><div class="wrap">
-  <h2><span class="nb">選ぶだけで、</span><span class="nb">相談文ができます</span></h2>
-  <p class="sub"><span class="nb">コピーして、</span><span class="nb">クラウドワークスなど、</span><span class="nb">ご利用中の</span><span class="nb">サービスの</span><span class="nb">メッセージで</span><span class="nb">送ってください。</span></p>
-  <div class="ask-grid">
-    <form id="form">
-      <fieldset class="f" id="radios"><legend>困っていること</legend><label class="radio"><input type="radio" name="worry" value="0"><span><span class="nb">備品を</span><span class="nb">誰が</span><span class="nb">借りているか、</span><span class="nb">分からなくなる</span></span></label>
-      <label class="radio"><input type="radio" name="worry" value="1"><span><span class="nb">入力もれや</span><span class="nb">二重登録を、</span><span class="nb">目で</span><span class="nb">探している</span></span></label>
-      <label class="radio"><input type="radio" name="worry" value="2"><span><span class="nb">お店の</span><span class="nb">雰囲気が</span><span class="nb">伝わる</span><span class="nb">ページがほしい</span></span></label>
-      <label class="radio"><input type="radio" name="worry" value="3"><span><span class="nb">教材や</span><span class="nb">資料が</span><span class="nb">ばらばらで、</span><span class="nb">探しにくい</span></span></label>
-      <label class="radio"><input type="radio" name="worry" value="4" checked><span><span class="nb">まだ</span><span class="nb">うまく</span><span class="nb">言葉に</span><span class="nb">できない</span></span></label></fieldset>
-      <div class="f"><label for="more">もう少し詳しく<span class="opt">なくても大丈夫です</span></label><textarea class="ctl" id="more" maxlength="600" placeholder="例：10人で使っていて、Excelの表が3つに分かれています。"></textarea></div>
-      <div class="f"><label for="when">希望の時期</label><select class="ctl" id="when"><option>急いでいません</option><option>1か月以内</option><option>3か月以内</option><option>相談して決めたい</option></select></div>
-      <div class="f"><label for="budget">ご予算の目安<span class="opt">未定でも大丈夫です</span></label><input class="ctl" id="budget" maxlength="60" autocomplete="off" placeholder="例：3万円くらいまで"></div>
-    </form>
-    <div class="letter"><pre id="letter"></pre><button type="button" class="btn" id="copyBtn">この相談文をコピー</button><p id="copied" role="status"></p><p><span class="nb">この</span><span class="nb">画面からは</span><span class="nb">送信されません。</span><span class="nb">パスワード、</span><span class="nb">カード番号、</span><span class="nb">お客さまの</span><span class="nb">名簿などは</span><span class="nb">送らないでください。</span></p></div>
-  </div>
-</div></section>
 </main>
 <footer><div class="wrap">
   <p><span class="nb">制作見本に</span><span class="nb">出てくる</span><span class="nb">お店・</span><span class="nb">人物・</span><span class="nb">データは</span><span class="nb">架空です。</span><span class="nb">文章や</span><span class="nb">画面を、</span><span class="nb">無断で</span><span class="nb">転載しないでください。</span></p>
   <p><span class="nb">この</span><span class="nb">ページでは、</span><span class="nb">アクセス解析を</span><span class="nb">使っていません。</span><span class="nb">サイトの</span><span class="nb">公開に</span><span class="nb">GitHub Pages、</span><span class="nb">文字の</span><span class="nb">表示に</span><span class="nb">Google Fontsを</span><span class="nb">使っている</span><span class="nb">ため、</span><span class="nb">ページを</span><span class="nb">開くと</span><span class="nb">IPアドレスなどが</span><span class="nb">それぞれの</span><span class="nb">会社に</span><span class="nb">送られます。</span></p>
-  <p>© 2026 PORTFOLIO</p>
+  <p><span class="nb">© </span><span class="nb">2026 </span><span class="nb">PORTFOLIO</span></p>
 </div></footer>
-
 <script>
-const $ = (id) => document.getElementById(id);
+const $ = (id) => document.getElementById(id), root = document.documentElement;
+const still = !root.classList.contains('move');
+const clamp = (n) => Math.max(0, Math.min(1, n));
+const part = (p, a, b) => { const x = clamp((p - a) / (b - a)); return x * x * (3 - 2 * x); }; // pがaからbへ進む間に、0から1へなめらかに変わる
 
-// 最初の画面の表：実際に行を調べて、同じ行と金額の空きを見つける
-const tryRows = [...$('tryBody').rows], wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let found = false;
-function clearTry() { tryRows.forEach((r) => { r.className = ''; r.querySelector('small')?.remove(); }); $('tryOut').textContent = '押すと、その場で調べます'; $('tryOut').className = ''; $('tryBtn').textContent = 'ボタンひとつで見つける'; found = false; }
-$('tryBtn').addEventListener('click', async () => {
-  if ($('tryBtn').getAttribute('aria-disabled') === 'true') return;
-  if (found) return clearTry();
-  $('tryBtn').setAttribute('aria-disabled', 'true');
-  const seen = new Set(); let count = 0;
-  for (const r of tryRows) {
-    r.className = 'look'; if (!still) await wait(220);
-    const key = r.innerText, reason = seen.has(key) ? '上の行と同じ' : r.cells[2].textContent.trim() === '' ? '金額が空欄' : '';
-    seen.add(key); r.className = reason ? 'ng' : '';
-    if (reason) { count += 1; r.cells[1].append(Object.assign(document.createElement('small'), { textContent: reason })); }
-  }
-  found = true; $('tryBtn').removeAttribute('aria-disabled'); $('tryBtn').textContent = '元に戻す';
-  $('tryOut').textContent = `${tryRows.length}行から${count}つ見つけました`; $('tryOut').className = 'hit';
-});
-
-// 相談文
-const works = [{"name":"備品・貸出管理アプリ","worry":"備品を誰が借りているか、分からなくなる"},{"name":"スプレッドシートの自動化","worry":"入力もれや二重登録を、目で探している"},{"name":"ホームページ・LP制作（こもれび整体院）","worry":"お店の雰囲気が伝わるページがほしい"},{"name":"ITのしくみ","worry":"教材や資料がばらばらで、探しにくい"}];
-const picked = () => document.querySelector('[name="worry"]:checked');
-function write() {
-  const w = works[Number(picked().value)], more = $('more').value.trim();
-  $('letter').textContent = ['はじめまして。ポートフォリオを拝見し、ご連絡しました。', '', '■ 困っていること', w ? w.worry : 'まだうまく言葉にできないのですが、相談しながら整理したいです。', ...(more ? [more] : []), '', ...(w ? ['■ 近いと思った見本', w.name, ''] : []), '■ 希望の時期', $('when').value, '', '■ ご予算の目安', $('budget').value.trim() || '未定です。相談して決めたいです。', '', 'できることと、金額の目安を教えていただけますか。'].join('\n');
-  $('copied').textContent = '';
+// ばね：途中で行き先が変わっても、今の位置と速さから動き直せる
+function spring(apply, response) {
+  const w = 2 * Math.PI / response; let x = 0, v = 0, goal = 0, last = 0, id = 0;
+  const step = (now) => {
+    let dt = Math.min((now - last) / 1000, .04); last = now;
+    for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); v += (w * w * (goal - x) - 2 * w * v) * h; x += v * h; }
+    if (Math.abs(goal - x) < .05 && Math.abs(v) < .5) { x = goal; v = 0; id = 0; } else id = requestAnimationFrame(step);
+    apply(x);
+  };
+  return (n) => { goal = n; if (!id) { last = performance.now(); id = requestAnimationFrame(step); } };
 }
-$('form').addEventListener('input', write); $('form').addEventListener('submit', (e) => e.preventDefault());
-document.querySelectorAll('[data-ask]').forEach((a) => a.addEventListener('click', () => { document.querySelectorAll('[name="worry"]')[Number(a.dataset.ask)].checked = true; write(); }));
-$('copyBtn').addEventListener('click', async () => {
-  const text = $('letter').textContent; let ok = false;
-  try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {
-    const ta = Object.assign(document.createElement('textarea'), { value: text }); ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); $('copyBtn').focus();
-  }
-  $('copied').textContent = ok ? 'コピーしました。メッセージに貼り付けて送ってください。' : 'コピーできませんでした。上の文章を長押しして選び、コピーしてください。';
-});
 
-function menu(open) { $('nav').classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', String(open)); $('menuBtn').textContent = open ? '閉じる' : 'メニュー'; }
-$('menuBtn').addEventListener('click', () => menu(!$('nav').classList.contains('open'))); $('nav').addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('nav').classList.contains('open')) { menu(false); $('menuBtn').focus(); } });
-write();
+// スプレッドシート：1行ずつ本当に見くらべて、同じ行と金額の空きを見つける
+const rows = [...$('rows').children], seen = new Set();
+const bad = rows.map((r) => { const key = [...r.children].map((c) => c.firstChild?.textContent || '').join(); const ng = seen.has(key) || !r.lastElementChild.textContent; seen.add(key); return ng; });
+const lens = spring((y) => { $('lens').style.transform = `translateY(${y}px)`; }, .32);
+let at = null;
+function check(n) { // n行目まで調べた状態にする（-1は調べる前、行数と同じなら終わり）
+  if (n === at) return; at = n;
+  rows.forEach((r, i) => { r.className = i > n ? '' : bad[i] ? 'bad' : 'ok'; });
+  const on = n >= 0 && n < rows.length, r = rows[Math.max(0, Math.min(n, rows.length - 1))];
+  $('lens').classList.toggle('on', on); $('lens').style.height = r.offsetHeight + 'px'; lens(r.offsetTop);
+  const hit = bad.slice(0, n + 1).filter(Boolean).length;
+  $('tell').textContent = n < 0 ? 'スクロールすると、調べ始めます' : on ? `${n + 1}行目を調べています` : `${rows.length}行から、${hit}つ見つけました`;
+}
+
+const eq = $('eq'), shots = [...eq.querySelectorAll('.duo img')], steps = [...eq.querySelectorAll('.steps > p')], room = $('room');
+const words = [...$('lit').querySelectorAll('.nb')], flow = [...document.querySelectorAll('.flow li')];
+const pinned = (s) => getComputedStyle(s.firstElementChild).position === 'sticky';
+const through = (s) => clamp(-s.getBoundingClientRect().top / (s.offsetHeight - s.firstElementChild.offsetHeight)); // その場面をどこまで進んだか（0から1）
+let busy = false;
+function frame() {
+  busy = false; const vh = root.clientHeight, rest = root.scrollHeight - vh - scrollY;
+  $('hero').style.setProperty('--p', clamp(scrollY / vh).toFixed(3));
+  if (pinned(eq)) {
+    const p = through(eq), pos = part(p, .24, .38) + part(p, .6, .74); // 0、1、2：何枚目の画面か
+    shots.forEach((s, k) => { const i = k % 3; if (i) s.style.opacity = clamp(pos - i + 1); }); // パソコン3枚とスマホ3枚を、同時に切り替える
+    steps.forEach((s, i) => { s.style.opacity = clamp(1 - Math.abs(i - pos) * 2); s.style.transform = `translateY(${(i - pos) * 34}px)`; });
+    eq.style.setProperty('--turn', (1 - pos).toFixed(3));
+  } else { shots.forEach((s) => s.removeAttribute('style')); steps.forEach((s) => s.removeAttribute('style')); }
+  if (pinned($('sheet'))) check(Math.floor(clamp((through($('sheet')) - .1) / .68) * (rows.length + 1) - 1e-6) - (through($('sheet')) < .1 ? 1 : 0)); else check(rows.length);
+  if (pinned(room)) { const p = through(room); room.style.setProperty('--p', p.toFixed(3)); room.style.setProperty('--out', part(p, .08, .24).toFixed(3)); room.style.setProperty('--open', part(p, .16, .66).toFixed(4)); room.style.setProperty('--in', part(p, .56, .78).toFixed(3)); }
+  document.querySelector('header').classList.toggle('night', [$('sheet'), room].some((s) => { const b = s.getBoundingClientRect(); return b.top <= 26 && b.bottom > 26; })); // 暗い場面の上では、案内も暗くする
+  const l = $('lit').getBoundingClientRect(), lit = clamp((vh * .86 - l.top) / (vh * .42 + l.height * .5)) * words.length;
+  words.forEach((s, i) => { s.style.opacity = (.22 + .78 * clamp(lit - i)).toFixed(2); });
+  const end = clamp(1 - rest / (vh * .3)), side = flow[1].offsetTop === flow[0].offsetTop;
+  flow.forEach((s, i) => { const t = s.getBoundingClientRect().top; s.style.setProperty('--p', Math.max(end, side ? clamp((vh * .86 - t) / (vh * .4) * 4 - i) : clamp((vh * .86 - t) / (vh * .3))).toFixed(3)); });
+}
+if (!still) {
+  const ask = () => { if (!busy) { busy = true; requestAnimationFrame(frame); } };
+  frame(); addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { at = null; ask(); });
+  room.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && pinned(room) && through(room) < .8) scrollTo({ top: room.offsetTop + room.offsetHeight - root.clientHeight, behavior: 'instant' }); }); // キーボードで進んだら、障子を開けて見せる
+}
 </script>
 </body>
 </html>
