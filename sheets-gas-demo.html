@@ -261,8 +261,12 @@
           <li>シートの名前を「明細データ」にし、1行目に「伝票ID、日付、区分、カテゴリ、内容、金額、判定」と入れる</li>
           <li>「拡張機能」から「Apps Script」を開き、コードを貼り付けて保存する</li>
           <li>スプレッドシートを開き直すと、上に「業務自動化メニュー」が出る</li>
+          <li>初めて押したときは、Googleの許可の画面が出る（進め方は<a href="./sheets-gas-manual.pdf#page=8" target="_blank" rel="noopener noreferrer">手順書の8ページ</a>）</li>
         </ol>
-        <pre tabindex="0" aria-label="GASコード"><code id="gasCodeBlock">// お店に合わせて書きかえる所：区分ごとに使うカテゴリ
+        <pre tabindex="0" aria-label="GASコード"><code id="gasCodeBlock">/** @OnlyCurrentDoc */
+// ↑ 許可の範囲を、このスプレッドシートだけにする行です。消さないでください。
+
+// お店に合わせて書きかえる所：区分ごとに使うカテゴリ
 const CATEGORIES = {
   '売上': ['店頭販売', 'ネット販売', '卸売'],
   '経費': ['仕入れ', '消耗品', '送料'],
